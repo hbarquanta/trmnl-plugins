@@ -1,0 +1,1 @@
+{"n":195,"count":7671,"top":[{"a":"A139250","name":"The toothpick sequence (see Comments lines for definition)."},{"a":"A000070","name":"a(n) = Sum_{k=0..n} p(k) where p(k) = number of partitions of k (A000041)."},{"a":"A019565","name":"The squarefree numbers ordered lexicographically by their prime factorization (…"}]}

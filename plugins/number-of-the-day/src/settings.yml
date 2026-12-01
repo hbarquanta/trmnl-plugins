@@ -1,0 +1,13 @@
+---
+# Today's number (day of the year) with its properties, an Ulam spiral and, on prime days, Chebyshev's prime race
+# (spec docs/specs/number-of-the-day.md). Two polling URLs: IDX_0 the OEIS day file, IDX_1 the prime race.
+name: Number of the Day
+strategy: polling
+polling_url: |-
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/number-of-the-day/data/oeis/{{ "now" | date: "%j" }}.json
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/number-of-the-day/data/prime-race.json
+polling_verb: get
+refresh_interval: 60
+framework_version: latest
+no_screen_padding: "no"
+dark_mode: "no"

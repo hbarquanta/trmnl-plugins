@@ -1,0 +1,24 @@
+{%- comment -%}
+  Half vertical (400x480 OG, 520x780 X). Plate upright: the spiral across the top, kicker and the number below.
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+  <div class="flex flex--col flex--left gap w--full{% unless has_num %} hidden{% endunless %}">
+    <div class="flex flex--center-x w--full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ spiral_view }}" class="w--full h--[58cqh]">{{ spiral_body }}</svg>
+    </div>
+    <span class="label label--small label--underline lg:label--base">{{ kicker }}</span>
+    <div class="flex flex--row flex--wrap flex--left flex--bottom gap">
+      <span class="value value--xxxlarge lg:value--mega value--tnums">{{ n }}</span>
+      <span class="title title--base lg:title--large{% unless show_symbol %} hidden{% endunless %}" data-tex="{% if show_symbol %}{= {{ symbol_tex | escape }}}{% endif %}">= {{ symbol_html }}</span>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
+    <span class="title">Number of the Day</span>
+    <span class="description text--center" data-clamp="3">{{ message | default: "No number today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Number of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

@@ -1,0 +1,1 @@
+{"n":161,"count":9333,"top":[{"a":"A001358","name":"Semiprimes (or biprimes): products of two primes."},{"a":"A002113","name":"Palindromes in base 10."},{"a":"A084938","name":"Triangle read by rows: T(n,k) = Sum_{j>=0} j!*T(n-j-1, k-1) for n >= 0, k >= 0."}]}

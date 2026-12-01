@@ -1,0 +1,1 @@
+{"n":274,"count":3588,"top":[{"a":"A000073","name":"Tribonacci numbers: a(n) = a(n-1) + a(n-2) + a(n-3) for n >= 3 with a(0) = a(1)…"},{"a":"A008275","name":"Triangle read by rows of Stirling numbers of first kind, s(n,k), n >= 1, 1 <= k…"},{"a":"A238279","name":"Triangle read by rows: T(n,k) is the number of compositions of n into nonzero p…"}]}

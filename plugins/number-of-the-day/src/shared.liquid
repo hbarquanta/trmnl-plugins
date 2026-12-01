@@ -1,0 +1,124 @@
+{%- comment -%} House font (D-04), from snippets/house-font.liquid {%- endcomment -%}
+<style>
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 700; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); }
+  .trmnl { --framework-typeface: "M PLUS Rounded 1c"; }
+</style>
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup).
+
+  Layout grammar of the "of the day" science series (Molecule, Equation, Number), one look for all three:
+  - PLATE: the hero graphic (here the Ulam prime spiral as an inline SVG), never cropped, centred in its cell.
+  - KICKER: label label--small label--underline, the category (here the rarest property, e.g. "Twin prime").
+  - NAME: here the number itself is the hero (value, the largest text); the name in words is a title under it.
+  - SYMBOL: the formal object in KaTeX (here the prime factorisation), next to the number, only when it differs
+    from the number (composites).
+  - HOOK: our own one-liner, description--large.
+  - FACTS: label + value rows (property and its value).
+  - OEIS line: top sequence (A-number + name), plus the count when OEIS gave one. Dropped first when space is short.
+  - CREDIT: label label--small, last line of the text column; hidden when the transform gives an empty credit.
+  Full = plate left (5 of 12 columns, race curve under it on prime days) + text right; half_horizontal = plate +
+  number + kicker in a row; half_vertical = plate on top, number + kicker below; quadrant = plate + number + kicker.
+  title_bar: series icon, plugin name, local date as instance.
+
+  Variables (from src/transform.js): ok, n, name, kicker, symbol_tex, hook, facts [{label, value}],
+  oeis {count|null, top [{a, name}]} | null, spiral {size, cells [[x, y]], mark [x, y]},
+  race {points [[x, y]], first_lead, lead_count} | null, credit, message.
+  - has_num: the transform returned a number with a spiral.
+  - spiral_view: SVG viewBox, 10 units per spiral cell (cell centre at 10 x + 5) plus a 5-unit margin so the
+    ring on an edge cell is not clipped.
+  - spiral_body: the SVG children (prime dots, then the ring on n); each size wraps it in its own
+    <svg viewBox="{{ spiral_view }}"> with its own size classes.
+  - show_symbol: symbol_tex differs from the plain number (composites show their factorisation).
+  - symbol_html: the factorisation with HTML superscripts and a middle dot, the fallback shown until (or if not)
+    KaTeX renders. Built token by token so no backslash literal is needed in Liquid.
+  - race_body: the race curve in a 400 x 100 box: x = bound / 25,000 (10^7 -> 400), y from the zero line
+    (lead of 4k+3 over 4k+1 primes, scaled so the largest |lead| fills 80 units). Empty when race is null.
+  - oeis_top / oeis_count: the first OEIS sequence and the count (count may be null: "too many results").
+  - today: local date for the title bar (UTC timestamp plus the user's offset, R-113).
+  SVG fill and stroke attributes are the one sanctioned use of colour values (black only here).
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script>
+  // Render every [data-tex] element as KaTeX (factorisation); without KaTeX the HTML fallback stays.
+  (function () {
+    function renderTex() {
+      if (!window.katex) return;
+      var nodes = document.querySelectorAll('[data-tex]');
+      for (var i = 0; i < nodes.length; i++) {
+        var tex = nodes[i].getAttribute('data-tex');
+        if (!tex) continue;
+        try {
+          nodes[i].innerHTML = katex.renderToString(tex, { throwOnError: false, output: 'html' });
+        } catch (e) { /* keep the fallback */ }
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderTex);
+    } else {
+      renderTex();
+    }
+  })();
+</script>
+{%- capture svg_logo -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><text x="12" y="16.2" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="black" stroke="none">n</text></svg>
+{%- endcapture -%}
+{%- assign has_num = false -%}
+{%- if ok == true and n and spiral and spiral.cells -%}
+  {%- assign has_num = true -%}
+{%- endif -%}
+{%- assign spiral_size = spiral.size | default: 15 -%}
+{%- assign spiral_box = spiral_size | times: 10 | plus: 10 -%}
+{%- assign spiral_view = "-5 -5 " | append: spiral_box | append: " " | append: spiral_box -%}
+{%- capture spiral_body -%}
+  {%- if has_num -%}
+  <g fill="black">
+    {%- for c in spiral.cells limit: 450 -%}
+    <circle cx="{{ c[0] | times: 10 | plus: 5 }}" cy="{{ c[1] | times: 10 | plus: 5 }}" r="2.9"/>
+    {%- endfor -%}
+  </g>
+  {%- if spiral.mark -%}
+  <circle cx="{{ spiral.mark[0] | times: 10 | plus: 5 }}" cy="{{ spiral.mark[1] | times: 10 | plus: 5 }}" r="6.1" fill="none" stroke="black" stroke-width="1.6"/>
+  {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign n_text = n | append: "" -%}
+{%- assign show_symbol = false -%}
+{%- if symbol_tex != blank and symbol_tex != n_text -%}
+  {%- assign show_symbol = true -%}
+{%- endif -%}
+{%- capture symbol_html -%}
+  {%- assign tokens = symbol_tex | split: " " -%}
+  {%- for t in tokens limit: 12 -%}
+    {%- assign t_html = t | replace: "^{", "<sup>" | replace: "}", "</sup>" -%}
+    {%- if t contains "cdot" -%} &middot; {% else -%}{{ t_html }}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign race_max = 1 -%}
+{%- assign race_min = 0 -%}
+{%- for p in race.points limit: 250 -%}
+  {%- if p[1] > race_max -%}{%- assign race_max = p[1] -%}{%- endif -%}
+  {%- if p[1] < race_min -%}{%- assign race_min = p[1] -%}{%- endif -%}
+{%- endfor -%}
+{%- assign race_span = race_max | minus: race_min | times: 1.0 -%}
+{%- assign race_zero = race_min | times: -80.0 | divided_by: race_span | minus: 90 | times: -1 | round: 1 -%}
+{%- capture race_body -%}
+  {%- if race and race.points.size > 1 -%}
+  <line x1="0" y1="{{ race_zero }}" x2="400" y2="{{ race_zero }}" stroke="black" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <polyline fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="
+    {%- for p in race.points limit: 250 -%}
+    {{ p[0] | divided_by: 25000.0 | round: 1 }},{{ p[1] | minus: race_min | times: 80.0 | divided_by: race_span | minus: 90 | times: -1 | round: 1 }} {% endfor -%}
+  "/>
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign has_race = false -%}
+{%- if race_body != blank -%}{%- assign has_race = true -%}{%- endif -%}
+{%- assign oeis_top = oeis.top | first -%}
+{%- assign has_oeis = false -%}
+{%- if oeis_top and oeis_top.a != blank -%}{%- assign has_oeis = true -%}{%- endif -%}
+{%- assign today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}

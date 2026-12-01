@@ -1,0 +1,43 @@
+{%- comment -%}
+  Full (800x480 OG, 1040x780 X). Science plate: the molecule large on the left (7 of 12 columns), on the
+  right kicker, name, formula, hook, story, two facts and the credit (series grammar in shared.liquid).
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+  <div class="grid gap--large w--full{% unless has_mol %} hidden{% endunless %}">
+    <div class="col--span-7 flex flex--center-x flex--center-y">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="w--full h--[92cqh]">{{ molecule_body }}</svg>
+    </div>
+    <div class="col--span-5 flex flex--col flex--left flex--center-y gap">
+      <span class="label label--small label--underline lg:label--base">{{ category | capitalize }}</span>
+      <span class="title title--xlarge lg:title--xxlarge" data-clamp="2">{{ name }}</span>
+      <span class="title title--base lg:title--large" data-tex="{{ formula_tex | escape }}">{{ formula_html }}</span>
+      <span class="description description--large lg:description--xlarge" data-clamp="2">{{ hook }}</span>
+      <span class="description lg:description--large" data-clamp="4" data-clamp-lg="5">{{ story }}</span>
+      <div class="divider"></div>
+      <div class="grid grid--cols-2 gap">
+        <div class="item">
+          <div class="content">
+            <span class="value value--small lg:value--base value--tnums">{{ weight | round: 2 }}</span>
+            <span class="label label--small">g/mol molar mass</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="content">
+            <span class="value value--small lg:value--base value--tnums">{{ n_atoms }}</span>
+            <span class="label label--small">atoms</span>
+          </div>
+        </div>
+      </div>
+      <span class="label label--small text--gray-30 1bit:text--black" data-clamp="1">{{ credit | default: "PubChem &middot; Wikipedia (CC BY-SA)" }}</span>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_mol %} hidden{% endif %}">
+    <span class="title title--large">Molecule of the Day</span>
+    <span class="description description--large text--center" data-clamp="2">{{ message | default: "No molecule today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Molecule of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

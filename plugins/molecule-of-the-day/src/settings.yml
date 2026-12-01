@@ -1,0 +1,11 @@
+---
+# One molecule per day from a curated list of 120 (PubChem 3D + Wikipedia, built by scripts/build-molecules.mjs);
+# the transform turns it 15 degrees per local hour (spec docs/specs/molecule-of-the-day.md).
+name: Molecule of the Day
+strategy: polling
+polling_url: 'https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/molecule-of-the-day/data/days/{{ "now" | date: "%j" }}.json'
+polling_verb: get
+refresh_interval: 60
+framework_version: latest
+no_screen_padding: "no"
+dark_mode: "no"

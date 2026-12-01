@@ -1,0 +1,1 @@
+{"n":300,"count":13455,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A007090","name":"Numbers in base 4."},{"a":"A055932","name":"Numbers all of whose prime divisors are consecutive primes starting at 2."}]}

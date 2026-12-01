@@ -1,0 +1,57 @@
+{%- comment -%}
+  Full (800x480 OG, 1040x780 X). The equation is the hero: display style, fitted into a box across the top.
+  Under it the name and the kicker (who, year, field). Below, the plot (5 of 12 columns, framed SVG with the
+  y label above and the x label below) on the left; the symbol table, hook, story and credit on the right.
+  Without a plot the symbol table takes the plate (left) at a larger size. The story is the first thing
+  dropped for space: with a plot and 4-5 symbols it shows only on the X (lg:); otherwise on both
+  (story_og; series grammar in shared.liquid).
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+  <div class="flex flex--col flex--center-x gap w--full{% unless has_eq %} hidden{% endunless %}">
+    <div class="flex flex--center-x flex--center-y w--full h--[27cqh]">
+      <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.42">{{ tex_plain }}</span>
+    </div>
+    <div class="flex flex--row flex--wrap flex--center-x flex--bottom gap">
+      <span class="title title--large lg:title--xlarge" data-clamp="1">{{ name | escape }}</span>
+      <span class="label label--small label--underline lg:label--base" data-clamp="1">{{ kicker }}</span>
+    </div>
+    <div class="divider"></div>
+    <div class="grid gap--large w--full">
+      <div class="col--span-5 flex flex--col flex--center-y gap--xsmall">
+        <span class="label label--small text--gray-30 1bit:text--black{% unless has_plot %} hidden{% endunless %}" data-clamp="1">{{ plot.ylabel | escape }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" class="w--full h--[34cqh]{% unless has_plot %} hidden{% endunless %}">{{ plot_body }}</svg>
+        <span class="label label--small text--gray-30 1bit:text--black{% unless has_plot %} hidden{% endunless %}" data-clamp="1">{{ plot.xlabel | escape }}</span>
+        <div class="flex flex--col gap--small w--full{% if has_plot %} hidden{% endif %}">
+          {%- for s in symbols limit: 5 -%}
+          <div class="grid">
+            <span class="col--span-3 flex flex--center-y title title--base lg:title--large" data-tex="{{ s[0] | escape }}">{{ s[0] | escape }}</span>
+            <span class="col--span-9 flex flex--center-y description description--large lg:description--xlarge" data-clamp="1">{{ s[1] | escape }}</span>
+          </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="col--span-7 flex flex--col flex--left flex--center-y gap">
+        <div class="flex flex--col gap--xsmall w--full{% unless has_plot %} hidden{% endunless %}">
+          {%- for s in symbols limit: 5 -%}
+          <div class="grid">
+            <span class="col--span-2 flex flex--center-y title title--small lg:title--base" data-tex="{{ s[0] | escape }}">{{ s[0] | escape }}</span>
+            <span class="col--span-10 flex flex--center-y description lg:description--large" data-clamp="1">{{ s[1] | escape }}</span>
+          </div>
+          {%- endfor -%}
+        </div>
+        <span class="description description--large lg:description--xlarge" data-clamp="2">{{ hook | escape }}</span>
+        <span class="description lg:description--large{% if story == blank %} hidden{% elsif story_og == false %} hidden lg:visible{% endif %}" data-clamp="3">{{ story | escape }}</span>
+        <span class="label label--small text--gray-30 1bit:text--black{% if credit == blank %} hidden{% endif %}" data-clamp="1">{{ credit }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
+    <span class="title title--large">Equation of the Day</span>
+    <span class="description description--large text--center" data-clamp="2">{{ message | default: "No equation today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Equation of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

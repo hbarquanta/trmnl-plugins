@@ -1,0 +1,672 @@
+{
+ "plugin": "borders-in-time",
+ "source": "https://github.com/aourednik/historical-basemaps/tree/4b5039e50d8d2464b065bd76ad6086cd4597108d",
+ "commit": "4b5039e50d8d2464b065bd76ad6086cd4597108d",
+ "credit": "historical-basemaps (A. Ourednik, GPL-3.0)",
+ "licence": "GPL-3.0-only (derived from historical-basemaps; see LICENSE)",
+ "projection": "Equal Earth, central meridian 15 E, viewBox 0 0 1000 520",
+ "vienna_xy": [
+  503.2,
+  92.7
+ ],
+ "count": 54,
+ "entries": [
+  {
+   "year": -123000,
+   "label": "123000 BC",
+   "file": "bc123000.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Neanderthal",
+    "subjecto": "Neanderthal"
+   },
+   "n_states": 3,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -10000,
+   "label": "10000 BC",
+   "file": "bc10000.svg",
+   "vienna": null,
+   "n_states": 10,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -8000,
+   "label": "8000 BC",
+   "file": "bc8000.svg",
+   "vienna": null,
+   "n_states": 11,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -5000,
+   "label": "5000 BC",
+   "file": "bc5000.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Funnel-Beaker",
+    "subjecto": "Funnel-Beaker"
+   },
+   "n_states": 29,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -4000,
+   "label": "4000 BC",
+   "file": "bc4000.svg",
+   "vienna": null,
+   "n_states": 23,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -3000,
+   "label": "3000 BC",
+   "file": "bc3000.svg",
+   "vienna": null,
+   "n_states": 25,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -2000,
+   "label": "2000 BC",
+   "file": "bc2000.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "\u00dan\u011btice",
+    "subjecto": "\u00dan\u011btice"
+   },
+   "n_states": 45,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -1500,
+   "label": "1500 BC",
+   "file": "bc1500.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Urnfield cultures",
+    "subjecto": "Urnfield cultures"
+   },
+   "n_states": 68,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -1000,
+   "label": "1000 BC",
+   "file": "bc1000.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Urnfield cultures",
+    "subjecto": "Urnfield cultures"
+   },
+   "n_states": 69,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -700,
+   "label": "700 BC",
+   "file": "bc700.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Urnfield cultures",
+    "subjecto": "Urnfield cultures"
+   },
+   "n_states": 73,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -500,
+   "label": "500 BC",
+   "file": "bc500.svg",
+   "vienna": null,
+   "n_states": 74,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -400,
+   "label": "400 BC",
+   "file": "bc400.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Hallstatt culture",
+    "subjecto": "Hallstatt culture"
+   },
+   "n_states": 75,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -323,
+   "label": "323 BC",
+   "file": "bc323.svg",
+   "vienna": null,
+   "n_states": 68,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -300,
+   "label": "300 BC",
+   "file": "bc300.svg",
+   "vienna": null,
+   "n_states": 73,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -200,
+   "label": "200 BC",
+   "file": "bc200.svg",
+   "vienna": null,
+   "n_states": 84,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -100,
+   "label": "100 BC",
+   "file": "bc100.svg",
+   "vienna": null,
+   "n_states": 84,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": -1,
+   "label": "1 BC",
+   "file": "bc1.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Boihaenum",
+    "subjecto": "Boihaenum"
+   },
+   "n_states": 76,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 100,
+   "label": "100",
+   "file": "100.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Boihaenum",
+    "subjecto": "Boihaenum"
+   },
+   "n_states": 82,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 200,
+   "label": "200",
+   "file": "200.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Boihaenum",
+    "subjecto": "Boihaenum"
+   },
+   "n_states": 68,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 300,
+   "label": "300",
+   "file": "300.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Rome (Galerius)",
+    "subjecto": "Rome (Galerius)"
+   },
+   "n_states": 71,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 400,
+   "label": "400",
+   "file": "400.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Western Roman Empire",
+    "subjecto": "Western Roman Empire"
+   },
+   "n_states": 74,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 500,
+   "label": "500",
+   "file": "500.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Ostrogoths",
+    "subjecto": "Ostrogoths"
+   },
+   "n_states": 86,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 600,
+   "label": "600",
+   "file": "600.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Ostrogoths",
+    "subjecto": "Ostrogoths"
+   },
+   "n_states": 79,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 700,
+   "label": "700",
+   "file": "700.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Avars",
+    "subjecto": "Avars"
+   },
+   "n_states": 118,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 800,
+   "label": "800",
+   "file": "800.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Slavonic tribes",
+    "subjecto": "Slavonic tribes"
+   },
+   "n_states": 116,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 900,
+   "label": "900",
+   "file": "900.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "East Francia",
+    "subjecto": "East Francia"
+   },
+   "n_states": 135,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1000,
+   "label": "1000",
+   "file": "1000.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 126,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1100,
+   "label": "1100",
+   "file": "1100.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 137,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1200,
+   "label": "1200",
+   "file": "1200.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 128,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1279,
+   "label": "1279",
+   "file": "1279.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 106,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1300,
+   "label": "1300",
+   "file": "1300.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 111,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1400,
+   "label": "1400",
+   "file": "1400.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 108,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1492,
+   "label": "1492",
+   "file": "1492.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 1306,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1500,
+   "label": "1500",
+   "file": "1500.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 138,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1530,
+   "label": "1530",
+   "file": "1530.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 266,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1600,
+   "label": "1600",
+   "file": "1600.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 636,
+   "precision_note": "Borders before 1648 are approximate"
+  },
+  {
+   "year": 1650,
+   "label": "1650",
+   "file": "1650.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 574,
+   "precision_note": null
+  },
+  {
+   "year": 1700,
+   "label": "1700",
+   "file": "1700.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Holy Roman Empire",
+    "subjecto": "Holy Roman Empire"
+   },
+   "n_states": 566,
+   "precision_note": null
+  },
+  {
+   "year": 1715,
+   "label": "1715",
+   "file": "1715.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austrian Empire",
+    "subjecto": "Austrian Empire"
+   },
+   "n_states": 578,
+   "precision_note": null
+  },
+  {
+   "year": 1783,
+   "label": "1783",
+   "file": "1783.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austrian Empire",
+    "subjecto": "Austrian Empire"
+   },
+   "n_states": 530,
+   "precision_note": null
+  },
+  {
+   "year": 1800,
+   "label": "1800",
+   "file": "1800.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austrian Empire",
+    "subjecto": "Austrian Empire"
+   },
+   "n_states": 525,
+   "precision_note": null
+  },
+  {
+   "year": 1815,
+   "label": "1815",
+   "file": "1815.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austrian Empire",
+    "subjecto": "Austrian Empire"
+   },
+   "n_states": 302,
+   "precision_note": null
+  },
+  {
+   "year": 1878,
+   "label": "1878",
+   "file": "1878.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria Hungary",
+    "subjecto": "Austria Hungary"
+   },
+   "n_states": 161,
+   "precision_note": null
+  },
+  {
+   "year": 1880,
+   "label": "1880",
+   "file": "1880.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria Hungary",
+    "subjecto": "Austria Hungary"
+   },
+   "n_states": 158,
+   "precision_note": null
+  },
+  {
+   "year": 1900,
+   "label": "1900",
+   "file": "1900.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria Hungary",
+    "subjecto": "Austria Hungary"
+   },
+   "n_states": 154,
+   "precision_note": null
+  },
+  {
+   "year": 1914,
+   "label": "1914",
+   "file": "1914.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austro-Hungarian Empire",
+    "subjecto": "Austro-Hungarian Empire"
+   },
+   "n_states": 113,
+   "precision_note": null
+  },
+  {
+   "year": 1920,
+   "label": "1920",
+   "file": "1920.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 141,
+   "precision_note": null
+  },
+  {
+   "year": 1930,
+   "label": "1930",
+   "file": "1930.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 138,
+   "precision_note": null
+  },
+  {
+   "year": 1938,
+   "label": "1938",
+   "file": "1938.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Germany",
+    "subjecto": "Germany"
+   },
+   "n_states": 121,
+   "precision_note": null
+  },
+  {
+   "year": 1945,
+   "label": "1945",
+   "file": "1945.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 127,
+   "precision_note": null
+  },
+  {
+   "year": 1960,
+   "label": "1960",
+   "file": "1960.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 155,
+   "precision_note": null
+  },
+  {
+   "year": 1994,
+   "label": "1994",
+   "file": "1994.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 191,
+   "precision_note": null
+  },
+  {
+   "year": 2000,
+   "label": "2000",
+   "file": "2000.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 191,
+   "precision_note": null
+  },
+  {
+   "year": 2010,
+   "label": "2010",
+   "file": "2010.svg",
+   "vienna": {
+    "x": 503.2,
+    "y": 92.7,
+    "name": "Austria",
+    "subjecto": "Austria"
+   },
+   "n_states": 191,
+   "precision_note": null
+  }
+ ]
+}

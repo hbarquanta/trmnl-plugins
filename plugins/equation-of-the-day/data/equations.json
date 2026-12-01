@@ -1,0 +1,4151 @@
+[
+  {
+    "qid": "Q38433",
+    "name": "Newton's second law",
+    "field": "classical mechanics",
+    "year": 1687,
+    "who": "Isaac Newton",
+    "tex": "\\vec F = m\\,\\vec a = \\frac{d\\vec p}{dt}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\vec F",
+        "net force (N)"
+      ],
+      [
+        "m",
+        "mass (kg)"
+      ],
+      [
+        "\\vec a",
+        "acceleration (m/s²)"
+      ],
+      [
+        "\\vec p",
+        "momentum (kg·m/s)"
+      ]
+    ],
+    "hook": "Net force equals the rate at which momentum changes: the core of Newtonian mechanics.",
+    "plot": null,
+    "wiki": "Newton's laws of motion"
+  },
+  {
+    "qid": "Q134465",
+    "name": "Universal gravitation",
+    "field": "classical mechanics",
+    "year": 1687,
+    "who": "Isaac Newton",
+    "tex": "F_{\\rm g} = G {m_1 m_2 \\over r^2}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "F_{\\rm g}",
+        "attractive force (N)"
+      ],
+      [
+        "G",
+        "gravitational constant"
+      ],
+      [
+        "m_1, m_2",
+        "the two masses (kg)"
+      ],
+      [
+        "r",
+        "distance between centres (m)"
+      ]
+    ],
+    "hook": "Joined gravity on Earth with the motions of the heavens: the \"first great unification\".",
+    "plot": {
+      "kind": "function",
+      "expr": "inverse_square",
+      "x": [
+        0.5,
+        5
+      ]
+    },
+    "wiki": "Newton's law of universal gravitation"
+  },
+  {
+    "qid": "Q170282",
+    "name": "Hooke's law",
+    "field": "classical mechanics",
+    "year": 1676,
+    "who": "Robert Hooke",
+    "tex": "F = -k\\,x",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "F",
+        "restoring force (N)"
+      ],
+      [
+        "k",
+        "spring stiffness (N/m)"
+      ],
+      [
+        "x",
+        "extension from rest (m)"
+      ]
+    ],
+    "hook": "Hooke first published his spring law as a Latin anagram, ceiiinosssttuv.",
+    "plot": null,
+    "wiki": "Hooke's law"
+  },
+  {
+    "qid": "Q83219",
+    "name": "Kepler's third law",
+    "field": "classical mechanics",
+    "year": null,
+    "who": "Johannes Kepler",
+    "tex": "T^2 \\propto a^3",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "T",
+        "orbital period"
+      ],
+      [
+        "a",
+        "semi-major axis of the orbit"
+      ]
+    ],
+    "hook": "Built on Tycho Brahe's data, Kepler's laws replaced circles and epicycles with ellipses.",
+    "plot": null,
+    "wiki": "Kepler's laws of planetary motion"
+  },
+  {
+    "qid": "Q875744",
+    "name": "Euler–Lagrange equation",
+    "field": "classical mechanics",
+    "year": null,
+    "who": "Leonhard Euler and Joseph-Louis Lagrange",
+    "tex": "\\frac{\\partial L}{\\partial q_i} = \\frac{\\mathrm{d}}{\\mathrm{d} t} \\left( \\frac{\\partial L}{\\partial \\dot{q}_i} \\right)",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "L",
+        "Lagrangian, T − V (J)"
+      ],
+      [
+        "q_i",
+        "generalised coordinate"
+      ],
+      [
+        "\\dot q_i",
+        "generalised velocity"
+      ]
+    ],
+    "hook": "Its solutions are the paths that make the action stationary.",
+    "plot": null,
+    "wiki": "Euler–Lagrange equation"
+  },
+  {
+    "qid": "Q477921",
+    "name": "Hamilton's equations",
+    "field": "classical mechanics",
+    "year": 1833,
+    "who": "William Rowan Hamilton",
+    "tex": "\\dot q = \\frac{\\partial H}{\\partial p},\\qquad \\dot p = -\\frac{\\partial H}{\\partial q}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "H",
+        "Hamiltonian, total energy (J)"
+      ],
+      [
+        "q",
+        "generalised coordinate"
+      ],
+      [
+        "p",
+        "conjugate momentum"
+      ]
+    ],
+    "hook": "Swaps velocities for momenta and links classical mechanics to quantum mechanics.",
+    "plot": {
+      "kind": "phase",
+      "system": "pendulum"
+    },
+    "wiki": "Hamiltonian mechanics"
+  },
+  {
+    "qid": "Q46276",
+    "name": "Kinetic energy",
+    "field": "classical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "T = \\frac{1}{2} m v^2",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "T",
+        "kinetic energy (J)"
+      ],
+      [
+        "m",
+        "mass (kg)"
+      ],
+      [
+        "v",
+        "speed (m/s)"
+      ]
+    ],
+    "hook": "Equals the work needed to bring a body from rest up to its speed.",
+    "plot": null,
+    "wiki": "Kinetic energy"
+  },
+  {
+    "qid": "Q42213",
+    "name": "Work",
+    "field": "classical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "W = \\int_C \\vec F \\cdot d\\vec r",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "W",
+        "work done (J)"
+      ],
+      [
+        "\\vec F",
+        "applied force (N)"
+      ],
+      [
+        "d\\vec r",
+        "displacement along the path (m)"
+      ]
+    ],
+    "hook": "Work is energy moved into or out of a body by a force acting along a displacement.",
+    "plot": null,
+    "wiki": "Work (physics)"
+  },
+  {
+    "qid": "Q996383",
+    "name": "Euler's rotation equations",
+    "field": "classical mechanics",
+    "year": null,
+    "who": "Leonhard Euler",
+    "tex": "I_1\\dot\\omega_1 + (I_3 - I_2)\\,\\omega_2\\omega_3 = M_1",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "I_i",
+        "principal moments of inertia"
+      ],
+      [
+        "\\omega_i",
+        "body-frame angular velocity"
+      ],
+      [
+        "M_i",
+        "applied torque (N·m)"
+      ]
+    ],
+    "hook": "Written in a frame fixed to the spinning body; without torques they give the Euler top.",
+    "plot": null,
+    "wiki": "Euler's equations (rigid body dynamics)"
+  },
+  {
+    "qid": "Q829360",
+    "name": "Pendulum equation",
+    "field": "classical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "\\ddot\\theta + \\frac{g}{\\ell}\\sin\\theta = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\theta",
+        "swing angle (rad)"
+      ],
+      [
+        "g",
+        "gravitational acceleration"
+      ],
+      [
+        "\\ell",
+        "pendulum length (m)"
+      ]
+    ],
+    "hook": "Simple to state, yet its exact mathematics is quite complicated.",
+    "plot": {
+      "kind": "phase",
+      "system": "pendulum"
+    },
+    "wiki": "Pendulum (mechanics)"
+  },
+  {
+    "qid": "Q190070",
+    "name": "Damped harmonic oscillator",
+    "field": "classical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "m\\ddot x + c\\,\\dot x + k x = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "x",
+        "displacement (m)"
+      ],
+      [
+        "m",
+        "mass (kg)"
+      ],
+      [
+        "c",
+        "damping coefficient (kg/s)"
+      ],
+      [
+        "k",
+        "spring constant (N/m)"
+      ]
+    ],
+    "hook": "Any mass near a stable equilibrium vibrates like this; clocks and radios rely on it.",
+    "plot": {
+      "kind": "function",
+      "expr": "damped_oscillator",
+      "x": [
+        0,
+        20
+      ]
+    },
+    "wiki": "Harmonic oscillator"
+  },
+  {
+    "qid": "Q172881",
+    "name": "Centripetal force",
+    "field": "classical mechanics",
+    "year": 1659,
+    "who": "Christiaan Huygens",
+    "tex": "F = \\frac{m v^2}{r}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "F",
+        "force towards the centre (N)"
+      ],
+      [
+        "m",
+        "mass (kg)"
+      ],
+      [
+        "v",
+        "speed (m/s)"
+      ],
+      [
+        "r",
+        "radius of the path (m)"
+      ]
+    ],
+    "hook": "The centre-seeking force that bends a path into a curve; gravity plays it for orbits.",
+    "plot": null,
+    "wiki": "Centripetal force"
+  },
+  {
+    "qid": "Q48103",
+    "name": "Torque",
+    "field": "classical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "\\vec\\tau = \\vec r \\times \\vec F",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\vec\\tau",
+        "torque (N·m)"
+      ],
+      [
+        "\\vec r",
+        "lever arm from the axis (m)"
+      ],
+      [
+        "\\vec F",
+        "applied force (N)"
+      ]
+    ],
+    "hook": "The rotational twin of force: the twist a screwdriver puts on a screw.",
+    "plot": null,
+    "wiki": "Torque"
+  },
+  {
+    "qid": "Q620602",
+    "name": "Virial theorem",
+    "field": "classical mechanics",
+    "year": 1870,
+    "who": "Rudolf Clausius",
+    "tex": "\\langle T\\rangle = -\\frac12\\sum_i \\langle \\vec F_i \\cdot\\vec r_i\\rangle",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\langle T\\rangle",
+        "time-averaged kinetic energy"
+      ],
+      [
+        "\\vec F_i",
+        "force on particle i"
+      ],
+      [
+        "\\vec r_i",
+        "position of particle i"
+      ]
+    ],
+    "hook": "Gives the average kinetic energy of a bound system without solving its motion.",
+    "plot": null,
+    "wiki": "Virial theorem"
+  },
+  {
+    "qid": "Q834199",
+    "name": "Rocket equation",
+    "field": "classical mechanics",
+    "year": 1903,
+    "who": "Konstantin Tsiolkovsky",
+    "tex": "\\Delta v = v_{\\mathrm e} \\ln \\frac {m_0} {m_{\\mathrm f}}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\Delta v",
+        "change in velocity (m/s)"
+      ],
+      [
+        "v_{\\mathrm e}",
+        "exhaust velocity (m/s)"
+      ],
+      [
+        "m_0",
+        "initial mass with fuel (kg)"
+      ],
+      [
+        "m_{\\mathrm f}",
+        "final dry mass (kg)"
+      ]
+    ],
+    "hook": "A rocket pushes itself forward by throwing part of its own mass out the back.",
+    "plot": null,
+    "wiki": "Tsiolkovsky rocket equation"
+  },
+  {
+    "qid": "Q83152",
+    "name": "Coulomb's law",
+    "field": "electromagnetism",
+    "year": 1785,
+    "who": "Charles-Augustin de Coulomb",
+    "tex": "F = \\frac{1}{4 \\pi \\varepsilon_0} \\frac{q_1 q_2}{r^2}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "F",
+        "electrostatic force (N)"
+      ],
+      [
+        "q_1, q_2",
+        "charges (C)"
+      ],
+      [
+        "r",
+        "separation (m)"
+      ],
+      [
+        "\\varepsilon_0",
+        "vacuum permittivity (F/m)"
+      ]
+    ],
+    "hook": "An inverse-square law for charges, and perhaps the starting point of electromagnetism.",
+    "plot": {
+      "kind": "function",
+      "expr": "inverse_square",
+      "x": [
+        0.5,
+        5
+      ]
+    },
+    "wiki": "Coulomb's law"
+  },
+  {
+    "qid": "Q173356",
+    "name": "Gauss's law",
+    "field": "electromagnetism",
+    "year": null,
+    "who": null,
+    "tex": "\\Phi_E = \\frac{Q}{\\varepsilon_0}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\Phi_E",
+        "electric flux through a closed surface"
+      ],
+      [
+        "Q",
+        "enclosed charge (C)"
+      ],
+      [
+        "\\varepsilon_0",
+        "vacuum permittivity (F/m)"
+      ]
+    ],
+    "hook": "One of Maxwell's equations: electric charge is the source of the electric field.",
+    "plot": null,
+    "wiki": "Gauss's law"
+  },
+  {
+    "qid": "Q1195250",
+    "name": "Gauss's law for magnetism",
+    "field": "electromagnetism",
+    "year": null,
+    "who": null,
+    "tex": "\\nabla \\cdot \\boldsymbol{B}=0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\boldsymbol{B}",
+        "magnetic field (T)"
+      ],
+      [
+        "\\nabla\\cdot",
+        "divergence"
+      ]
+    ],
+    "hook": "Says magnetic monopoles do not exist; the basic magnetic unit is the dipole.",
+    "plot": null,
+    "wiki": "Gauss's law for magnetism"
+  },
+  {
+    "qid": "Q181465",
+    "name": "Faraday's law",
+    "field": "electromagnetism",
+    "year": null,
+    "who": "Michael Faraday",
+    "tex": "\\nabla\\times\\vec E = -\\frac{\\partial \\vec B}{\\partial t}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\vec E",
+        "electric field (V/m)"
+      ],
+      [
+        "\\vec B",
+        "magnetic field (T)"
+      ],
+      [
+        "t",
+        "time (s)"
+      ]
+    ],
+    "hook": "A changing magnetic field induces current: the principle of transformers and generators.",
+    "plot": null,
+    "wiki": "Faraday's law of induction"
+  },
+  {
+    "qid": "Q51500",
+    "name": "Ampère–Maxwell law",
+    "field": "electromagnetism",
+    "year": 1865,
+    "who": "André-Marie Ampère and James Clerk Maxwell",
+    "tex": "\\nabla\\times\\vec B = \\mu_0\\vec J + \\mu_0\\varepsilon_0\\frac{\\partial\\vec E}{\\partial t}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\vec B",
+        "magnetic field (T)"
+      ],
+      [
+        "\\vec J",
+        "current density (A/m²)"
+      ],
+      [
+        "\\mu_0",
+        "vacuum permeability"
+      ],
+      [
+        "\\partial_t\\vec E",
+        "changing electric field"
+      ]
+    ],
+    "hook": "Maxwell extended it to time-varying currents by adding the displacement current.",
+    "plot": null,
+    "wiki": "Ampère's circuital law"
+  },
+  {
+    "qid": "Q533281",
+    "name": "Electromagnetic wave equation",
+    "field": "electromagnetism",
+    "year": null,
+    "who": null,
+    "tex": "\\nabla^2\\vec E = \\frac{1}{c^2}\\frac{\\partial^2\\vec E}{\\partial t^2}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\vec E",
+        "electric field (V/m)"
+      ],
+      [
+        "c",
+        "speed of light (m/s)"
+      ],
+      [
+        "\\nabla^2",
+        "Laplace operator"
+      ]
+    ],
+    "hook": "Describes how light and all electromagnetic waves travel through a medium or vacuum.",
+    "plot": {
+      "kind": "function",
+      "expr": "sine",
+      "x": [
+        0,
+        12.566
+      ]
+    },
+    "wiki": "Electromagnetic wave equation"
+  },
+  {
+    "qid": "Q172137",
+    "name": "Lorentz force",
+    "field": "electromagnetism",
+    "year": 1895,
+    "who": "Hendrik Lorentz",
+    "tex": "\\boldsymbol{F} = q (\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B})",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "q",
+        "charge (C)"
+      ],
+      [
+        "\\boldsymbol{E}",
+        "electric field (V/m)"
+      ],
+      [
+        "\\boldsymbol{v}",
+        "velocity (m/s)"
+      ],
+      [
+        "\\boldsymbol{B}",
+        "magnetic field (T)"
+      ]
+    ],
+    "hook": "The force behind electric motors, particle accelerators and the behaviour of plasmas.",
+    "plot": null,
+    "wiki": "Lorentz force"
+  },
+  {
+    "qid": "Q41591",
+    "name": "Ohm's law",
+    "field": "electromagnetism",
+    "year": 1827,
+    "who": "Georg Ohm",
+    "tex": "V = R \\cdot I",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "V",
+        "voltage (V)"
+      ],
+      [
+        "I",
+        "current (A)"
+      ],
+      [
+        "R",
+        "resistance (Ω)"
+      ]
+    ],
+    "hook": "Current through a conductor is proportional to the voltage across it.",
+    "plot": null,
+    "wiki": "Ohm's law"
+  },
+  {
+    "qid": "Q171340",
+    "name": "Biot–Savart law",
+    "field": "electromagnetism",
+    "year": 1820,
+    "who": "Jean-Baptiste Biot and Félix Savart",
+    "tex": "d\\vec B = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec\\ell\\times\\hat r}{r^2}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "d\\vec B",
+        "field from a wire element (T)"
+      ],
+      [
+        "I",
+        "current (A)"
+      ],
+      [
+        "d\\vec\\ell",
+        "wire element (m)"
+      ],
+      [
+        "r",
+        "distance to the point (m)"
+      ]
+    ],
+    "hook": "The field of a steady current, built up from every small piece of the wire.",
+    "plot": null,
+    "wiki": "Biot–Savart law"
+  },
+  {
+    "qid": "Q504186",
+    "name": "Poynting vector",
+    "field": "electromagnetism",
+    "year": 1884,
+    "who": "John Henry Poynting",
+    "tex": "\\boldsymbol{S} = \\boldsymbol{E} \\times \\boldsymbol{H}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\boldsymbol{S}",
+        "energy flux (W/m²)"
+      ],
+      [
+        "\\boldsymbol{E}",
+        "electric field (V/m)"
+      ],
+      [
+        "\\boldsymbol{H}",
+        "magnetic field strength (A/m)"
+      ]
+    ],
+    "hook": "Points along the flow of electromagnetic energy, in watts per square metre.",
+    "plot": null,
+    "wiki": "Poynting vector"
+  },
+  {
+    "qid": "Q304054",
+    "name": "Charge continuity equation",
+    "field": "electromagnetism",
+    "year": null,
+    "who": null,
+    "tex": "\\frac{\\partial\\rho}{\\partial t} + \\nabla\\cdot\\vec J = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\rho",
+        "charge density (C/m³)"
+      ],
+      [
+        "\\vec J",
+        "current density (A/m²)"
+      ]
+    ],
+    "hook": "Charge in any volume changes only by what flows in or out.",
+    "plot": null,
+    "wiki": "Charge conservation"
+  },
+  {
+    "qid": "Q827688",
+    "name": "Poisson's equation",
+    "field": "electromagnetism",
+    "year": 1823,
+    "who": "Siméon Denis Poisson",
+    "tex": "\\nabla^2\\varphi = -\\frac{\\rho}{\\varepsilon_0}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\varphi",
+        "electric potential (V)"
+      ],
+      [
+        "\\rho",
+        "charge density (C/m³)"
+      ],
+      [
+        "\\varepsilon_0",
+        "vacuum permittivity"
+      ]
+    ],
+    "hook": "Turns a charge or mass distribution into the potential it creates.",
+    "plot": null,
+    "wiki": "Poisson's equation"
+  },
+  {
+    "qid": "Q1064493",
+    "name": "Larmor formula",
+    "field": "electromagnetism",
+    "year": 1897,
+    "who": "Joseph Larmor",
+    "tex": "P=\\frac{q^2 a^2}{6 \\pi \\varepsilon_0 c^3}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "P",
+        "radiated power (W)"
+      ],
+      [
+        "q",
+        "charge (C)"
+      ],
+      [
+        "a",
+        "acceleration (m/s²)"
+      ],
+      [
+        "c",
+        "speed of light (m/s)"
+      ]
+    ],
+    "hook": "Any accelerating charge radiates; this gives the power for slow-moving particles.",
+    "plot": null,
+    "wiki": "Larmor formula"
+  },
+  {
+    "qid": "Q187672",
+    "name": "Kirchhoff's laws",
+    "field": "electromagnetism",
+    "year": 1845,
+    "who": "Gustav Kirchhoff",
+    "tex": "\\sum_k I_k = 0,\\qquad \\sum_k V_k = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "I_k",
+        "currents into a node (A)"
+      ],
+      [
+        "V_k",
+        "voltages around a loop (V)"
+      ]
+    ],
+    "hook": "Two rules for current and voltage that form the basis of network analysis.",
+    "plot": null,
+    "wiki": "Kirchhoff's circuit laws"
+  },
+  {
+    "qid": "Q939318",
+    "name": "RC circuit discharge",
+    "field": "electromagnetism",
+    "year": null,
+    "who": null,
+    "tex": "V(t) = V_0\\,e^{-t/RC}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "V_0",
+        "initial capacitor voltage (V)"
+      ],
+      [
+        "R",
+        "resistance (Ω)"
+      ],
+      [
+        "C",
+        "capacitance (F)"
+      ],
+      [
+        "RC",
+        "time constant (s)"
+      ]
+    ],
+    "hook": "One resistor and one capacitor: the simplest RC circuit, and a basic filter.",
+    "plot": {
+      "kind": "function",
+      "expr": "exp_decay",
+      "x": [
+        0,
+        5
+      ]
+    },
+    "wiki": "RC circuit"
+  },
+  {
+    "qid": "Q191785",
+    "name": "Ideal gas law",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1834,
+    "who": "Benoît Paul Émile Clapeyron",
+    "tex": "p V = n R T",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "p",
+        "pressure (Pa)"
+      ],
+      [
+        "V",
+        "volume (m³)"
+      ],
+      [
+        "n",
+        "amount of gas (mol)"
+      ],
+      [
+        "R",
+        "gas constant (J/(mol·K))"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Combines Boyle's, Charles's, Avogadro's and Gay-Lussac's laws into one equation of state.",
+    "plot": null,
+    "wiki": "Ideal gas law"
+  },
+  {
+    "qid": "Q375553",
+    "name": "Boltzmann's entropy formula",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": "Ludwig Boltzmann",
+    "tex": "S = k_\\mathrm{B}\\ln W",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "S",
+        "entropy (J/K)"
+      ],
+      [
+        "k_\\mathrm{B}",
+        "Boltzmann constant (J/K)"
+      ],
+      [
+        "W",
+        "number of microstates"
+      ]
+    ],
+    "hook": "Entropy counts the microscopic states that look the same from outside.",
+    "plot": null,
+    "wiki": "Boltzmann's entropy formula"
+  },
+  {
+    "qid": "Q179380",
+    "name": "First law of thermodynamics",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "\\Delta U = Q - W",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\Delta U",
+        "change in internal energy (J)"
+      ],
+      [
+        "Q",
+        "heat added to the system (J)"
+      ],
+      [
+        "W",
+        "work done by the system (J)"
+      ]
+    ],
+    "hook": "Energy conservation for heat and work: energy only changes form.",
+    "plot": null,
+    "wiki": "First law of thermodynamics"
+  },
+  {
+    "qid": "Q177045",
+    "name": "Second law of thermodynamics",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": "Rudolf Clausius",
+    "tex": "dS \\ge \\frac{\\delta Q}{T}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "dS",
+        "entropy change (J/K)"
+      ],
+      [
+        "\\delta Q",
+        "heat absorbed (J)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Heat flows by itself only from hot to cold; the law establishes entropy.",
+    "plot": null,
+    "wiki": "Second law of thermodynamics"
+  },
+  {
+    "qid": "Q334631",
+    "name": "Gibbs free energy",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1873,
+    "who": "Josiah Willard Gibbs",
+    "tex": "G = H - T S",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "G",
+        "Gibbs energy (J)"
+      ],
+      [
+        "H",
+        "enthalpy (J)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ],
+      [
+        "S",
+        "entropy (J/K)"
+      ]
+    ],
+    "hook": "At fixed temperature and pressure, it tells whether a chemical reaction can proceed.",
+    "plot": null,
+    "wiki": "Gibbs free energy"
+  },
+  {
+    "qid": "Q834200",
+    "name": "Boltzmann distribution",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1868,
+    "who": "Ludwig Boltzmann",
+    "tex": "p_i = \\frac{e^{-\\varepsilon_i/k_\\mathrm{B}T}}{\\sum_j e^{-\\varepsilon_j/k_\\mathrm{B}T}}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "p_i",
+        "probability of state i"
+      ],
+      [
+        "\\varepsilon_i",
+        "energy of state i (J)"
+      ],
+      [
+        "k_\\mathrm{B}T",
+        "thermal energy (J)"
+      ]
+    ],
+    "hook": "Higher-energy states are exponentially less likely, and temperature sets the scale.",
+    "plot": {
+      "kind": "function",
+      "expr": "exp_decay",
+      "x": [
+        0,
+        5
+      ]
+    },
+    "wiki": "Boltzmann distribution"
+  },
+  {
+    "qid": "Q230963",
+    "name": "Partition function",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "Z(\\beta) = \\sum_i\\exp(-\\beta E_i)",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "Z",
+        "canonical partition function"
+      ],
+      [
+        "E_i",
+        "energy of microstate i (J)"
+      ],
+      [
+        "\\beta",
+        "inverse temperature, 1/kT (1/J)"
+      ]
+    ],
+    "hook": "Energy, free energy, entropy and pressure all follow from it and its derivatives.",
+    "plot": null,
+    "wiki": "Partition function (statistical mechanics)"
+  },
+  {
+    "qid": "Q634965",
+    "name": "Maxwell–Boltzmann distribution",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1860,
+    "who": "James Clerk Maxwell",
+    "tex": "f(v) = 4\\pi v^2\\left(\\frac{m}{2\\pi k_\\mathrm{B}T}\\right)^{3/2} e^{-mv^2/2k_\\mathrm{B}T}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "f(v)",
+        "speed distribution (s/m)"
+      ],
+      [
+        "v",
+        "molecular speed (m/s)"
+      ],
+      [
+        "m",
+        "molecular mass (kg)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "First derived by Maxwell to describe the speeds of particles in an ideal gas.",
+    "plot": {
+      "kind": "function",
+      "expr": "maxwell_boltzmann",
+      "x": [
+        0,
+        2000
+      ]
+    },
+    "wiki": "Maxwell–Boltzmann distribution"
+  },
+  {
+    "qid": "Q212986",
+    "name": "Planck's law",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1900,
+    "who": "Max Planck",
+    "tex": "{\\displaystyle B(\\nu ,T)={\\frac {2h\\nu ^{3}}{c^{2}}}{\\frac {1}{\\exp\\left(\\frac {h\\nu }{k_{\\mathrm {B} }T}\\right)-1}}}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "B(\\nu,T)",
+        "spectral radiance"
+      ],
+      [
+        "\\nu",
+        "frequency (Hz)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ],
+      [
+        "h",
+        "Planck constant (J·s)"
+      ]
+    ],
+    "hook": "Explained the black-body spectrum that classical theory got wrong at high frequencies.",
+    "plot": {
+      "kind": "function",
+      "expr": "blackbody",
+      "x": [
+        0.1,
+        3
+      ]
+    },
+    "wiki": "Planck's law"
+  },
+  {
+    "qid": "Q704747",
+    "name": "Stefan–Boltzmann law",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": "Josef Stefan and Ludwig Boltzmann",
+    "tex": "M_{\\mathrm{b}} = \\sigma T^4",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "M_{\\mathrm{b}}",
+        "radiated power per area (W/m²)"
+      ],
+      [
+        "\\sigma",
+        "Stefan–Boltzmann constant"
+      ],
+      [
+        "T",
+        "absolute temperature (K)"
+      ]
+    ],
+    "hook": "Radiated power grows with the fourth power of a black body's temperature.",
+    "plot": null,
+    "wiki": "Stefan–Boltzmann law"
+  },
+  {
+    "qid": "Q214336",
+    "name": "Wien's displacement law",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": "Wilhelm Wien",
+    "tex": "\\lambda_\\text{max}  = \\frac{b}{T}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\lambda_\\text{max}",
+        "peak wavelength (m)"
+      ],
+      [
+        "b",
+        "Wien's constant (m·K)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Hotter bodies peak at shorter wavelengths; Wien found it years before Planck.",
+    "plot": {
+      "kind": "function",
+      "expr": "blackbody",
+      "x": [
+        0.1,
+        3
+      ]
+    },
+    "wiki": "Wien's displacement law"
+  },
+  {
+    "qid": "Q2347139",
+    "name": "Carnot efficiency",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1824,
+    "who": "Sadi Carnot",
+    "tex": "\\eta\\le 1 - \\frac{T_\\mathrm{c}}{T_\\mathrm{h}}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\eta",
+        "heat-engine efficiency"
+      ],
+      [
+        "T_\\mathrm{c}",
+        "cold reservoir temperature (K)"
+      ],
+      [
+        "T_\\mathrm{h}",
+        "hot reservoir temperature (K)"
+      ]
+    ],
+    "hook": "No heat engine between two reservoirs can beat a reversible one.",
+    "plot": null,
+    "wiki": "Carnot's theorem (thermodynamics)"
+  },
+  {
+    "qid": "Q6510488",
+    "name": "Heat equation",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1822,
+    "who": "Joseph Fourier",
+    "tex": "\\frac{\\partial u}{\\partial t} - \\alpha \\nabla^2 u = 0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "u",
+        "temperature field (K)"
+      ],
+      [
+        "\\alpha",
+        "thermal diffusivity (m²/s)"
+      ],
+      [
+        "t",
+        "time (s)"
+      ]
+    ],
+    "hook": "Fourier built it to model how heat spreads; it now runs through much of mathematics.",
+    "plot": {
+      "kind": "function",
+      "expr": "gaussian",
+      "x": [
+        -4,
+        4
+      ]
+    },
+    "wiki": "Heat equation"
+  },
+  {
+    "qid": "Q255996",
+    "name": "Equipartition theorem",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": null,
+    "tex": "\\left\\langle x_{m}{\\frac {\\partial H}{\\partial x_{n}}}\\right\\rangle =\\delta _{mn}k_{\\text{B}}T",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "H",
+        "Hamiltonian (J)"
+      ],
+      [
+        "x_m",
+        "coordinate or momentum"
+      ],
+      [
+        "k_\\mathrm{B}T",
+        "thermal energy (J)"
+      ]
+    ],
+    "hook": "In equilibrium, energy is shared equally among all its forms, e.g. moving and rotating.",
+    "plot": null,
+    "wiki": "Equipartition theorem"
+  },
+  {
+    "qid": "Q274072",
+    "name": "Fermi–Dirac distribution",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1926,
+    "who": "Enrico Fermi and Paul Dirac",
+    "tex": "\\bar n_i = \\frac{1}{e^{(\\varepsilon_i - \\mu)/k_\\mathrm{B}T} + 1}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\bar n_i",
+        "mean occupation of state i"
+      ],
+      [
+        "\\varepsilon_i",
+        "state energy (J)"
+      ],
+      [
+        "\\mu",
+        "chemical potential (J)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Statistics of particles obeying Pauli exclusion; Fermi and Dirac found it independently.",
+    "plot": null,
+    "wiki": "Fermi–Dirac statistics"
+  },
+  {
+    "qid": "Q191076",
+    "name": "Bose–Einstein distribution",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1924,
+    "who": "Satyendra Nath Bose and Albert Einstein",
+    "tex": "n_i = \\frac{g_i} { \\exp \\left( \\frac{ E_i - \\mu } {k_{\\rm B}T} \\right) - 1 }",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "n_i",
+        "mean particles in level i"
+      ],
+      [
+        "g_i",
+        "degeneracy of level i"
+      ],
+      [
+        "E_i",
+        "level energy (J)"
+      ],
+      [
+        "\\mu",
+        "chemical potential (J)"
+      ]
+    ],
+    "hook": "Particles that crowd into one state explain laser light and superfluid helium.",
+    "plot": null,
+    "wiki": "Bose–Einstein statistics"
+  },
+  {
+    "qid": "Q745416",
+    "name": "Clausius–Clapeyron relation",
+    "field": "thermodynamics & statistical mechanics",
+    "year": null,
+    "who": "Rudolf Clausius and Benoît Paul Émile Clapeyron",
+    "tex": "\\frac{d\\ln p}{dT} = \\frac{L}{R\\,T^2}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "p",
+        "vapour pressure (Pa)"
+      ],
+      [
+        "L",
+        "molar latent heat (J/mol)"
+      ],
+      [
+        "R",
+        "gas constant"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Carnot derived it first, but his work lay largely ignored until it was rediscovered.",
+    "plot": null,
+    "wiki": "Clausius–Clapeyron relation"
+  },
+  {
+    "qid": "Q254329",
+    "name": "Van der Waals equation",
+    "field": "thermodynamics & statistical mechanics",
+    "year": 1873,
+    "who": "Johannes Diderik van der Waals",
+    "tex": "\\left( p +\\frac{a}{{V_\\text{m}}^2} \\right) \\left( V_\\text{m} -b \\right) = RT",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "p",
+        "pressure (Pa)"
+      ],
+      [
+        "V_\\text{m}",
+        "molar volume (m³/mol)"
+      ],
+      [
+        "a",
+        "attraction parameter"
+      ],
+      [
+        "b",
+        "excluded volume per mole"
+      ]
+    ],
+    "hook": "First model of fluids made of finite-size, interacting molecules; from a PhD thesis.",
+    "plot": null,
+    "wiki": "Van der Waals equation"
+  },
+  {
+    "qid": "Q165498",
+    "name": "Schrödinger equation",
+    "field": "quantum mechanics",
+    "year": 1926,
+    "who": "Erwin Schrödinger",
+    "tex": "\\mathrm i\\hbar \\frac{d}{dt} |\\Psi(t)\\rangle = \\hat{H} |\\Psi(t)\\rangle",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "|\\Psi(t)\\rangle",
+        "quantum state"
+      ],
+      [
+        "\\hat{H}",
+        "Hamiltonian operator"
+      ],
+      [
+        "\\hbar",
+        "reduced Planck constant (J·s)"
+      ]
+    ],
+    "hook": "The quantum counterpart of Newton's second law; it earned Schrödinger a Nobel Prize.",
+    "plot": null,
+    "wiki": "Schrödinger equation"
+  },
+  {
+    "qid": "Q44746",
+    "name": "Heisenberg uncertainty principle",
+    "field": "quantum mechanics",
+    "year": 1927,
+    "who": "Werner Heisenberg",
+    "tex": "\\sigma_{x}\\sigma_{p} \\geq \\frac{\\hbar}{2}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\sigma_x",
+        "spread in position (m)"
+      ],
+      [
+        "\\sigma_p",
+        "spread in momentum (kg·m/s)"
+      ],
+      [
+        "\\hbar",
+        "reduced Planck constant"
+      ]
+    ],
+    "hook": "The more precisely position is known, the less precisely momentum can be.",
+    "plot": null,
+    "wiki": "Uncertainty principle"
+  },
+  {
+    "qid": "Q193907",
+    "name": "de Broglie wavelength",
+    "field": "quantum mechanics",
+    "year": 1924,
+    "who": "Louis de Broglie",
+    "tex": "\\lambda = \\frac{h}{p}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\lambda",
+        "wavelength of the particle (m)"
+      ],
+      [
+        "h",
+        "Planck constant (J·s)"
+      ],
+      [
+        "p",
+        "momentum (kg·m/s)"
+      ]
+    ],
+    "hook": "Matter acts as a wave: a beam of electrons diffracts just like light.",
+    "plot": null,
+    "wiki": "Matter wave"
+  },
+  {
+    "qid": "Q12757333",
+    "name": "Planck–Einstein relation",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": null,
+    "tex": "E=h\\nu",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "E",
+        "photon energy (J)"
+      ],
+      [
+        "h",
+        "Planck constant (J·s)"
+      ],
+      [
+        "\\nu",
+        "frequency (Hz)"
+      ]
+    ],
+    "hook": "A photon carries energy in proportion to its frequency.",
+    "plot": null,
+    "wiki": "Planck relation"
+  },
+  {
+    "qid": "Q83213",
+    "name": "Photoelectric equation",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": "Albert Einstein",
+    "tex": "E_\\mathrm{k,max} = h\\nu - \\phi",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "E_\\mathrm{k,max}",
+        "max. photoelectron energy (J)"
+      ],
+      [
+        "h\\nu",
+        "photon energy (J)"
+      ],
+      [
+        "\\phi",
+        "work function (J)"
+      ]
+    ],
+    "hook": "Light knocks electrons out of a material, at odds with classical electromagnetism.",
+    "plot": null,
+    "wiki": "Photoelectric effect"
+  },
+  {
+    "qid": "Q272621",
+    "name": "Dirac equation",
+    "field": "quantum mechanics",
+    "year": 1928,
+    "who": "Paul Dirac",
+    "tex": "\\left(i\\hbar\\gamma^\\mu\\partial_\\mu - mc\\right)\\psi = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\psi",
+        "four-component spinor field"
+      ],
+      [
+        "\\gamma^\\mu",
+        "Dirac gamma matrices"
+      ],
+      [
+        "m",
+        "particle mass (kg)"
+      ]
+    ],
+    "hook": "First to fully unite special relativity with quantum mechanics, for spin-1/2 particles.",
+    "plot": null,
+    "wiki": "Dirac equation"
+  },
+  {
+    "qid": "Q909221",
+    "name": "Particle in a box",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": null,
+    "tex": "E_n = \\frac{n^2 h^2}{8 m L^2}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "E_n",
+        "energy of level n (J)"
+      ],
+      [
+        "n",
+        "quantum number 1, 2, 3, …"
+      ],
+      [
+        "m",
+        "particle mass (kg)"
+      ],
+      [
+        "L",
+        "box width (m)"
+      ]
+    ],
+    "hook": "The textbook model that shows where quantum and classical systems part ways.",
+    "plot": {
+      "kind": "function",
+      "expr": "particle_in_box",
+      "x": [
+        0,
+        1
+      ]
+    },
+    "wiki": "Particle in a box"
+  },
+  {
+    "qid": "Q677864",
+    "name": "Quantum harmonic oscillator",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": null,
+    "tex": "E_n = \\hbar\\omega\\left(n + \\tfrac{1}{2}\\right)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "E_n",
+        "energy of level n (J)"
+      ],
+      [
+        "\\omega",
+        "angular frequency (rad/s)"
+      ],
+      [
+        "n",
+        "quantum number 0, 1, 2, …"
+      ]
+    ],
+    "hook": "One of the few quantum systems with an exact analytical solution.",
+    "plot": {
+      "kind": "function",
+      "expr": "harmonic_well",
+      "x": [
+        -3,
+        3
+      ]
+    },
+    "wiki": "Quantum harmonic oscillator"
+  },
+  {
+    "qid": "Q661248",
+    "name": "Rydberg formula",
+    "field": "quantum mechanics",
+    "year": 1888,
+    "who": "Johannes Rydberg",
+    "tex": "\\frac{1}{\\lambda} = R_\\infty\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\lambda",
+        "emitted wavelength (m)"
+      ],
+      [
+        "R_\\infty",
+        "Rydberg constant (1/m)"
+      ],
+      [
+        "n_1, n_2",
+        "lower and upper levels"
+      ]
+    ],
+    "hook": "Found empirically and only explained theoretically by Bohr in 1913.",
+    "plot": null,
+    "wiki": "Rydberg formula"
+  },
+  {
+    "qid": "Q894014",
+    "name": "Born rule",
+    "field": "quantum mechanics",
+    "year": 1926,
+    "who": "Max Born",
+    "tex": "\\Pr(\\lambda_i) = |\\lang\\lambda_i|\\psi\\rang|^2",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\lambda_i",
+        "measurement outcome (eigenvalue)"
+      ],
+      [
+        "|\\lambda_i\\rangle",
+        "matching eigenstate"
+      ],
+      [
+        "|\\psi\\rangle",
+        "state before measuring"
+      ]
+    ],
+    "hook": "Turns a wave function into the probabilities of measurement outcomes.",
+    "plot": null,
+    "wiki": "Born rule"
+  },
+  {
+    "qid": "Q473322",
+    "name": "Canonical commutation relation",
+    "field": "quantum mechanics",
+    "year": 1925,
+    "who": "Werner Heisenberg, Max Born and Pascual Jordan",
+    "tex": "[\\hat x, \\hat p] = i\\hbar",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\hat x",
+        "position operator"
+      ],
+      [
+        "\\hat p",
+        "momentum operator"
+      ],
+      [
+        "\\hbar",
+        "reduced Planck constant"
+      ]
+    ],
+    "hook": "Postulated as a \"quantum condition\"; it implies the uncertainty principle.",
+    "plot": null,
+    "wiki": "Canonical commutation relation"
+  },
+  {
+    "qid": "Q868967",
+    "name": "Klein–Gordon equation",
+    "field": "quantum mechanics",
+    "year": 1926,
+    "who": "Oskar Klein and Walter Gordon",
+    "tex": "\\frac {1}{c^2} \\frac{\\partial^2}{\\partial t^2} \\psi - \\nabla^2 \\psi + \\frac {m^2 c^2}{\\hbar^2} \\psi = 0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\psi",
+        "scalar field"
+      ],
+      [
+        "m",
+        "particle mass (kg)"
+      ],
+      [
+        "c",
+        "speed of light (m/s)"
+      ]
+    ],
+    "hook": "The relativistic wave equation for spinless particles, found by several authors at once.",
+    "plot": null,
+    "wiki": "Klein–Gordon equation"
+  },
+  {
+    "qid": "Q25424022",
+    "name": "Compton shift",
+    "field": "quantum mechanics",
+    "year": 1923,
+    "who": "Arthur Holly Compton",
+    "tex": "\\lambda' - \\lambda = \\frac{h}{m_\\mathrm{e}c}\\,(1 - \\cos\\theta)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\lambda' - \\lambda",
+        "wavelength shift (m)"
+      ],
+      [
+        "m_\\mathrm{e}",
+        "electron mass (kg)"
+      ],
+      [
+        "\\theta",
+        "scattering angle"
+      ]
+    ],
+    "hook": "X-rays scattered by electrons lose energy, a result that won Compton a Nobel Prize.",
+    "plot": null,
+    "wiki": "Compton scattering"
+  },
+  {
+    "qid": "Q1073295",
+    "name": "Fermi's golden rule",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": "Enrico Fermi",
+    "tex": "\\Gamma _{i\\to f}={\\frac {2\\pi }{\\hbar }}\\left|\\langle f|H'|i\\rangle \\right|^{2}\\rho (E_{f})",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\Gamma_{i\\to f}",
+        "transition rate (1/s)"
+      ],
+      [
+        "H'",
+        "weak perturbation"
+      ],
+      [
+        "\\rho(E_f)",
+        "density of final states"
+      ]
+    ],
+    "hook": "Gives the rate of quantum transitions caused by a weak perturbation.",
+    "plot": null,
+    "wiki": "Fermi's golden rule"
+  },
+  {
+    "qid": "Q175751",
+    "name": "Tunnelling probability",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": null,
+    "tex": "T \\approx e^{-2\\kappa L},\\qquad \\kappa = \\frac{\\sqrt{2m(V_0 - E)}}{\\hbar}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "T",
+        "transmission probability"
+      ],
+      [
+        "L",
+        "barrier width (m)"
+      ],
+      [
+        "V_0 - E",
+        "energy deficit below the top (J)"
+      ],
+      [
+        "m",
+        "particle mass (kg)"
+      ]
+    ],
+    "hook": "Particles pass through barriers that classical mechanics says they cannot cross.",
+    "plot": {
+      "kind": "function",
+      "expr": "exp_decay",
+      "x": [
+        0,
+        5
+      ]
+    },
+    "wiki": "Quantum tunnelling"
+  },
+  {
+    "qid": "Q908669",
+    "name": "Ehrenfest theorem",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": "Paul Ehrenfest",
+    "tex": "\\frac{\\mathrm d}{\\mathrm dt}\\lang A\\rang =\\frac1{\\mathrm i\\hbar}\\lang[A,H]\\rang+\\left\\lang\\frac{\\partial A}{\\partial t}\\right\\rang",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\langle A\\rangle",
+        "expectation value of A"
+      ],
+      [
+        "H",
+        "Hamiltonian"
+      ],
+      [
+        "[A,H]",
+        "commutator of A with H"
+      ]
+    ],
+    "hook": "Expectation values obey a Newton-like law: quantum averages echo classical motion.",
+    "plot": null,
+    "wiki": "Ehrenfest theorem"
+  },
+  {
+    "qid": "Q164296",
+    "name": "Variational principle",
+    "field": "quantum mechanics",
+    "year": null,
+    "who": null,
+    "tex": "E_0 \\le \\frac{\\langle\\psi|\\hat H|\\psi\\rangle}{\\langle\\psi|\\psi\\rangle}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "E_0",
+        "true ground-state energy"
+      ],
+      [
+        "\\psi",
+        "trial wave function"
+      ],
+      [
+        "\\hat H",
+        "Hamiltonian"
+      ]
+    ],
+    "hook": "Tune a trial wave function until its energy is as low as possible.",
+    "plot": null,
+    "wiki": "Variational method (quantum mechanics)"
+  },
+  {
+    "qid": "Q898323",
+    "name": "Feynman path integral",
+    "field": "quantum mechanics",
+    "year": 1948,
+    "who": "Richard Feynman",
+    "tex": "\\langle x_b|e^{-i\\hat Ht/\\hbar}|x_a\\rangle = \\int \\mathcal{D}[x]\\,e^{iS[x]/\\hbar}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "S[x]",
+        "classical action of a path (J·s)"
+      ],
+      [
+        "\\mathcal{D}[x]",
+        "sum over all paths"
+      ],
+      [
+        "x_a, x_b",
+        "start and end points"
+      ]
+    ],
+    "hook": "Replaces the single classical path with a sum over all possible paths.",
+    "plot": null,
+    "wiki": "Path-integral formulation"
+  },
+  {
+    "qid": "Q35875",
+    "name": "Mass–energy equivalence",
+    "field": "relativity & cosmology",
+    "year": 1905,
+    "who": "Albert Einstein",
+    "tex": "E = m c^2",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "E",
+        "rest energy (J)"
+      ],
+      [
+        "m",
+        "mass (kg)"
+      ],
+      [
+        "c",
+        "speed of light (m/s)"
+      ]
+    ],
+    "hook": "Since c squared is huge, a little mass corresponds to an enormous amount of energy.",
+    "plot": null,
+    "wiki": "Mass–energy equivalence"
+  },
+  {
+    "qid": "Q185918",
+    "name": "Time dilation",
+    "field": "relativity & cosmology",
+    "year": null,
+    "who": null,
+    "tex": "\\Delta t' = \\frac{\\Delta t}{\\sqrt{1 - v^2/c^2}}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\Delta t",
+        "proper time of the moving clock"
+      ],
+      [
+        "\\Delta t'",
+        "time in the observer frame"
+      ],
+      [
+        "v",
+        "relative speed (m/s)"
+      ]
+    ],
+    "hook": "Clocks disagree on elapsed time when in relative motion or at different gravity.",
+    "plot": {
+      "kind": "function",
+      "expr": "lorentz_gamma",
+      "x": [
+        0,
+        0.99
+      ]
+    },
+    "wiki": "Time dilation"
+  },
+  {
+    "qid": "Q217255",
+    "name": "Lorentz transformation",
+    "field": "relativity & cosmology",
+    "year": null,
+    "who": "Hendrik Lorentz",
+    "tex": "t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right),\\quad x' = \\gamma\\,(x - vt)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\gamma",
+        "Lorentz factor"
+      ],
+      [
+        "v",
+        "relative velocity (m/s)"
+      ],
+      [
+        "x, t",
+        "coordinates in one frame"
+      ]
+    ],
+    "hook": "Converts space and time coordinates between frames in uniform relative motion.",
+    "plot": {
+      "kind": "function",
+      "expr": "lorentz_gamma",
+      "x": [
+        0,
+        0.99
+      ]
+    },
+    "wiki": "Lorentz transformation"
+  },
+  {
+    "qid": "Q3502299",
+    "name": "Energy–momentum relation",
+    "field": "relativity & cosmology",
+    "year": null,
+    "who": null,
+    "tex": "E^2 = p^2 c^2 + m^2 c^4",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "E",
+        "total energy (J)"
+      ],
+      [
+        "p",
+        "momentum (kg·m/s)"
+      ],
+      [
+        "m",
+        "rest mass (kg)"
+      ]
+    ],
+    "hook": "Extends mass–energy equivalence to bodies that carry momentum.",
+    "plot": null,
+    "wiki": "Energy–momentum relation"
+  },
+  {
+    "qid": "Q273711",
+    "name": "Einstein field equations",
+    "field": "relativity & cosmology",
+    "year": 1915,
+    "who": "Albert Einstein",
+    "tex": "G_{\\mu \\nu} + \\Lambda g_{\\mu \\nu} = \\frac{8 \\pi G}{c^4} T_{\\mu \\nu}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "G_{\\mu\\nu}",
+        "Einstein (curvature) tensor"
+      ],
+      [
+        "g_{\\mu\\nu}",
+        "metric tensor"
+      ],
+      [
+        "\\Lambda",
+        "cosmological constant"
+      ],
+      [
+        "T_{\\mu\\nu}",
+        "stress–energy tensor"
+      ]
+    ],
+    "hook": "Relate the curvature of spacetime to the matter and energy within it.",
+    "plot": null,
+    "wiki": "Einstein field equations"
+  },
+  {
+    "qid": "Q72755",
+    "name": "Schwarzschild radius",
+    "field": "relativity & cosmology",
+    "year": 1916,
+    "who": "Karl Schwarzschild",
+    "tex": "r_s = \\frac{2 M G}{c^2}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "r_s",
+        "event horizon radius (m)"
+      ],
+      [
+        "G",
+        "gravitational constant"
+      ],
+      [
+        "M",
+        "mass (kg)"
+      ]
+    ],
+    "hook": "Every mass has one: the horizon size it would have as a black hole.",
+    "plot": null,
+    "wiki": "Schwarzschild radius"
+  },
+  {
+    "qid": "Q467736",
+    "name": "Friedmann equation",
+    "field": "relativity & cosmology",
+    "year": 1922,
+    "who": "Alexander Friedmann",
+    "tex": "\\left(\\frac{\\dot a}{a}\\right)^2 = \\frac{8\\pi G}{3}\\rho - \\frac{kc^2}{a^2} + \\frac{\\Lambda c^2}{3}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "a",
+        "cosmic scale factor"
+      ],
+      [
+        "\\rho",
+        "mass density (kg/m³)"
+      ],
+      [
+        "k",
+        "spatial curvature"
+      ],
+      [
+        "\\Lambda",
+        "cosmological constant"
+      ]
+    ],
+    "hook": "Govern cosmic expansion in homogeneous, isotropic models of the universe.",
+    "plot": null,
+    "wiki": "Friedmann equations"
+  },
+  {
+    "qid": "Q179916",
+    "name": "Hubble–Lemaître law",
+    "field": "relativity & cosmology",
+    "year": 1929,
+    "who": "Edwin Hubble",
+    "tex": "v=H_0D",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "v",
+        "recession velocity (km/s)"
+      ],
+      [
+        "H_0",
+        "Hubble constant (km/s/Mpc)"
+      ],
+      [
+        "D",
+        "distance to the galaxy (Mpc)"
+      ]
+    ],
+    "hook": "The farther a galaxy is from Earth, the faster it moves away.",
+    "plot": null,
+    "wiki": "Hubble's law"
+  },
+  {
+    "qid": "Q656181",
+    "name": "Gravitational redshift",
+    "field": "relativity & cosmology",
+    "year": 1907,
+    "who": "Albert Einstein",
+    "tex": "1 + z = \\frac{1}{\\sqrt{1 - \\dfrac{2GM}{rc^2}}}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "z",
+        "redshift"
+      ],
+      [
+        "M",
+        "mass of the body (kg)"
+      ],
+      [
+        "r",
+        "radius where light leaves (m)"
+      ]
+    ],
+    "hook": "Light climbing out of a gravity well loses energy; Einstein described it in 1907.",
+    "plot": null,
+    "wiki": "Gravitational redshift"
+  },
+  {
+    "qid": "Q5533988",
+    "name": "Geodesic equation",
+    "field": "relativity & cosmology",
+    "year": null,
+    "who": null,
+    "tex": "\\frac{d^2x^\\mu}{d\\tau^2} + \\Gamma^\\mu_{\\alpha\\beta}\\frac{dx^\\alpha}{d\\tau}\\frac{dx^\\beta}{d\\tau} = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "x^\\mu",
+        "spacetime coordinates"
+      ],
+      [
+        "\\tau",
+        "proper time (s)"
+      ],
+      [
+        "\\Gamma^\\mu_{\\alpha\\beta}",
+        "Christoffel symbols"
+      ]
+    ],
+    "hook": "Free-falling bodies follow the straightest paths in curved spacetime.",
+    "plot": null,
+    "wiki": "Geodesics in general relativity"
+  },
+  {
+    "qid": "Q464794",
+    "name": "Spacetime interval",
+    "field": "relativity & cosmology",
+    "year": null,
+    "who": "Hermann Minkowski",
+    "tex": "ds^2 = -c^2dt^2 + dx^2 + dy^2 + dz^2",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "ds^2",
+        "invariant interval (m²)"
+      ],
+      [
+        "c\\,dt",
+        "time separation (m)"
+      ],
+      [
+        "dx, dy, dz",
+        "space separations (m)"
+      ]
+    ],
+    "hook": "The interval between two events is the same in every inertial frame.",
+    "plot": null,
+    "wiki": "Minkowski spacetime"
+  },
+  {
+    "qid": "Q497396",
+    "name": "Hawking temperature",
+    "field": "relativity & cosmology",
+    "year": 1974,
+    "who": "Stephen Hawking",
+    "tex": "T_\\mathrm{H} = \\frac{\\hbar c^3}{8\\pi G M k_\\mathrm{B}}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "T_\\mathrm{H}",
+        "black-hole temperature (K)"
+      ],
+      [
+        "M",
+        "black-hole mass (kg)"
+      ],
+      [
+        "k_\\mathrm{B}",
+        "Boltzmann constant"
+      ]
+    ],
+    "hook": "Black holes should glow faintly by quantum effects, far too dimly to detect yet.",
+    "plot": null,
+    "wiki": "Hawking radiation"
+  },
+  {
+    "qid": "Q193846",
+    "name": "Wave equation",
+    "field": "waves & optics",
+    "year": null,
+    "who": null,
+    "tex": "\\frac{\\partial^2 u}{\\partial t^2} = c^2 \\nabla^2 u",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "u",
+        "displacement of the wave"
+      ],
+      [
+        "c",
+        "wave speed (m/s)"
+      ],
+      [
+        "t",
+        "time (s)"
+      ]
+    ],
+    "hook": "One equation for water waves, sound, seismic waves and light.",
+    "plot": {
+      "kind": "function",
+      "expr": "sine",
+      "x": [
+        0,
+        12.566
+      ]
+    },
+    "wiki": "Wave equation"
+  },
+  {
+    "qid": "Q208391",
+    "name": "Snell's law",
+    "field": "waves & optics",
+    "year": null,
+    "who": "Willebrord Snellius",
+    "tex": "n_1\\sin\\theta_1 = n_2\\sin\\theta_2",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "n_1, n_2",
+        "refractive indices"
+      ],
+      [
+        "\\theta_1",
+        "angle of incidence"
+      ],
+      [
+        "\\theta_2",
+        "angle of refraction"
+      ]
+    ],
+    "hook": "Fixes how much light bends when it crosses from one medium into another.",
+    "plot": null,
+    "wiki": "Snell's law"
+  },
+  {
+    "qid": "Q76436",
+    "name": "Doppler effect",
+    "field": "waves & optics",
+    "year": 1842,
+    "who": "Christian Doppler",
+    "tex": "f = \\left( \\frac{c + v_\\text{r}}{c + v_\\text{s}} \\right) f_0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "f",
+        "observed frequency (Hz)"
+      ],
+      [
+        "f_0",
+        "emitted frequency (Hz)"
+      ],
+      [
+        "c",
+        "wave speed (m/s)"
+      ],
+      [
+        "v_\\text{r}, v_\\text{s}",
+        "receiver, source speeds"
+      ]
+    ],
+    "hook": "Why a passing vehicle sounds higher as it approaches and lower as it recedes.",
+    "plot": null,
+    "wiki": "Doppler effect"
+  },
+  {
+    "qid": "Q847354",
+    "name": "Bragg's law",
+    "field": "waves & optics",
+    "year": null,
+    "who": "William Lawrence Bragg and William Henry Bragg",
+    "tex": "n\\lambda = 2d\\sin\\theta",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "n",
+        "diffraction order"
+      ],
+      [
+        "\\lambda",
+        "wavelength (m)"
+      ],
+      [
+        "d",
+        "lattice plane spacing (m)"
+      ],
+      [
+        "\\theta",
+        "glancing angle"
+      ]
+    ],
+    "hook": "Crystal planes reflect X-rays only at angles set by their spacing.",
+    "plot": null,
+    "wiki": "Bragg's law"
+  },
+  {
+    "qid": "Q283724",
+    "name": "Thin lens equation",
+    "field": "waves & optics",
+    "year": null,
+    "who": null,
+    "tex": "\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "f",
+        "focal length (m)"
+      ],
+      [
+        "u",
+        "object distance (m)"
+      ],
+      [
+        "v",
+        "image distance (m)"
+      ]
+    ],
+    "hook": "Treats a lens as having no thickness, which makes ray tracing simple.",
+    "plot": null,
+    "wiki": "Thin lens"
+  },
+  {
+    "qid": "Q653294",
+    "name": "Grating equation",
+    "field": "waves & optics",
+    "year": null,
+    "who": null,
+    "tex": "d\\sin(\\alpha_n)=n\\lambda",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "d",
+        "groove spacing (m)"
+      ],
+      [
+        "\\alpha_n",
+        "angle of order n"
+      ],
+      [
+        "n",
+        "diffraction order"
+      ],
+      [
+        "\\lambda",
+        "wavelength (m)"
+      ]
+    ],
+    "hook": "A periodic structure splits light into beams at angles set by wavelength.",
+    "plot": null,
+    "wiki": "Diffraction grating"
+  },
+  {
+    "qid": "Q740898",
+    "name": "Rayleigh criterion",
+    "field": "waves & optics",
+    "year": null,
+    "who": "Lord Rayleigh",
+    "tex": "\\sin \\theta = 1.22 \\frac{\\lambda}{D}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\theta",
+        "smallest resolvable angle"
+      ],
+      [
+        "\\lambda",
+        "wavelength (m)"
+      ],
+      [
+        "D",
+        "aperture diameter (m)"
+      ]
+    ],
+    "hook": "Sets how finely a telescope, microscope, camera or eye can separate details.",
+    "plot": null,
+    "wiki": "Angular resolution"
+  },
+  {
+    "qid": "Q193709",
+    "name": "Rayleigh scattering",
+    "field": "waves & optics",
+    "year": null,
+    "who": "Lord Rayleigh",
+    "tex": "I \\propto \\frac{I_0}{\\lambda^4}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "I",
+        "scattered intensity"
+      ],
+      [
+        "I_0",
+        "incident intensity"
+      ],
+      [
+        "\\lambda",
+        "wavelength (m)"
+      ]
+    ],
+    "hook": "Blue light scatters far more than red in air, by the inverse fourth power of wavelength.",
+    "plot": null,
+    "wiki": "Rayleigh scattering"
+  },
+  {
+    "qid": "Q838055",
+    "name": "Fresnel equations",
+    "field": "waves & optics",
+    "year": null,
+    "who": "Augustin-Jean Fresnel",
+    "tex": "r_\\mathrm{s} = \\frac{n_1\\cos\\theta_\\mathrm{i} - n_2\\cos\\theta_\\mathrm{t}}{n_1\\cos\\theta_\\mathrm{i} + n_2\\cos\\theta_\\mathrm{t}}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "r_\\mathrm{s}",
+        "s-polarised reflection amplitude"
+      ],
+      [
+        "n_1, n_2",
+        "refractive indices"
+      ],
+      [
+        "\\theta_\\mathrm{i}, \\theta_\\mathrm{t}",
+        "incident, transmitted angles"
+      ]
+    ],
+    "hook": "Fresnel realised light is a transverse wave and made polarisation quantitative.",
+    "plot": null,
+    "wiki": "Fresnel equations"
+  },
+  {
+    "qid": "Q860615",
+    "name": "Helmholtz equation",
+    "field": "waves & optics",
+    "year": null,
+    "who": "Hermann von Helmholtz",
+    "tex": "(\\Delta+k^2)\\phi = 0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\phi",
+        "field amplitude"
+      ],
+      [
+        "k",
+        "wave number (1/m)"
+      ],
+      [
+        "\\Delta",
+        "Laplace operator"
+      ]
+    ],
+    "hook": "The eigenvalue problem of the Laplacian, met in waves, diffusion and quantum mechanics.",
+    "plot": null,
+    "wiki": "Helmholtz equation"
+  },
+  {
+    "qid": "Q201321",
+    "name": "Navier–Stokes equations",
+    "field": "fluids",
+    "year": null,
+    "who": "Claude-Louis Navier and George Gabriel Stokes",
+    "tex": "\\rho\\left(\\frac{\\partial\\vec u}{\\partial t} + \\vec u\\cdot\\nabla\\vec u\\right) = -\\nabla p + \\mu\\nabla^2\\vec u + \\vec f",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\vec u",
+        "flow velocity (m/s)"
+      ],
+      [
+        "p",
+        "pressure (Pa)"
+      ],
+      [
+        "\\mu",
+        "dynamic viscosity (Pa·s)"
+      ],
+      [
+        "\\rho",
+        "density (kg/m³)"
+      ],
+      [
+        "\\vec f",
+        "body force density (N/m³)"
+      ]
+    ],
+    "hook": "Momentum balance for viscous fluids, built up over decades by Navier and Stokes.",
+    "plot": null,
+    "wiki": "Navier–Stokes equations"
+  },
+  {
+    "qid": "Q181328",
+    "name": "Bernoulli's equation",
+    "field": "fluids",
+    "year": 1738,
+    "who": "Daniel Bernoulli",
+    "tex": "p + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{const}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "p",
+        "pressure (Pa)"
+      ],
+      [
+        "\\rho",
+        "density (kg/m³)"
+      ],
+      [
+        "v",
+        "flow speed (m/s)"
+      ],
+      [
+        "h",
+        "height (m)"
+      ]
+    ],
+    "hook": "Where a fluid speeds up, its pressure drops.",
+    "plot": null,
+    "wiki": "Bernoulli's principle"
+  },
+  {
+    "qid": "Q375175",
+    "name": "Euler equations",
+    "field": "fluids",
+    "year": null,
+    "who": "Leonhard Euler",
+    "tex": "\\frac{\\partial \\mathbf{v}}{\\partial t} + (\\mathbf{v}\\cdot \\nabla)\\mathbf{v} = \\mathbf{g} - \\frac{1}{\\rho}\\nabla p",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\mathbf{v}",
+        "flow velocity (m/s)"
+      ],
+      [
+        "p",
+        "pressure (Pa)"
+      ],
+      [
+        "\\rho",
+        "density (kg/m³)"
+      ],
+      [
+        "\\mathbf{g}",
+        "gravity (m/s²)"
+      ]
+    ],
+    "hook": "Navier–Stokes without viscosity or heat conduction: the ideal fluid.",
+    "plot": null,
+    "wiki": "Euler equations (fluid dynamics)"
+  },
+  {
+    "qid": "Q217219",
+    "name": "Continuity equation",
+    "field": "fluids",
+    "year": null,
+    "who": null,
+    "tex": "\\frac{\\partial\\rho}{\\partial t} + \\nabla\\cdot(\\rho\\vec u) = 0",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\rho",
+        "density (kg/m³)"
+      ],
+      [
+        "\\vec u",
+        "flow velocity (m/s)"
+      ]
+    ],
+    "hook": "The local form of a conservation law: what flows out must have been inside.",
+    "plot": null,
+    "wiki": "Continuity equation"
+  },
+  {
+    "qid": "Q178932",
+    "name": "Reynolds number",
+    "field": "fluids",
+    "year": 1883,
+    "who": "Osborne Reynolds",
+    "tex": "\\mathit{Re} = \\frac{v l}{\\nu} = \\frac{\\rho v l}{\\eta}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "v",
+        "flow speed (m/s)"
+      ],
+      [
+        "l",
+        "characteristic length (m)"
+      ],
+      [
+        "\\nu",
+        "kinematic viscosity (m²/s)"
+      ],
+      [
+        "\\eta",
+        "dynamic viscosity (Pa·s)"
+      ]
+    ],
+    "hook": "Inertia over viscosity: low means laminar flow, high means turbulence.",
+    "plot": null,
+    "wiki": "Reynolds number"
+  },
+  {
+    "qid": "Q824561",
+    "name": "Stokes' law",
+    "field": "fluids",
+    "year": 1851,
+    "who": "George Gabriel Stokes",
+    "tex": "F_\\mathrm{D} = 6 \\pi \\eta r v",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "F_\\mathrm{D}",
+        "drag force (N)"
+      ],
+      [
+        "\\eta",
+        "dynamic viscosity (Pa·s)"
+      ],
+      [
+        "r",
+        "sphere radius (m)"
+      ],
+      [
+        "v",
+        "speed (m/s)"
+      ]
+    ],
+    "hook": "Drag on a small sphere creeping through a viscous fluid at low Reynolds number.",
+    "plot": null,
+    "wiki": "Stokes's law"
+  },
+  {
+    "qid": "Q869854",
+    "name": "Hagen–Poiseuille equation",
+    "field": "fluids",
+    "year": 1838,
+    "who": "Jean Léonard Marie Poiseuille and Gotthilf Heinrich Ludwig Hagen",
+    "tex": "\\frac{\\mathrm dp}{\\mathrm dx}=\\frac {8\\mu Q}{\\pi r^4}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\mathrm dp/\\mathrm dx",
+        "pressure gradient (Pa/m)"
+      ],
+      [
+        "\\mu",
+        "dynamic viscosity (Pa·s)"
+      ],
+      [
+        "Q",
+        "volume flow rate (m³/s)"
+      ],
+      [
+        "r",
+        "pipe radius (m)"
+      ]
+    ],
+    "hook": "Laminar flow in a pipe, from lung airways to a drinking straw or a needle.",
+    "plot": null,
+    "wiki": "Hagen–Poiseuille equation"
+  },
+  {
+    "qid": "Q181404",
+    "name": "Archimedes' principle",
+    "field": "fluids",
+    "year": null,
+    "who": "Archimedes",
+    "tex": "F_\\mathrm{b} = \\rho_\\mathrm{f}\\,V g",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "F_\\mathrm{b}",
+        "buoyant force (N)"
+      ],
+      [
+        "\\rho_\\mathrm{f}",
+        "fluid density (kg/m³)"
+      ],
+      [
+        "V",
+        "displaced volume (m³)"
+      ],
+      [
+        "g",
+        "gravitational acceleration"
+      ]
+    ],
+    "hook": "The upward push on an immersed body equals the weight of fluid it displaces.",
+    "plot": null,
+    "wiki": "Archimedes' principle"
+  },
+  {
+    "qid": "Q507505",
+    "name": "Arrhenius equation",
+    "field": "chemistry",
+    "year": 1889,
+    "who": "Svante Arrhenius",
+    "tex": "k=Ae^{-E_a/(R T)}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "k",
+        "rate constant"
+      ],
+      [
+        "A",
+        "pre-exponential factor"
+      ],
+      [
+        "E_a",
+        "activation energy (J/mol)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "How reaction rates rise with temperature; Arrhenius built on van 't Hoff's work.",
+    "plot": {
+      "kind": "function",
+      "expr": "arrhenius",
+      "x": [
+        250,
+        1000
+      ]
+    },
+    "wiki": "Arrhenius equation"
+  },
+  {
+    "qid": "Q1092204",
+    "name": "Eyring equation",
+    "field": "chemistry",
+    "year": 1935,
+    "who": "Henry Eyring, Meredith Gwynne Evans and Michael Polanyi",
+    "tex": "k = \\frac{k_\\mathrm{B}T}{h}\\,e^{-\\Delta G^\\ddagger/RT}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "k",
+        "rate constant (1/s)"
+      ],
+      [
+        "\\Delta G^\\ddagger",
+        "Gibbs energy of activation"
+      ],
+      [
+        "k_\\mathrm{B}T/h",
+        "attempt frequency (1/s)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Rates from transition state theory, found almost simultaneously by three scientists.",
+    "plot": null,
+    "wiki": "Eyring equation"
+  },
+  {
+    "qid": "Q904041",
+    "name": "First-order rate law",
+    "field": "chemistry",
+    "year": null,
+    "who": null,
+    "tex": "-\\frac{d[\\mathrm{A}]}{dt} = k[\\mathrm{A}],\\qquad [\\mathrm{A}] = [\\mathrm{A}]_0\\,e^{-kt}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "[\\mathrm{A}]",
+        "concentration of A (mol/L)"
+      ],
+      [
+        "k",
+        "rate constant (1/s)"
+      ],
+      [
+        "t",
+        "time (s)"
+      ]
+    ],
+    "hook": "Reaction rate written as a power law in the concentrations of the reactants.",
+    "plot": {
+      "kind": "function",
+      "expr": "exp_decay",
+      "x": [
+        0,
+        5
+      ]
+    },
+    "wiki": "Rate equation"
+  },
+  {
+    "qid": "Q751124",
+    "name": "Nernst equation",
+    "field": "chemistry",
+    "year": null,
+    "who": "Walther Nernst",
+    "tex": "E_{\\mathrm{cell}}=E_{\\mathrm{cell}}^\\ominus-\\frac{RT}{zF}\\ln Q_\\mathrm{r}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "E^\\ominus_{\\mathrm{cell}}",
+        "standard cell potential (V)"
+      ],
+      [
+        "z",
+        "electrons transferred"
+      ],
+      [
+        "F",
+        "Faraday constant (C/mol)"
+      ],
+      [
+        "Q_\\mathrm{r}",
+        "reaction quotient"
+      ]
+    ],
+    "hook": "Gives an electrode potential from its standard value, temperature and activities.",
+    "plot": null,
+    "wiki": "Nernst equation"
+  },
+  {
+    "qid": "Q601818",
+    "name": "Henderson–Hasselbalch equation",
+    "field": "chemistry",
+    "year": null,
+    "who": null,
+    "tex": "\\mathrm{pH} = \\mathrm{p}K_\\mathrm{a} + \\log_{10}\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\mathrm{p}K_\\mathrm{a}",
+        "acid dissociation constant, −log"
+      ],
+      [
+        "[\\mathrm{A^-}]",
+        "conjugate base conc. (mol/L)"
+      ],
+      [
+        "[\\mathrm{HA}]",
+        "weak acid conc. (mol/L)"
+      ]
+    ],
+    "hook": "The everyday tool for estimating the pH of a buffer solution.",
+    "plot": null,
+    "wiki": "Henderson–Hasselbalch equation"
+  },
+  {
+    "qid": "Q217351",
+    "name": "Beer–Lambert law",
+    "field": "chemistry",
+    "year": null,
+    "who": "August Beer and Johann Heinrich Lambert",
+    "tex": "A = \\varepsilon\\,c\\,\\ell = \\log_{10}\\frac{I_0}{I}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "A",
+        "absorbance"
+      ],
+      [
+        "\\varepsilon",
+        "absorption coefficient (L/(mol·cm))"
+      ],
+      [
+        "c",
+        "concentration (mol/L)"
+      ],
+      [
+        "\\ell",
+        "path length (cm)"
+      ]
+    ],
+    "hook": "Light absorbed by a solution grows in proportion to its concentration.",
+    "plot": {
+      "kind": "function",
+      "expr": "exp_decay",
+      "x": [
+        0,
+        5
+      ]
+    },
+    "wiki": "Beer–Lambert law"
+  },
+  {
+    "qid": "Q574862",
+    "name": "Van 't Hoff equation",
+    "field": "chemistry",
+    "year": 1884,
+    "who": "Jacobus Henricus van 't Hoff",
+    "tex": "\\frac{d\\ln K}{dT} = \\frac{\\Delta_\\mathrm{r}H^\\circ}{RT^2}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "K",
+        "equilibrium constant"
+      ],
+      [
+        "\\Delta_\\mathrm{r}H^\\circ",
+        "standard reaction enthalpy"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "How an equilibrium constant shifts with temperature, given the reaction enthalpy.",
+    "plot": null,
+    "wiki": "Van 't Hoff equation"
+  },
+  {
+    "qid": "Q857809",
+    "name": "Equilibrium constant and Gibbs energy",
+    "field": "chemistry",
+    "year": null,
+    "who": null,
+    "tex": "\\Delta_\\mathrm{r}G^\\circ = -RT\\ln K",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\Delta_\\mathrm{r}G^\\circ",
+        "standard reaction Gibbs energy"
+      ],
+      [
+        "K",
+        "equilibrium constant"
+      ],
+      [
+        "R",
+        "gas constant (J/(mol·K))"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "At equilibrium a reaction mixture shows no tendency to change further.",
+    "plot": null,
+    "wiki": "Equilibrium constant"
+  },
+  {
+    "qid": "Q633824",
+    "name": "Born–Oppenheimer approximation",
+    "field": "chemistry",
+    "year": 1927,
+    "who": "Max Born and J. Robert Oppenheimer",
+    "tex": "\\Psi(\\mathbf r,\\mathbf R) \\approx \\psi_\\mathrm{el}(\\mathbf r;\\mathbf R)\\,\\chi_\\mathrm{nuc}(\\mathbf R)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\mathbf r",
+        "electron coordinates"
+      ],
+      [
+        "\\mathbf R",
+        "nuclear coordinates"
+      ],
+      [
+        "\\psi_\\mathrm{el}",
+        "electronic wave function"
+      ],
+      [
+        "\\chi_\\mathrm{nuc}",
+        "nuclear wave function"
+      ]
+    ],
+    "hook": "Heavy nuclei sit still while electrons move; Oppenheimer proposed it as a student.",
+    "plot": null,
+    "wiki": "Born–Oppenheimer approximation"
+  },
+  {
+    "qid": "Q666988",
+    "name": "Roothaan–Hall equations",
+    "field": "chemistry",
+    "year": 1951,
+    "who": "Clemens C. J. Roothaan and George G. Hall",
+    "tex": "\\mathbf F\\mathbf C = \\mathbf S\\mathbf C\\boldsymbol\\varepsilon",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\mathbf F",
+        "Fock matrix"
+      ],
+      [
+        "\\mathbf C",
+        "orbital coefficients"
+      ],
+      [
+        "\\mathbf S",
+        "basis overlap matrix"
+      ],
+      [
+        "\\boldsymbol\\varepsilon",
+        "orbital energies"
+      ]
+    ],
+    "hook": "Hartree–Fock in a finite basis of Gaussian or Slater orbitals, for closed shells.",
+    "plot": null,
+    "wiki": "Roothaan equations"
+  },
+  {
+    "qid": "Q3272140",
+    "name": "Kohn–Sham equations",
+    "field": "chemistry",
+    "year": null,
+    "who": null,
+    "tex": "\\left(-\\frac{\\hbar^2}{2m}\\nabla^2 + v_\\mathrm{eff}(\\mathbf r)\\right)\\varphi_i = \\varepsilon_i\\varphi_i",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\varphi_i",
+        "Kohn–Sham orbital"
+      ],
+      [
+        "v_\\mathrm{eff}",
+        "effective potential incl. XC"
+      ],
+      [
+        "\\varepsilon_i",
+        "orbital energy"
+      ]
+    ],
+    "hook": "Swap interacting electrons for fictitious non-interacting ones to find the ground state.",
+    "plot": null,
+    "wiki": "Kohn–Sham equations"
+  },
+  {
+    "qid": "Q898493",
+    "name": "Lennard-Jones potential",
+    "field": "chemistry",
+    "year": null,
+    "who": "John Lennard-Jones",
+    "tex": "V_{\\text{LJ}}(r)=4\\varepsilon \\left(\\left(\\frac\\sigma r\\right)^{12}-\\left(\\frac\\sigma r\\right)^6\\right)",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\varepsilon",
+        "well depth (J)"
+      ],
+      [
+        "\\sigma",
+        "distance where V = 0 (m)"
+      ],
+      [
+        "r",
+        "pair separation (m)"
+      ]
+    ],
+    "hook": "The archetype pair potential, and probably the most studied of them all.",
+    "plot": null,
+    "wiki": "Lennard-Jones potential"
+  },
+  {
+    "qid": "Q1783557",
+    "name": "Morse potential",
+    "field": "chemistry",
+    "year": null,
+    "who": "Philip M. Morse",
+    "tex": "V(r) = D_e ( 1-e^{-a(r-r_e)} )^2",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "D_e",
+        "well depth (J)"
+      ],
+      [
+        "r_e",
+        "equilibrium bond length (m)"
+      ],
+      [
+        "a",
+        "well width parameter (1/m)"
+      ]
+    ],
+    "hook": "Unlike the harmonic well, it lets a bond stretch until it breaks.",
+    "plot": null,
+    "wiki": "Morse potential"
+  },
+  {
+    "qid": "Q856634",
+    "name": "Fick's first law",
+    "field": "chemistry",
+    "year": 1855,
+    "who": "Adolf Fick",
+    "tex": "J = -D\\,\\frac{\\partial c}{\\partial x}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "J",
+        "diffusive flux (mol/(m²·s))"
+      ],
+      [
+        "D",
+        "diffusion coefficient (m²/s)"
+      ],
+      [
+        "c",
+        "concentration (mol/m³)"
+      ]
+    ],
+    "hook": "Particles drift from high to low concentration at a rate set by the gradient.",
+    "plot": null,
+    "wiki": "Fick's laws of diffusion"
+  },
+  {
+    "qid": "Q905122",
+    "name": "Marcus equation",
+    "field": "chemistry",
+    "year": 1956,
+    "who": "Rudolph A. Marcus",
+    "tex": "k = A\\exp\\!\\left[-\\frac{(\\lambda + \\Delta G^\\circ)^2}{4\\lambda k_\\mathrm{B}T}\\right]",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "k",
+        "electron transfer rate"
+      ],
+      [
+        "\\lambda",
+        "reorganisation energy (J)"
+      ],
+      [
+        "\\Delta G^\\circ",
+        "reaction free energy (J)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Its prediction of an \"inverted region\" waited decades for experimental proof.",
+    "plot": null,
+    "wiki": "Marcus theory"
+  },
+  {
+    "qid": "Q903846",
+    "name": "Butler–Volmer equation",
+    "field": "chemistry",
+    "year": null,
+    "who": "John Alfred Valentine Butler and Max Volmer",
+    "tex": "j = j_0\\left[e^{\\alpha_\\mathrm{a}F\\eta/RT} - e^{-\\alpha_\\mathrm{c}F\\eta/RT}\\right]",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "j",
+        "electrode current density (A/m²)"
+      ],
+      [
+        "j_0",
+        "exchange current density"
+      ],
+      [
+        "\\eta",
+        "overpotential (V)"
+      ],
+      [
+        "\\alpha_\\mathrm{a,c}",
+        "charge transfer coefficients"
+      ]
+    ],
+    "hook": "A cornerstone of electrode kinetics: how current depends on the applied voltage.",
+    "plot": null,
+    "wiki": "Butler–Volmer equation"
+  },
+  {
+    "qid": "Q204819",
+    "name": "Euler's identity",
+    "field": "mathematics",
+    "year": null,
+    "who": "Leonhard Euler",
+    "tex": "e^{\\pi i} + 1 = 0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "e",
+        "Euler's number"
+      ],
+      [
+        "i",
+        "imaginary unit, i² = −1"
+      ],
+      [
+        "\\pi",
+        "ratio of circumference to diameter"
+      ]
+    ],
+    "hook": "An exemplar of mathematical beauty, linking several of the most important numbers.",
+    "plot": null,
+    "wiki": "Euler's identity"
+  },
+  {
+    "qid": "Q11518",
+    "name": "Pythagorean theorem",
+    "field": "mathematics",
+    "year": null,
+    "who": "Pythagoras",
+    "tex": "c^2=a^2+b^2",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "a, b",
+        "legs of a right triangle"
+      ],
+      [
+        "c",
+        "hypotenuse"
+      ]
+    ],
+    "hook": "The square on the hypotenuse equals the sum of the squares on the other sides.",
+    "plot": null,
+    "wiki": "Pythagorean theorem"
+  },
+  {
+    "qid": "Q1217677",
+    "name": "Fundamental theorem of calculus",
+    "field": "mathematics",
+    "year": null,
+    "who": null,
+    "tex": "\\int_a^b f'(x)\\,dx = f(b) - f(a)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "f",
+        "differentiable function"
+      ],
+      [
+        "f'",
+        "its derivative"
+      ],
+      [
+        "a, b",
+        "interval endpoints"
+      ]
+    ],
+    "hook": "Differentiation and integration undo each other.",
+    "plot": null,
+    "wiki": "Fundamental theorem of calculus"
+  },
+  {
+    "qid": "Q184871",
+    "name": "Euler's formula",
+    "field": "mathematics",
+    "year": 1748,
+    "who": "Leonhard Euler",
+    "tex": "e^{ix} = \\cos x + i \\sin x",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "x",
+        "real number (angle, rad)"
+      ],
+      [
+        "i",
+        "imaginary unit"
+      ],
+      [
+        "e",
+        "base of the natural log"
+      ]
+    ],
+    "hook": "Ties the complex exponential to trigonometry; it appeared in a 1748 treatise.",
+    "plot": null,
+    "wiki": "Euler's formula"
+  },
+  {
+    "qid": "Q6520159",
+    "name": "Fourier transform",
+    "field": "mathematics",
+    "year": null,
+    "who": "Joseph Fourier",
+    "tex": "\\mathcal{F}(\\omega) = \\int\\limits_{-\\infty}^{\\infty} f(t) \\mathrm{e}^{-\\mathrm{i} \\omega t} \\mathrm{d}t",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "f(t)",
+        "signal in time"
+      ],
+      [
+        "\\mathcal{F}(\\omega)",
+        "frequency content"
+      ],
+      [
+        "\\omega",
+        "angular frequency (rad/s)"
+      ]
+    ],
+    "hook": "Breaks a function down into the frequencies it contains.",
+    "plot": null,
+    "wiki": "Fourier transform"
+  },
+  {
+    "qid": "Q131187",
+    "name": "Taylor series",
+    "field": "mathematics",
+    "year": 1715,
+    "who": "Brook Taylor",
+    "tex": "f(x) = \\sum_{n = 0}^{\\infty} \\frac{f^{(n)}(a)}{n!} (x - a)^n",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "f^{(n)}(a)",
+        "n-th derivative at a"
+      ],
+      [
+        "a",
+        "expansion point"
+      ],
+      [
+        "n!",
+        "n factorial"
+      ]
+    ],
+    "hook": "Rebuilds a function from its derivatives at a single point.",
+    "plot": null,
+    "wiki": "Taylor series"
+  },
+  {
+    "qid": "Q1060321",
+    "name": "Gaussian integral",
+    "field": "mathematics",
+    "year": 1809,
+    "who": "Carl Friedrich Gauss",
+    "tex": "\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "e^{-x^2}",
+        "Gaussian function"
+      ],
+      [
+        "\\sqrt\\pi",
+        "value of the integral"
+      ]
+    ],
+    "hook": "The integral behind the normalising constant of the normal distribution.",
+    "plot": {
+      "kind": "function",
+      "expr": "gaussian",
+      "x": [
+        -4,
+        4
+      ]
+    },
+    "wiki": "Gaussian integral"
+  },
+  {
+    "qid": "Q10861254",
+    "name": "Stokes' theorem",
+    "field": "mathematics",
+    "year": null,
+    "who": "Élie Cartan",
+    "tex": "\\int_{\\partial \\Omega} \\omega = \\int_\\Omega d\\omega",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\Omega",
+        "oriented manifold"
+      ],
+      [
+        "\\partial\\Omega",
+        "its boundary"
+      ],
+      [
+        "\\omega",
+        "differential form"
+      ],
+      [
+        "d\\omega",
+        "exterior derivative"
+      ]
+    ],
+    "hook": "One statement that contains Green, Gauss and the fundamental theorem of calculus.",
+    "plot": null,
+    "wiki": "Generalized Stokes theorem"
+  },
+  {
+    "qid": "Q338886",
+    "name": "Divergence theorem",
+    "field": "mathematics",
+    "year": null,
+    "who": null,
+    "tex": "\\iiint_V (\\nabla \\cdot \\boldsymbol{F}) \\, \\mathrm{d}V = \\iint_{\\partial V} \\boldsymbol{F} \\cdot \\mathrm{d}\\boldsymbol{\\sigma}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\boldsymbol{F}",
+        "vector field"
+      ],
+      [
+        "V",
+        "volume region"
+      ],
+      [
+        "\\partial V",
+        "closed bounding surface"
+      ]
+    ],
+    "hook": "The flux out of a closed surface equals the sources inside it.",
+    "plot": null,
+    "wiki": "Divergence theorem"
+  },
+  {
+    "qid": "Q852973",
+    "name": "Euler characteristic",
+    "field": "mathematics",
+    "year": null,
+    "who": "Leonhard Euler",
+    "tex": "\\chi=V-E+F",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\chi",
+        "Euler number (2 for a convex solid)"
+      ],
+      [
+        "V",
+        "vertices"
+      ],
+      [
+        "E",
+        "edges"
+      ],
+      [
+        "F",
+        "faces"
+      ]
+    ],
+    "hook": "A topological invariant that does not change however the shape is bent.",
+    "plot": null,
+    "wiki": "Euler characteristic"
+  },
+  {
+    "qid": "Q913764",
+    "name": "Cauchy's integral formula",
+    "field": "mathematics",
+    "year": null,
+    "who": "Augustin-Louis Cauchy",
+    "tex": "f(z_0) = \\frac{1}{2 \\pi \\mathrm{i}} \\int_{\\mathsf{C}} \\frac{f(z)}{z - z_0} \\, \\mathrm{d}z",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "f",
+        "holomorphic function"
+      ],
+      [
+        "\\mathsf{C}",
+        "closed curve around z₀"
+      ],
+      [
+        "z_0",
+        "point inside the curve"
+      ]
+    ],
+    "hook": "A holomorphic function is fixed everywhere inside a disk by its values on the edge.",
+    "plot": null,
+    "wiki": "Cauchy's integral formula"
+  },
+  {
+    "qid": "Q26708",
+    "name": "Binomial theorem",
+    "field": "mathematics",
+    "year": null,
+    "who": null,
+    "tex": "(x + y)^n = \\sum_{k=0}^{n}\\binom{n}{k}x^{n-k}y^k",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\binom{n}{k}",
+        "binomial coefficient"
+      ],
+      [
+        "n",
+        "non-negative integer power"
+      ]
+    ],
+    "hook": "Expands any power of a sum; the coefficients are the binomial coefficients.",
+    "plot": null,
+    "wiki": "Binomial theorem"
+  },
+  {
+    "qid": "Q470877",
+    "name": "Stirling's approximation",
+    "field": "mathematics",
+    "year": null,
+    "who": "James Stirling",
+    "tex": "n\\,!\\sim \\sqrt{2\\pi n}\\,\\left({n \\over {\\rm e}}\\right)^n",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "n!",
+        "factorial of n"
+      ],
+      [
+        "e",
+        "Euler's number"
+      ]
+    ],
+    "hook": "Approximates factorials well, even for small n.",
+    "plot": null,
+    "wiki": "Stirling's approximation"
+  },
+  {
+    "qid": "Q190524",
+    "name": "Eigenvalue equation",
+    "field": "mathematics",
+    "year": null,
+    "who": null,
+    "tex": "A \\boldsymbol{v} = \\lambda \\boldsymbol{v}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "A",
+        "linear map or matrix"
+      ],
+      [
+        "\\boldsymbol{v}",
+        "eigenvector (nonzero)"
+      ],
+      [
+        "\\lambda",
+        "eigenvalue"
+      ]
+    ],
+    "hook": "Vectors whose direction a transformation leaves unchanged, only scaled.",
+    "plot": null,
+    "wiki": "Eigenvalues and eigenvectors"
+  },
+  {
+    "qid": "Q810431",
+    "name": "Basel problem",
+    "field": "mathematics",
+    "year": 1734,
+    "who": "Leonhard Euler",
+    "tex": "\\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "n",
+        "positive integer"
+      ],
+      [
+        "\\pi^2/6",
+        "value of the sum, about 1.645"
+      ]
+    ],
+    "hook": "Solving it brought Euler immediate fame when he was twenty-eight.",
+    "plot": null,
+    "wiki": "Basel problem"
+  },
+  {
+    "qid": "Q182505",
+    "name": "Bayes' theorem",
+    "field": "probability & information",
+    "year": null,
+    "who": "Thomas Bayes",
+    "tex": "P(A \\mid B) = \\dfrac{P(B \\mid A)P(A)}{P(B)}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "P(A\\mid B)",
+        "posterior probability"
+      ],
+      [
+        "P(B\\mid A)",
+        "likelihood"
+      ],
+      [
+        "P(A)",
+        "prior probability"
+      ],
+      [
+        "P(B)",
+        "evidence"
+      ]
+    ],
+    "hook": "Inverts conditional probabilities: from a positive test to the chance of disease.",
+    "plot": null,
+    "wiki": "Bayes' theorem"
+  },
+  {
+    "qid": "Q204570",
+    "name": "Shannon entropy",
+    "field": "probability & information",
+    "year": 1948,
+    "who": "Claude Shannon",
+    "tex": "H(X) = -\\sum_x p(x)\\log_2 p(x)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "H(X)",
+        "entropy (bits)"
+      ],
+      [
+        "p(x)",
+        "probability of outcome x"
+      ]
+    ],
+    "hook": "The average uncertainty in a random variable, measured in bits.",
+    "plot": null,
+    "wiki": "Entropy (information theory)"
+  },
+  {
+    "qid": "Q133871",
+    "name": "Normal distribution",
+    "field": "probability & information",
+    "year": null,
+    "who": null,
+    "tex": "f(x) = \\frac{1}{\\sigma \\sqrt{2 \\pi}} \\mathrm{e}^{-\\frac{(x - \\mu)^2}{2 \\sigma^2}}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "\\mu",
+        "mean, median and mode"
+      ],
+      [
+        "\\sigma^2",
+        "variance"
+      ],
+      [
+        "x",
+        "value of the variable"
+      ]
+    ],
+    "hook": "The bell curve, whose mean is also its median and mode.",
+    "plot": {
+      "kind": "function",
+      "expr": "gaussian",
+      "x": [
+        -4,
+        4
+      ]
+    },
+    "wiki": "Normal distribution"
+  },
+  {
+    "qid": "Q190391",
+    "name": "Central limit theorem",
+    "field": "probability & information",
+    "year": null,
+    "who": null,
+    "tex": "\\sqrt{n}\\,\\frac{\\bar X_n - \\mu}{\\sigma} \\xrightarrow{d} \\mathcal N(0, 1)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\bar X_n",
+        "mean of n samples"
+      ],
+      [
+        "\\mu",
+        "true mean"
+      ],
+      [
+        "\\sigma",
+        "standard deviation"
+      ],
+      [
+        "\\mathcal N(0,1)",
+        "standard normal"
+      ]
+    ],
+    "hook": "Averages of many samples tend to a normal distribution whatever the original shape.",
+    "plot": {
+      "kind": "function",
+      "expr": "gaussian",
+      "x": [
+        -4,
+        4
+      ]
+    },
+    "wiki": "Central limit theorem"
+  },
+  {
+    "qid": "Q205692",
+    "name": "Poisson distribution",
+    "field": "probability & information",
+    "year": null,
+    "who": "Siméon Denis Poisson",
+    "tex": "P(X = x) = \\frac{\\lambda^x}{x!} \\mathrm{e}^{-\\lambda}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "x",
+        "number of events"
+      ],
+      [
+        "\\lambda",
+        "mean number in the interval"
+      ]
+    ],
+    "hook": "Counts independent events that happen at a constant mean rate.",
+    "plot": null,
+    "wiki": "Poisson distribution"
+  },
+  {
+    "qid": "Q255166",
+    "name": "Kullback–Leibler divergence",
+    "field": "probability & information",
+    "year": null,
+    "who": null,
+    "tex": "D_\\text{KL}(P \\parallel Q) = \\sum_{x\\in\\mathcal{X}} P(x) \\log\\left(\\frac{P(x)}{Q(x)}\\right)",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "P",
+        "true distribution"
+      ],
+      [
+        "Q",
+        "approximating distribution"
+      ]
+    ],
+    "hook": "The expected extra surprise from using Q when the truth is P.",
+    "plot": null,
+    "wiki": "Kullback–Leibler divergence"
+  },
+  {
+    "qid": "Q1756194",
+    "name": "Shannon–Hartley theorem",
+    "field": "probability & information",
+    "year": null,
+    "who": null,
+    "tex": "C =  B \\log_2 \\left( 1+\\frac{S}{N} \\right)",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "C",
+        "channel capacity (bit/s)"
+      ],
+      [
+        "B",
+        "bandwidth (Hz)"
+      ],
+      [
+        "S/N",
+        "signal-to-noise power ratio"
+      ]
+    ],
+    "hook": "The top error-free data rate through a noisy channel of given bandwidth.",
+    "plot": null,
+    "wiki": "Shannon–Hartley theorem"
+  },
+  {
+    "qid": "Q207952",
+    "name": "Law of large numbers",
+    "field": "probability & information",
+    "year": null,
+    "who": null,
+    "tex": "\\bar X_n = \\frac{1}{n}\\sum_{i=1}^{n}X_i \\;\\to\\; \\mu",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "\\bar X_n",
+        "sample mean"
+      ],
+      [
+        "X_i",
+        "independent samples"
+      ],
+      [
+        "\\mu",
+        "true mean"
+      ]
+    ],
+    "hook": "Why a casino can lose a single spin yet earns reliably over many.",
+    "plot": null,
+    "wiki": "Law of large numbers"
+  },
+  {
+    "qid": "Q185547",
+    "name": "Binomial distribution",
+    "field": "probability & information",
+    "year": null,
+    "who": null,
+    "tex": "P(X = x) = \\binom{n}{x} p^x (1 - p)^{n - x}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "n",
+        "number of trials"
+      ],
+      [
+        "x",
+        "number of successes"
+      ],
+      [
+        "p",
+        "success probability per trial"
+      ]
+    ],
+    "hook": "Successes in a fixed number of independent yes–no trials.",
+    "plot": null,
+    "wiki": "Binomial distribution"
+  },
+  {
+    "qid": "Q657486",
+    "name": "Landauer's principle",
+    "field": "probability & information",
+    "year": 1961,
+    "who": "Rolf Landauer",
+    "tex": "E\\ge k_{\\mathrm B}T\\ln2",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "E",
+        "heat per erased bit (J)"
+      ],
+      [
+        "k_\\mathrm{B}",
+        "Boltzmann constant (J/K)"
+      ],
+      [
+        "T",
+        "temperature (K)"
+      ]
+    ],
+    "hook": "Erasing a bit must release a minimum amount of heat to the surroundings.",
+    "plot": null,
+    "wiki": "Landauer's principle"
+  },
+  {
+    "qid": "Q587182",
+    "name": "Logistic map",
+    "field": "biology & dynamics",
+    "year": 1976,
+    "who": "Robert May",
+    "tex": "x_{n+1} = r x_n (1 - x_n)",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "x_n",
+        "population fraction, step n"
+      ],
+      [
+        "r",
+        "growth parameter"
+      ]
+    ],
+    "hook": "An archetype of how chaos can arise from a very simple nonlinear equation.",
+    "plot": {
+      "kind": "map",
+      "system": "logistic_bifurcation"
+    },
+    "wiki": "Logistic map"
+  },
+  {
+    "qid": "Q150052",
+    "name": "Lotka–Volterra equations",
+    "field": "biology & dynamics",
+    "year": null,
+    "who": "Alfred J. Lotka and Vito Volterra",
+    "tex": "\\begin{aligned}\\frac{\\mathrm dx}{\\mathrm dt}&=\\alpha x-\\beta xy\\\\\\frac{\\mathrm dy}{\\mathrm dt}&=\\delta xy-\\gamma y\\end{aligned}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "x",
+        "prey population density"
+      ],
+      [
+        "y",
+        "predator population density"
+      ],
+      [
+        "\\alpha, \\gamma",
+        "prey growth, predator death"
+      ],
+      [
+        "\\beta, \\delta",
+        "interaction rates"
+      ]
+    ],
+    "hook": "The classic predator–prey model of two interacting species.",
+    "plot": {
+      "kind": "phase",
+      "system": "lotka_volterra"
+    },
+    "wiki": "Lotka–Volterra equations"
+  },
+  {
+    "qid": "Q613955",
+    "name": "Michaelis–Menten equation",
+    "field": "biology & dynamics",
+    "year": 1913,
+    "who": "Leonor Michaelis and Maud Menten",
+    "tex": "v = \\frac{V_\\mathrm{max}[\\mathrm S]}{K_\\mathrm M + [\\mathrm S]}",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "v",
+        "reaction rate"
+      ],
+      [
+        "V_\\mathrm{max}",
+        "maximum rate"
+      ],
+      [
+        "[\\mathrm S]",
+        "substrate concentration"
+      ],
+      [
+        "K_\\mathrm M",
+        "Michaelis constant"
+      ]
+    ],
+    "hook": "The simplest model of enzyme kinetics, building on work by Victor Henri.",
+    "plot": {
+      "kind": "function",
+      "expr": "michaelis_menten",
+      "x": [
+        0,
+        10
+      ]
+    },
+    "wiki": "Michaelis–Menten kinetics"
+  },
+  {
+    "qid": "Q1052379",
+    "name": "Logistic growth",
+    "field": "biology & dynamics",
+    "year": null,
+    "who": null,
+    "tex": "f(x) = \\frac{L}{1 + \\mathrm e^{-k(x-x_0)}}",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "L",
+        "carrying capacity"
+      ],
+      [
+        "k",
+        "growth rate"
+      ],
+      [
+        "x_0",
+        "midpoint"
+      ]
+    ],
+    "hook": "The S-shaped curve of growth that levels off at a carrying capacity.",
+    "plot": {
+      "kind": "function",
+      "expr": "logistic",
+      "x": [
+        -6,
+        6
+      ]
+    },
+    "wiki": "Logistic function"
+  },
+  {
+    "qid": "Q49974",
+    "name": "Hardy–Weinberg equilibrium",
+    "field": "biology & dynamics",
+    "year": null,
+    "who": "G. H. Hardy and Wilhelm Weinberg",
+    "tex": "p^2 + 2pq + q^2 = 1",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "p, q",
+        "frequencies of two alleles"
+      ],
+      [
+        "2pq",
+        "heterozygote frequency"
+      ]
+    ],
+    "hook": "Without evolutionary influences, allele and genotype frequencies stay constant.",
+    "plot": null,
+    "wiki": "Hardy–Weinberg principle"
+  },
+  {
+    "qid": "Q995215",
+    "name": "Hodgkin–Huxley model",
+    "field": "biology & dynamics",
+    "year": 1952,
+    "who": "Alan Hodgkin and Andrew Huxley",
+    "tex": "C_\\mathrm m\\frac{dV}{dt} = -\\bar g_\\mathrm{K}n^4(V - E_\\mathrm K) - \\bar g_\\mathrm{Na}m^3h(V - E_\\mathrm{Na}) - g_\\mathrm L(V - E_\\mathrm L) + I",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "V",
+        "membrane potential (V)"
+      ],
+      [
+        "C_\\mathrm m",
+        "membrane capacitance (F)"
+      ],
+      [
+        "\\bar g",
+        "maximal ion conductances (S)"
+      ],
+      [
+        "n, m, h",
+        "gating variables"
+      ]
+    ],
+    "hook": "Explains how nerve impulses start and travel; it was built on the squid giant axon.",
+    "plot": null,
+    "wiki": "Hodgkin–Huxley model"
+  },
+  {
+    "qid": "Q2572354",
+    "name": "SIR model",
+    "field": "biology & dynamics",
+    "year": 1927,
+    "who": "William Ogilvy Kermack and Anderson Gray McKendrick",
+    "tex": "\\dot S = -\\beta\\frac{SI}{N},\\quad \\dot I = \\beta\\frac{SI}{N} - \\gamma I,\\quad \\dot R = \\gamma I",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "S, I, R",
+        "susceptible, infectious, recovered"
+      ],
+      [
+        "\\beta",
+        "transmission rate"
+      ],
+      [
+        "\\gamma",
+        "recovery rate"
+      ],
+      [
+        "N",
+        "population size"
+      ]
+    ],
+    "hook": "Splits a population into compartments to model how infectious diseases spread.",
+    "plot": null,
+    "wiki": "Compartmental models (epidemiology)"
+  },
+  {
+    "qid": "Q2081515",
+    "name": "Van der Pol oscillator",
+    "field": "biology & dynamics",
+    "year": null,
+    "who": "Balthasar van der Pol",
+    "tex": "{d^2x \\over dt^2}-\\mu(1-x^2){dx \\over dt}+x= 0",
+    "tex_source": "wikidata",
+    "symbols": [
+      [
+        "x",
+        "position coordinate"
+      ],
+      [
+        "\\mu",
+        "nonlinear damping strength"
+      ]
+    ],
+    "hook": "An oscillating system that is not conservative, with damping that is non-linear.",
+    "plot": {
+      "kind": "phase",
+      "system": "van_der_pol"
+    },
+    "wiki": "Van der Pol oscillator"
+  },
+  {
+    "qid": "Q899844",
+    "name": "Lorenz system",
+    "field": "biology & dynamics",
+    "year": null,
+    "who": "Edward Lorenz",
+    "tex": "\\dot x = \\sigma(y - x),\\quad \\dot y = x(\\rho - z) - y,\\quad \\dot z = xy - \\beta z",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "x, y, z",
+        "convection state variables"
+      ],
+      [
+        "\\sigma, \\rho, \\beta",
+        "system parameters"
+      ]
+    ],
+    "hook": "A meteorologist's convection model whose chaotic attractor looks like a butterfly.",
+    "plot": null,
+    "wiki": "Lorenz system"
+  },
+  {
+    "qid": "Q584537",
+    "name": "Langevin equation",
+    "field": "biology & dynamics",
+    "year": null,
+    "who": "Paul Langevin",
+    "tex": "m\\ddot{\\mathbf x} = -\\nabla U(\\mathbf x) - \\gamma\\,m\\dot{\\mathbf x} + \\boldsymbol\\eta(t)",
+    "tex_source": "curated",
+    "symbols": [
+      [
+        "U",
+        "potential energy (J)"
+      ],
+      [
+        "\\gamma",
+        "friction rate (1/s)"
+      ],
+      [
+        "\\boldsymbol\\eta(t)",
+        "random thermal force (N)"
+      ],
+      [
+        "m",
+        "particle mass (kg)"
+      ]
+    ],
+    "hook": "Deterministic forces plus random kicks; one classic use is Brownian motion.",
+    "plot": null,
+    "wiki": "Langevin equation"
+  }
+]

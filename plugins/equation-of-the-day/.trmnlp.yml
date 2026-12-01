@@ -1,0 +1,7 @@
+---
+# Local/CI render config (not uploaded). trmnlp runs src/transform.js as TRMNL does.
+time_zone: Europe/Vienna
+transform_runtime: enabled
+# author_contact_method applies to published recipes only; this plugin is private.
+ignored_lint_rules:
+  - author_contact_method

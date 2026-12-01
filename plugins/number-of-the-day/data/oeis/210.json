@@ -1,0 +1,1 @@
+{"n":210,"count":29627,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A007318","name":"Pascal's triangle read by rows: C(n,k) = binomial(n,k) = n!/(k!*(n-k)!), 0 <= k…"},{"a":"A002110","name":"Primorial numbers (first definition): product of first n primes. Sometimes writ…"}]}

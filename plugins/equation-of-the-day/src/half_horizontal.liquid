@@ -1,0 +1,24 @@
+{%- comment -%}
+  Half horizontal (800x240 OG, 1040x390 X). The equation fitted across the shelf, the name and the kicker
+  under it.
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x gap--small typeface">
+  <div class="flex flex--col flex--center-x gap--small w--full{% unless has_eq %} hidden{% endunless %}">
+    <div class="flex flex--center-x flex--center-y w--full h--[58cqh]">
+      <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.42">{{ tex_plain }}</span>
+    </div>
+    <div class="flex flex--row flex--wrap flex--center-x flex--bottom gap">
+      <span class="title title--base lg:title--large" data-clamp="1">{{ name | escape }}</span>
+      <span class="label label--small label--underline lg:label--base" data-clamp="1">{{ kicker }}</span>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
+    <span class="title">Equation of the Day</span>
+    <span class="description text--center" data-clamp="2">{{ message | default: "No equation today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Equation of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

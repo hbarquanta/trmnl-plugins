@@ -1,0 +1,1 @@
+{"n":325,"count":4469,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A000695","name":"Moser-de Bruijn sequence: sums of distinct powers of 4."},{"a":"A000384","name":"Hexagonal numbers: a(n) = n*(2*n-1)."}]}

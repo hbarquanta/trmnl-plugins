@@ -1,0 +1,1 @@
+{"n":339,"count":2551,"top":[{"a":"A024916","name":"a(n) = Sum_{k=1..n} k*floor(n/k); also Sum_{k=1..n} sigma(k) where sigma(n) = s…"},{"a":"A002858","name":"Ulam numbers: a(1) = 1; a(2) = 2; for n>2, a(n) = least number > a(n-1) which i…"},{"a":"A058331","name":"a(n) = 2*n^2 + 1."}]}

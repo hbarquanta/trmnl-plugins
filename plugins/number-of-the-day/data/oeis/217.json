@@ -1,0 +1,1 @@
+{"n":217,"count":6402,"top":[{"a":"A084938","name":"Triangle read by rows: T(n,k) = Sum_{j>=0} j!*T(n-j-1, k-1) for n >= 0, k >= 0."},{"a":"A003215","name":"Hex (or centered hexagonal) numbers: 3*n*(n+1)+1 (crystal ball sequence for hex…"},{"a":"A006218","name":"a(n) = Sum_{k=1..n} floor(n/k); also Sum_{k=1..n} d(k), where d = number of div…"}]}

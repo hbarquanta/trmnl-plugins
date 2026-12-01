@@ -1,0 +1,1 @@
+{"n":345,"count":2959,"top":[{"a":"A084938","name":"Triangle read by rows: T(n,k) = Sum_{j>=0} j!*T(n-j-1, k-1) for n >= 0, k >= 0."},{"a":"A001318","name":"Generalized pentagonal numbers: m*(3*m - 1)/2, m = 0, +-1, +-2, +-3, ...."},{"a":"A007304","name":"Sphenic numbers: products of 3 distinct primes."}]}

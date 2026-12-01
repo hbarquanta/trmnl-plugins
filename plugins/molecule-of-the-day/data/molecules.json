@@ -1,0 +1,842 @@
+[
+  {
+    "cid": 2244,
+    "name": "Aspirin",
+    "wiki": "Aspirin",
+    "category": "medicine",
+    "hook": "Willow-bark chemistry turned into one of the most widely used drugs ever."
+  },
+  {
+    "cid": 5904,
+    "name": "Penicillin G",
+    "wiki": "Benzylpenicillin",
+    "category": "medicine",
+    "hook": "A beta-lactam antibiotic given by injection against pneumonia, strep throat and syphilis."
+  },
+  {
+    "cid": 1983,
+    "name": "Paracetamol",
+    "wiki": "Paracetamol",
+    "category": "medicine",
+    "hook": "Everyday painkiller and fever reducer whose exact mechanism is still debated."
+  },
+  {
+    "cid": 3672,
+    "name": "Ibuprofen",
+    "wiki": "Ibuprofen",
+    "category": "medicine",
+    "hook": "Anti-inflammatory found at Boots in the 1960s; sold as a mix of two mirror forms."
+  },
+  {
+    "cid": 5288826,
+    "name": "Morphine",
+    "wiki": "Morphine",
+    "category": "medicine",
+    "hook": "Main alkaloid of opium, named after Morpheus, the Greek god of dreams."
+  },
+  {
+    "cid": 3034034,
+    "name": "Quinine",
+    "wiki": "Quinine",
+    "category": "medicine",
+    "hook": "Antimalarial from cinchona bark and the bitter taste of tonic water."
+  },
+  {
+    "cid": 68827,
+    "name": "Artemisinin",
+    "wiki": "Artemisinin",
+    "category": "medicine",
+    "hook": "Antimalarial from sweet wormwood; it earned Tu Youyou the 2015 Nobel Prize."
+  },
+  {
+    "cid": 5426,
+    "name": "Thalidomide",
+    "wiki": "Thalidomide",
+    "category": "medicine",
+    "hook": "Caused birth defects around 1960; now used against multiple myeloma."
+  },
+  {
+    "cid": 135398744,
+    "name": "Sildenafil",
+    "wiki": "Sildenafil",
+    "category": "medicine",
+    "hook": "Tested against angina, it became famous for a different effect."
+  },
+  {
+    "cid": 35370,
+    "name": "Zidovudine",
+    "wiki": "Zidovudine",
+    "category": "medicine",
+    "hook": "AZT: in 1987 the first approved drug against HIV."
+  },
+  {
+    "cid": 5291,
+    "name": "Imatinib",
+    "wiki": "Imatinib",
+    "category": "medicine",
+    "hook": "Targeted drug that made chronic myeloid leukaemia a manageable disease."
+  },
+  {
+    "cid": 54678486,
+    "name": "Warfarin",
+    "wiki": "Warfarin",
+    "category": "medicine",
+    "hook": "Started out as a rat poison and became a standard blood thinner."
+  },
+  {
+    "cid": 6167,
+    "name": "Colchicine",
+    "wiki": "Colchicine",
+    "category": "medicine",
+    "hook": "Autumn-crocus alkaloid used against gout; it also blocks cell division."
+  },
+  {
+    "cid": 3661,
+    "name": "Atropine",
+    "wiki": "Atropine",
+    "category": "medicine",
+    "hook": "Deadly-nightshade alkaloid that widens pupils and counters nerve agents."
+  },
+  {
+    "cid": 10624,
+    "name": "Psilocybin",
+    "wiki": "Psilocybin",
+    "category": "medicine",
+    "hook": "Main psychedelic compound of magic mushrooms, now in clinical trials for depression."
+  },
+  {
+    "cid": 5793,
+    "name": "Glucose",
+    "wiki": "Glucose",
+    "category": "life",
+    "hook": "The sugar most cells burn for energy, made by plants from sunlight."
+  },
+  {
+    "cid": 962,
+    "name": "Water",
+    "wiki": "Water",
+    "category": "life",
+    "hook": "Bent, polar and hydrogen-bonded: the solvent of life."
+  },
+  {
+    "cid": 190,
+    "name": "Adenine",
+    "wiki": "Adenine",
+    "category": "life",
+    "hook": "The A of DNA and the core of ATP; it can form from hydrogen cyanide."
+  },
+  {
+    "cid": 750,
+    "name": "Glycine",
+    "wiki": "Glycine",
+    "category": "life",
+    "hook": "Simplest amino acid; found in comet dust returned by NASA's Stardust probe."
+  },
+  {
+    "cid": 681,
+    "name": "Dopamine",
+    "wiki": "Dopamine",
+    "category": "life",
+    "hook": "Neurotransmitter of reward, motivation and movement."
+  },
+  {
+    "cid": 5202,
+    "name": "Serotonin",
+    "wiki": "Serotonin",
+    "category": "life",
+    "hook": "Signalling molecule of mood and sleep, mostly made in the gut."
+  },
+  {
+    "cid": 5816,
+    "name": "Adrenaline",
+    "wiki": "Adrenaline",
+    "category": "life",
+    "hook": "Fight-or-flight hormone; a purified adrenal extract was patented in 1901."
+  },
+  {
+    "cid": 5997,
+    "name": "Cholesterol",
+    "wiki": "Cholesterol",
+    "category": "life",
+    "hook": "Part of animal cell membranes and the precursor of steroid hormones and vitamin D."
+  },
+  {
+    "cid": 6013,
+    "name": "Testosterone",
+    "wiki": "Testosterone",
+    "category": "life",
+    "hook": "Main male sex hormone, built from cholesterol."
+  },
+  {
+    "cid": 638015,
+    "name": "Retinal",
+    "wiki": "Retinal",
+    "category": "life",
+    "hook": "Light flips its shape in the eye: the first step of vision."
+  },
+  {
+    "cid": 54670067,
+    "name": "Vitamin C",
+    "wiki": "Vitamin C",
+    "category": "life",
+    "hook": "Humans cannot make it, and a lack of it causes scurvy."
+  },
+  {
+    "cid": 92934,
+    "name": "Firefly luciferin",
+    "wiki": "Firefly luciferin",
+    "category": "life",
+    "hook": "Gives fireflies their glow when the enzyme luciferase oxidises it."
+  },
+  {
+    "cid": 802,
+    "name": "Auxin (IAA)",
+    "wiki": "Indole-3-acetic acid",
+    "category": "life",
+    "hook": "The best-known and most common natural plant hormone of the auxin class."
+  },
+  {
+    "cid": 445128,
+    "name": "Bombykol",
+    "wiki": "Bombykol",
+    "category": "life",
+    "hook": "The first insect pheromone identified, from the silkworm moth in 1959."
+  },
+  {
+    "cid": 11174599,
+    "name": "Tetrodotoxin",
+    "wiki": "Tetrodotoxin",
+    "category": "life",
+    "hook": "Pufferfish poison that blocks sodium channels in nerves."
+  },
+  {
+    "cid": 6324647,
+    "name": "Batrachotoxin",
+    "wiki": "Batrachotoxin",
+    "category": "life",
+    "hook": "Poison-dart frog toxin, among the most potent natural poisons known."
+  },
+  {
+    "cid": 280,
+    "name": "Carbon dioxide",
+    "wiki": "Carbon dioxide",
+    "category": "atmosphere",
+    "hook": "The main long-lived greenhouse gas behind today's warming."
+  },
+  {
+    "cid": 297,
+    "name": "Methane",
+    "wiki": "Methane",
+    "category": "atmosphere",
+    "hook": "A greenhouse gas that absorbs infrared; it burns with less CO2 than other fuels."
+  },
+  {
+    "cid": 24823,
+    "name": "Ozone",
+    "wiki": "Ozone",
+    "category": "atmosphere",
+    "hook": "Shields Earth from UV high up, but harms lungs near the ground."
+  },
+  {
+    "cid": 948,
+    "name": "Nitrous oxide",
+    "wiki": "Nitrous oxide",
+    "category": "atmosphere",
+    "hook": "Laughing gas, anaesthetic, and today's largest ozone-depleting emission."
+  },
+  {
+    "cid": 6391,
+    "name": "CFC-12",
+    "wiki": "Dichlorodifluoromethane",
+    "category": "atmosphere",
+    "hook": "Refrigerant that thinned the ozone layer; phased out by the Montreal Protocol."
+  },
+  {
+    "cid": 1068,
+    "name": "Dimethyl sulfide",
+    "wiki": "Dimethyl sulfide",
+    "category": "atmosphere",
+    "hook": "Part of the smell of the sea; plankton release it and it helps seed clouds."
+  },
+  {
+    "cid": 6557,
+    "name": "Isoprene",
+    "wiki": "Isoprene",
+    "category": "atmosphere",
+    "hook": "Plants emit hundreds of millions of tonnes a year, a third of all airborne hydrocarbons."
+  },
+  {
+    "cid": 1119,
+    "name": "Sulfur dioxide",
+    "wiki": "Sulfur dioxide",
+    "category": "atmosphere",
+    "hook": "Volcanic and coal-smoke gas behind acid rain."
+  },
+  {
+    "cid": 16782,
+    "name": "Peroxyacetyl nitrate",
+    "wiki": "Peroxyacetyl nitrate",
+    "category": "atmosphere",
+    "hook": "Eye-stinging pollutant of photochemical smog."
+  },
+  {
+    "cid": 712,
+    "name": "Formaldehyde",
+    "wiki": "Formaldehyde",
+    "category": "atmosphere",
+    "hook": "Indoor pollutant and preservative; it has also been detected in outer space."
+  },
+  {
+    "cid": 2519,
+    "name": "Caffeine",
+    "wiki": "Caffeine",
+    "category": "food & scent",
+    "hook": "The world's most widely consumed psychoactive substance."
+  },
+  {
+    "cid": 1183,
+    "name": "Vanillin",
+    "wiki": "Vanillin",
+    "category": "food & scent",
+    "hook": "Main flavour of vanilla; most of it is made from petrochemicals or wood."
+  },
+  {
+    "cid": 1548943,
+    "name": "Capsaicin",
+    "wiki": "Capsaicin",
+    "category": "food & scent",
+    "hook": "Makes chillies hot by triggering the heat receptor TRPV1."
+  },
+  {
+    "cid": 1254,
+    "name": "Menthol",
+    "wiki": "Menthol",
+    "category": "food & scent",
+    "hook": "Feels cold because it triggers the cold receptor TRPM8."
+  },
+  {
+    "cid": 7439,
+    "name": "Carvone",
+    "wiki": "Carvone",
+    "category": "food & scent",
+    "hook": "One mirror form smells of spearmint, the other of caraway."
+  },
+  {
+    "cid": 5429,
+    "name": "Theobromine",
+    "wiki": "Theobromine",
+    "category": "food & scent",
+    "hook": "Bitter stimulant of chocolate, and the reason chocolate is toxic to dogs."
+  },
+  {
+    "cid": 638024,
+    "name": "Piperine",
+    "wiki": "Piperine",
+    "category": "food & scent",
+    "hook": "The pungent compound of black pepper."
+  },
+  {
+    "cid": 969516,
+    "name": "Curcumin",
+    "wiki": "Curcumin",
+    "category": "food & scent",
+    "hook": "Yellow pigment of turmeric, used as a food colouring."
+  },
+  {
+    "cid": 29746,
+    "name": "Geosmin",
+    "wiki": "Geosmin",
+    "category": "food & scent",
+    "hook": "The earthy smell after rain; humans smell it at parts-per-trillion levels."
+  },
+  {
+    "cid": 522834,
+    "name": "2-Acetyl-1-pyrroline",
+    "wiki": "2-Acetyl-1-pyrroline",
+    "category": "food & scent",
+    "hook": "The smell of fresh bread crust and basmati rice."
+  },
+  {
+    "cid": 134601,
+    "name": "Aspartame",
+    "wiki": "Aspartame",
+    "category": "food & scent",
+    "hook": "About 200 times sweeter than sugar; its taste was found by accident in 1965."
+  },
+  {
+    "cid": 5143,
+    "name": "Saccharin",
+    "wiki": "Saccharin",
+    "category": "food & scent",
+    "hook": "Artificial sweetener first made in 1879; a chemist noticed its sweetness on his hand."
+  },
+  {
+    "cid": 7160826,
+    "name": "Muscone",
+    "wiki": "Muscone",
+    "category": "food & scent",
+    "hook": "The musk-deer scent of classic perfumes, now made synthetically."
+  },
+  {
+    "cid": 702,
+    "name": "Ethanol",
+    "wiki": "Ethanol",
+    "category": "food & scent",
+    "hook": "Made by yeast for millennia; in drinks, fuel and disinfectants."
+  },
+  {
+    "cid": 8025,
+    "name": "Ethyl formate",
+    "wiki": "Ethyl formate",
+    "category": "food & scent",
+    "hook": "Adds to the flavour of raspberries; found in Milky Way dust clouds (Sagittarius B2)."
+  },
+  {
+    "cid": 10215,
+    "name": "Indigo",
+    "wiki": "Indigo dye",
+    "category": "colour",
+    "hook": "The blue of jeans; once from plants, now made synthetically."
+  },
+  {
+    "cid": 177057,
+    "name": "Tyrian purple",
+    "wiki": "Tyrian purple",
+    "category": "colour",
+    "hook": "Purple of emperors; making the dye took tens of thousands of sea snails."
+  },
+  {
+    "cid": 10049441,
+    "name": "Mauveine",
+    "wiki": "Mauveine",
+    "category": "colour",
+    "hook": "Perkin's accidental 1856 dye that launched the synthetic dye industry."
+  },
+  {
+    "cid": 6293,
+    "name": "Alizarin",
+    "wiki": "Alizarin",
+    "category": "colour",
+    "hook": "Madder-root red, the first natural dye made synthetically (1869)."
+  },
+  {
+    "cid": 5280489,
+    "name": "Beta-carotene",
+    "wiki": "Β-Carotene",
+    "category": "colour",
+    "hook": "Orange pigment of carrots, which the body turns into vitamin A."
+  },
+  {
+    "cid": 9231,
+    "name": "Azulene",
+    "wiki": "Azulene",
+    "category": "colour",
+    "hook": "A deep blue hydrocarbon, while its isomer naphthalene is colourless."
+  },
+  {
+    "cid": 16850,
+    "name": "Fluorescein",
+    "wiki": "Fluorescein",
+    "category": "colour",
+    "hook": "Fluorescent dye whose solutions glow green; used as a tracer."
+  },
+  {
+    "cid": 10255083,
+    "name": "Carminic acid",
+    "wiki": "Carminic acid",
+    "category": "colour",
+    "hook": "Crimson dye extracted from cochineal insects."
+  },
+  {
+    "cid": 128861,
+    "name": "Cyanidin",
+    "wiki": "Cyanidin",
+    "category": "colour",
+    "hook": "Anthocyanin behind red and purple berries; its colour shifts with pH."
+  },
+  {
+    "cid": 5280352,
+    "name": "Bilirubin",
+    "wiki": "Bilirubin",
+    "category": "colour",
+    "hook": "Red-orange breakdown product of heme; when it builds up it causes jaundice."
+  },
+  {
+    "cid": 4764,
+    "name": "Phenolphthalein",
+    "wiki": "Phenolphthalein",
+    "category": "colour",
+    "hook": "Indicator that turns pink in base; once sold as a laxative."
+  },
+  {
+    "cid": 931,
+    "name": "Naphthalene",
+    "wiki": "Naphthalene",
+    "category": "materials",
+    "hook": "Classic mothball smell and the simplest fused aromatic."
+  },
+  {
+    "cid": 7501,
+    "name": "Styrene",
+    "wiki": "Styrene",
+    "category": "materials",
+    "hook": "Building block of polystyrene."
+  },
+  {
+    "cid": 7768,
+    "name": "Caprolactam",
+    "wiki": "Caprolactam",
+    "category": "materials",
+    "hook": "A ring that opens and links up to make nylon 6."
+  },
+  {
+    "cid": 7489,
+    "name": "Terephthalic acid",
+    "wiki": "Terephthalic acid",
+    "category": "materials",
+    "hook": "Half of PET, the plastic of drink bottles and polyester fibre."
+  },
+  {
+    "cid": 6623,
+    "name": "Bisphenol A",
+    "wiki": "Bisphenol A",
+    "category": "materials",
+    "hook": "Building block of polycarbonate, debated as a hormone mimic."
+  },
+  {
+    "cid": 8301,
+    "name": "Tetrafluoroethylene",
+    "wiki": "Tetrafluoroethylene",
+    "category": "materials",
+    "hook": "The monomer that polymerises into Teflon (PTFE)."
+  },
+  {
+    "cid": 6338,
+    "name": "Vinyl chloride",
+    "wiki": "Vinyl chloride",
+    "category": "materials",
+    "hook": "The monomer of PVC."
+  },
+  {
+    "cid": 28557,
+    "name": "18-Crown-6",
+    "wiki": "18-Crown-6",
+    "category": "materials",
+    "hook": "Crown ether that wraps a potassium ion; crown ethers earned a Nobel Prize in Chemistry."
+  },
+  {
+    "cid": 8671,
+    "name": "Pentacene",
+    "wiki": "Pentacene",
+    "category": "materials",
+    "hook": "Five linearly fused benzene rings: an organic semiconductor."
+  },
+  {
+    "cid": 6658,
+    "name": "Methyl methacrylate",
+    "wiki": "Methyl methacrylate",
+    "category": "materials",
+    "hook": "Monomer of acrylic glass (Plexiglas)."
+  },
+  {
+    "cid": 679,
+    "name": "DMSO",
+    "wiki": "Dimethyl sulfoxide",
+    "category": "materials",
+    "hook": "Solvent that passes through skin and leaves a garlic-like taste."
+  },
+  {
+    "cid": 10907,
+    "name": "Isooctane",
+    "wiki": "2,2,4-Trimethylpentane",
+    "category": "energy",
+    "hook": "Defines 100 on the octane scale for petrol."
+  },
+  {
+    "cid": 9321,
+    "name": "Hydrazine",
+    "wiki": "Hydrazine",
+    "category": "energy",
+    "hook": "Monopropellant for spacecraft thrusters."
+  },
+  {
+    "cid": 6375,
+    "name": "Nitromethane",
+    "wiki": "Nitromethane",
+    "category": "energy",
+    "hook": "Fuel of top-fuel drag racers."
+  },
+  {
+    "cid": 7303,
+    "name": "Ethylene carbonate",
+    "wiki": "Ethylene carbonate",
+    "category": "energy",
+    "hook": "Solvent in lithium-ion battery electrolytes."
+  },
+  {
+    "cid": 8376,
+    "name": "TNT",
+    "wiki": "TNT",
+    "category": "energy",
+    "hook": "The yardstick of explosive energy; first made as a yellow dye."
+  },
+  {
+    "cid": 8490,
+    "name": "RDX",
+    "wiki": "RDX",
+    "category": "energy",
+    "hook": "The main explosive in C-4."
+  },
+  {
+    "cid": 17596,
+    "name": "HMX",
+    "wiki": "HMX",
+    "category": "energy",
+    "hook": "High-performance explosive used in rocket propellants and warheads."
+  },
+  {
+    "cid": 11762357,
+    "name": "Octanitrocubane",
+    "wiki": "Octanitrocubane",
+    "category": "energy",
+    "hook": "A cube with eight nitro groups, proposed as a high explosive."
+  },
+  {
+    "cid": 887,
+    "name": "Methanol",
+    "wiki": "Methanol",
+    "category": "energy",
+    "hook": "Simplest alcohol: fuel, chemical feedstock and poison."
+  },
+  {
+    "cid": 784,
+    "name": "Hydrogen peroxide",
+    "wiki": "Hydrogen peroxide",
+    "category": "energy",
+    "hook": "Bleach, disinfectant and rocket propellant."
+  },
+  {
+    "cid": 8254,
+    "name": "Dimethyl ether",
+    "wiki": "Dimethyl ether",
+    "category": "energy",
+    "hook": "Clean-burning alternative to diesel fuel."
+  },
+  {
+    "cid": 6334,
+    "name": "Propane",
+    "wiki": "Propane",
+    "category": "energy",
+    "hook": "Bottled gas of camping stoves and barbecues."
+  },
+  {
+    "cid": 1176,
+    "name": "Urea",
+    "wiki": "Urea",
+    "category": "history",
+    "hook": "Wöhler made it from inorganic salts in 1828, blurring life and the lab."
+  },
+  {
+    "cid": 241,
+    "name": "Benzene",
+    "wiki": "Benzene",
+    "category": "history",
+    "hook": "Kekulé said a dream of a snake biting its tail revealed this ring."
+  },
+  {
+    "cid": 3036,
+    "name": "DDT",
+    "wiki": "DDT",
+    "category": "history",
+    "hook": "Malaria-fighting insecticide that Silent Spring made notorious."
+  },
+  {
+    "cid": 4510,
+    "name": "Nitroglycerin",
+    "wiki": "Nitroglycerin",
+    "category": "history",
+    "hook": "Explosive that Nobel tamed as dynamite; also a heart medicine."
+  },
+  {
+    "cid": 10461,
+    "name": "Mustard gas",
+    "wiki": "Mustard gas",
+    "category": "history",
+    "hook": "Blistering chemical weapon first used by Germany in 1917, in World War I."
+  },
+  {
+    "cid": 6371,
+    "name": "Phosgene",
+    "wiki": "Phosgene",
+    "category": "history",
+    "hook": "WWI chemical weapon behind 85,000 deaths; now a feedstock for plastics."
+  },
+  {
+    "cid": 7871,
+    "name": "Sarin",
+    "wiki": "Sarin",
+    "category": "history",
+    "hook": "Nerve agent from 1938 German pesticide research."
+  },
+  {
+    "cid": 5761,
+    "name": "LSD",
+    "wiki": "LSD",
+    "category": "history",
+    "hook": "Albert Hofmann discovered its effects by accident in 1943."
+  },
+  {
+    "cid": 6212,
+    "name": "Chloroform",
+    "wiki": "Chloroform",
+    "category": "history",
+    "hook": "Early anaesthetic, used by John Snow at the births of Queen Victoria's last two children."
+  },
+  {
+    "cid": 3283,
+    "name": "Diethyl ether",
+    "wiki": "Diethyl ether",
+    "category": "history",
+    "hook": "Used in the first public demonstration of surgical anaesthesia, Boston 1846."
+  },
+  {
+    "cid": 222,
+    "name": "Ammonia",
+    "wiki": "Ammonia",
+    "category": "history",
+    "hook": "Haber-Bosch ammonia fertiliser feeds roughly half the world's people."
+  },
+  {
+    "cid": 15625,
+    "name": "TCDD (dioxin)",
+    "wiki": "2,3,7,8-Tetrachlorodibenzodioxin",
+    "category": "history",
+    "hook": "Contaminant of Agent Orange and of the 1976 Seveso accident."
+  },
+  {
+    "cid": 446220,
+    "name": "Cocaine",
+    "wiki": "Cocaine",
+    "category": "history",
+    "hook": "Coca alkaloid that was long a standard topical local anaesthetic."
+  },
+  {
+    "cid": 441071,
+    "name": "Strychnine",
+    "wiki": "Strychnine",
+    "category": "history",
+    "hook": "Classic poison; Woodward's 1954 synthesis was a landmark of chemistry."
+  },
+  {
+    "cid": 136090,
+    "name": "Cubane",
+    "wiki": "Cubane",
+    "category": "curiosity",
+    "hook": "Eight carbons at the corners of a cube, made in 1964 against expectations."
+  },
+  {
+    "cid": 9238,
+    "name": "Adamantane",
+    "wiki": "Adamantane",
+    "category": "curiosity",
+    "hook": "The smallest cage cut from the diamond lattice."
+  },
+  {
+    "cid": 123218,
+    "name": "Dodecahedrane",
+    "wiki": "Dodecahedrane",
+    "category": "curiosity",
+    "hook": "Twenty carbons forming a dodecahedron, first made in 1982."
+  },
+  {
+    "cid": 12305738,
+    "name": "Prismane",
+    "wiki": "Prismane",
+    "category": "curiosity",
+    "hook": "Benzene isomer shaped like a triangular prism; highly strained."
+  },
+  {
+    "cid": 11831840,
+    "name": "Corannulene",
+    "wiki": "Corannulene",
+    "category": "curiosity",
+    "hook": "Bowl-shaped piece of C60 that flips inside out like an umbrella."
+  },
+  {
+    "cid": 142022,
+    "name": "[1.1.1]Propellane",
+    "wiki": "1.1.1-Propellane",
+    "category": "curiosity",
+    "hook": "A tiny cage with an inverted central carbon-carbon bond."
+  },
+  {
+    "cid": 136796,
+    "name": "Bullvalene",
+    "wiki": "Bullvalene",
+    "category": "curiosity",
+    "hook": "Its bonds keep shuffling, so all ten carbons end up equivalent."
+  },
+  {
+    "cid": 98863,
+    "name": "Hexahelicene",
+    "wiki": "Helicene",
+    "category": "curiosity",
+    "hook": "Six rings twisted into a helix: chiral without a stereocentre."
+  },
+  {
+    "cid": 92764,
+    "name": "Triptycene",
+    "wiki": "Triptycene",
+    "category": "curiosity",
+    "hook": "Rigid paddle-wheel hydrocarbon used as a scaffold for molecular motors."
+  },
+  {
+    "cid": 12564106,
+    "name": "Penguinone",
+    "wiki": "Penguinone",
+    "category": "curiosity",
+    "hook": "Named because its skeletal formula looks like a penguin."
+  },
+  {
+    "cid": 10977566,
+    "name": "Olympicene",
+    "wiki": "Olympicene",
+    "category": "curiosity",
+    "hook": "Five rings joined like the Olympic rings; conceived in 2010 for the London Games."
+  },
+  {
+    "cid": 136326,
+    "name": "Barrelene",
+    "wiki": "Barrelene",
+    "category": "curiosity",
+    "hook": "Named for its barrel shape."
+  },
+  {
+    "cid": 9115,
+    "name": "Coronene",
+    "wiki": "Coronene",
+    "category": "curiosity",
+    "hook": "Six benzene rings around a seventh: a tiny flake of graphene."
+  },
+  {
+    "cid": 896,
+    "name": "Melatonin",
+    "wiki": "Melatonin",
+    "category": "medicine",
+    "hook": "Pineal-gland hormone that times the sleep-wake cycle; also a supplement for insomnia."
+  },
+  {
+    "cid": 5757,
+    "name": "Estradiol",
+    "wiki": "Estradiol",
+    "category": "life",
+    "hook": "The major female sex hormone, steering reproductive cycles and tissue development."
+  },
+  {
+    "cid": 22311,
+    "name": "Limonene",
+    "wiki": "Limonene",
+    "category": "food & scent",
+    "hook": "The citrus-peel scent, and the name comes from the Italian for lemon."
+  }
+]

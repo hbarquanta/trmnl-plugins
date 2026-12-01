@@ -1,0 +1,1 @@
+{"n":36,"count":null,"top":[{"a":"A000203","name":"a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)."},{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A000010","name":"Euler totient function phi(n): count numbers <= n and prime to n."}]}

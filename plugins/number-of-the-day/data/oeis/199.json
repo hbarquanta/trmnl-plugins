@@ -1,0 +1,1 @@
+{"n":199,"count":10364,"top":[{"a":"A000040","name":"The prime numbers."},{"a":"A000032","name":"Lucas numbers beginning at 2: L(n) = L(n-1) + L(n-2), L(0) = 2, L(1) = 1."},{"a":"A000961","name":"Powers of primes. Alternatively, 1 and the prime powers (p^k, p prime, k >= 1)."}]}

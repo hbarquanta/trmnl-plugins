@@ -1,0 +1,1 @@
+{"n":312,"count":4984,"top":[{"a":"A000700","name":"Expansion of Product_{k>=0} (1 + x^(2k+1)); number of partitions of n into dist…"},{"a":"A084938","name":"Triangle read by rows: T(n,k) = Sum_{j>=0} j!*T(n-j-1, k-1) for n >= 0, k >= 0."},{"a":"A014574","name":"Average of twin prime pairs."}]}

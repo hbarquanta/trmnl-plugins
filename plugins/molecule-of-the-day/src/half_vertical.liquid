@@ -1,0 +1,21 @@
+{%- comment -%}
+  Half vertical (400x480 OG, 520x780 X). Plate upright: the molecule across the top, name and formula below.
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+  <div class="flex flex--col gap w--full{% unless has_mol %} hidden{% endunless %}">
+    <div class="flex flex--center-x w--full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="w--full h--[58cqh]">{{ molecule_body }}</svg>
+    </div>
+    <span class="title title--large lg:title--xlarge" data-clamp="2">{{ name }}</span>
+    <span class="title title--base lg:title--large" data-tex="{{ formula_tex | escape }}">{{ formula_html }}</span>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_mol %} hidden{% endif %}">
+    <span class="title">Molecule of the Day</span>
+    <span class="description text--center" data-clamp="3">{{ message | default: "No molecule today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Molecule of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

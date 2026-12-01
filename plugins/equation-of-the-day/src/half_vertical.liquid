@@ -1,0 +1,23 @@
+{%- comment -%}
+  Half vertical (400x480 OG, 520x780 X). The equation fitted into the upper part (long equations shrink to
+  the narrow width), the name and the kicker below it.
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+  <div class="flex flex--col flex--center-x gap w--full{% unless has_eq %} hidden{% endunless %}">
+    <div class="flex flex--center-x flex--center-y w--full h--[50cqh]">
+      <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.3">{{ tex_plain }}</span>
+    </div>
+    <div class="divider"></div>
+    <span class="title title--base lg:title--large text--center" data-clamp="2">{{ name | escape }}</span>
+    <span class="label label--small label--underline lg:label--base text--center" data-clamp="2">{{ kicker }}</span>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
+    <span class="title">Equation of the Day</span>
+    <span class="description text--center" data-clamp="3">{{ message | default: "No equation today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Equation of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

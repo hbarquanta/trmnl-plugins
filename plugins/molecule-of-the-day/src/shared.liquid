@@ -1,0 +1,87 @@
+{%- comment -%} House font (D-04), from snippets/house-font.liquid {%- endcomment -%}
+<style>
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 700; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); }
+  .trmnl { --framework-typeface: "M PLUS Rounded 1c"; }
+</style>
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup).
+
+  Layout grammar of the "of the day" science series (Molecule, Equation, Number), one look for all three:
+  - PLATE: the hero graphic (here the 3D molecule as an inline SVG), never cropped, centred in its cell.
+  - KICKER: label label--small label--underline, the category (one word).
+  - NAME: title, the largest text on the screen, at most 2 lines.
+  - SYMBOL: the formal object in KaTeX (here the sum formula), one line under the name.
+  - HOOK: our own one-liner, description--large; STORY: the sourced text, description, clamped.
+  - FACTS: a two-column grid of value + label pairs (number large, unit and meaning in the label).
+  - CREDIT: label label--small, last line of the text column.
+  Full = plate left (7 of 12 columns) + text right; half_horizontal = plate + name + symbol in a row;
+  half_vertical = plate on top, name + symbol below; quadrant = plate + name.
+  title_bar: series icon, plugin name, local date as instance.
+
+  Variables (from src/transform.js): ok, name, category, hook, formula_tex, weight, story, n_atoms,
+  heavy_atoms, atoms [[cx, cy, r, shade, label]] back to front, bonds [[x1, y1, x2, y2, w]], credit, message.
+  - has_mol: the transform returned a molecule with a name and atoms.
+  - molecule_body: the SVG children (bonds, then atoms back to front) in the 1000 x 1000 box; each size wraps
+    it in its own <svg viewBox="0 0 1000 1000"> with its own size classes.
+  - greys: the 16 grey levels for shade 0..15 (#000000 to #ffffff in steps of 0x11). SVG fill attributes are the
+    one sanctioned use of colour values; labels are white on the darker half (shade < 8), black otherwise.
+    The atom group carries class "title" only so the labels inherit the house font (framework CSS beats an SVG
+    font-family attribute); size and weight are set on each <text>.
+  - formula_html: the formula with HTML subscripts, the fallback shown until (or if not) KaTeX renders.
+  - today: local date for the title bar (UTC timestamp plus the user's offset, R-113).
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script>
+  // Render every [data-tex] element as upright KaTeX (chemical formula); without KaTeX the HTML fallback stays.
+  (function () {
+    function renderTex() {
+      if (!window.katex) return;
+      var nodes = document.querySelectorAll('[data-tex]');
+      for (var i = 0; i < nodes.length; i++) {
+        var tex = '\\mathrm{' + nodes[i].getAttribute('data-tex') + '}';
+        try {
+          nodes[i].innerHTML = katex.renderToString(tex, { throwOnError: false, output: 'html' });
+        } catch (e) { /* keep the fallback */ }
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderTex);
+    } else {
+      renderTex();
+    }
+  })();
+</script>
+{%- capture svg_logo -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="4.2"/></svg>
+{%- endcapture -%}
+{%- assign has_mol = false -%}
+{%- if ok == true and name != blank and atoms and atoms.size > 0 -%}
+  {%- assign has_mol = true -%}
+{%- endif -%}
+{%- assign greys = "#000000,#111111,#222222,#333333,#444444,#555555,#666666,#777777,#888888,#999999,#aaaaaa,#bbbbbb,#cccccc,#dddddd,#eeeeee,#ffffff" | split: "," -%}
+{%- capture molecule_body -%}
+  {%- if has_mol -%}
+  <g stroke="black" stroke-linecap="round">
+    {%- for b in bonds limit: 120 -%}
+    <line x1="{{ b[0] }}" y1="{{ b[1] }}" x2="{{ b[2] }}" y2="{{ b[3] }}" stroke-width="{{ b[4] }}"/>
+    {%- endfor -%}
+  </g>
+  <g class="title" stroke="black" stroke-width="6" text-anchor="middle" dominant-baseline="central">
+    {%- for a in atoms limit: 80 -%}
+    {%- assign shade = a[3] | default: 0 | at_least: 0 | at_most: 15 -%}
+    <circle cx="{{ a[0] }}" cy="{{ a[1] }}" r="{{ a[2] }}" fill="{{ greys[shade] }}"/>
+    {%- if a[4] != blank -%}
+    <text x="{{ a[0] }}" y="{{ a[1] }}" font-weight="700" font-size="{{ a[2] | times: 1.1 | round }}" stroke="none" fill="{% if shade < 8 %}#ffffff{% else %}#000000{% endif %}">{{ a[4] }}</text>
+    {%- endif -%}
+    {%- endfor -%}
+  </g>
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign formula_html = formula_tex | replace: "_{", "<sub>" | replace: "}", "</sub>" -%}
+{%- assign today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}

@@ -1,0 +1,1 @@
+{"n":21,"count":null,"top":[{"a":"A000045","name":"Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1."},{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A000720","name":"pi(n), the number of primes <= n. Sometimes called PrimePi(n) to distinguish it…"}]}

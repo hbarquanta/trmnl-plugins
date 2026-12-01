@@ -1,0 +1,45 @@
+name: MLIP leaderboard weekly
+
+# Rebuilds plugins/mlip-leaderboard/data/leaderboard.json from Matbench Discovery (head of main) every Monday and
+# commits it only when it changed. Spec: docs/specs/mlip-leaderboard.md
+on:
+  schedule:
+    - cron: "0 5 * * 1" # Monday 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mlip-weekly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Dev dependencies (js-yaml)
+        run: npm ci --no-audit --no-fund
+      - name: Build the leaderboard (fails and writes nothing if a check fails)
+        run: node scripts/build-mlip-leaderboard.mjs
+      - name: Commit and push when the data changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=plugins/mlip-leaderboard/data/leaderboard.json
+          git add -N "$file"
+          if git diff --quiet -- "$file"; then
+            echo "leaderboard unchanged"
+            exit 0
+          fi
+          sha=$(node -e "console.log(require('./$file').meta.sha.slice(0, 7))")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$file"
+          git commit -m "MLIP leaderboard data: weekly refresh ($sha)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

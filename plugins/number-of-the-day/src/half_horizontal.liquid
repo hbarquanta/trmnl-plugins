@@ -1,0 +1,28 @@
+{%- comment -%}
+  Half horizontal (800x240 OG, 1040x390 X). One shelf: the spiral (3 of 12 columns) | kicker, the number and
+  its name.
+{%- endcomment -%}
+<div class="layout layout--row layout--stretch-x typeface">
+  <div class="grid gap--large w--full{% unless has_num %} hidden{% endunless %}">
+    <div class="col--span-3 flex flex--center-x flex--center-y">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ spiral_view }}" class="w--full h--[90cqh]">{{ spiral_body }}</svg>
+    </div>
+    <div class="col--span-9 flex flex--col flex--left flex--center-y gap--small">
+      <span class="label label--small label--underline lg:label--base">{{ kicker }}</span>
+      <div class="flex flex--row flex--wrap flex--left flex--bottom gap--large">
+        <span class="value value--xxxlarge lg:value--mega value--tnums">{{ n }}</span>
+        <span class="title title--base lg:title--large{% unless show_symbol %} hidden{% endunless %}" data-tex="{% if show_symbol %}{= {{ symbol_tex | escape }}}{% endif %}">= {{ symbol_html }}</span>
+      </div>
+      <span class="title title--small lg:title--base" data-clamp="1">{{ name }}</span>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
+    <span class="title">Number of the Day</span>
+    <span class="description text--center" data-clamp="2">{{ message | default: "No number today" }}</span>
+  </div>
+</div>
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
+  <span class="title">Number of the Day</span>
+  <span class="instance">{{ today }}</span>
+</div>

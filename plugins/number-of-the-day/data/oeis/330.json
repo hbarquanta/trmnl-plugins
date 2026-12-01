@@ -1,0 +1,1 @@
+{"n":330,"count":5157,"top":[{"a":"A007318","name":"Pascal's triangle read by rows: C(n,k) = binomial(n,k) = n!/(k!*(n-k)!), 0 <= k…"},{"a":"A000326","name":"Pentagonal numbers: a(n) = n*(3*n-1)/2."},{"a":"A000332","name":"Binomial coefficient binomial(n,4) = n*(n-1)*(n-2)*(n-3)/24."}]}

@@ -1,0 +1,1 @@
+{"n":171,"count":9102,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A002113","name":"Palindromes in base 10."},{"a":"A001045","name":"Jacobsthal sequence (or Jacobsthal numbers): a(n) = a(n-1) + 2*a(n-2), with a(0…"}]}

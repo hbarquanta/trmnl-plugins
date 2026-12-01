@@ -1,0 +1,1 @@
+{"n":280,"count":5928,"top":[{"a":"A002805","name":"a(n) = denominator of harmonic number H(n) = Sum_{i=1..n} 1/i."},{"a":"A000567","name":"Octagonal numbers: n*(3*n-2). Also called star numbers."},{"a":"A005836","name":"Numbers whose base-3 representation contains no 2."}]}

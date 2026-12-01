@@ -1,0 +1,1 @@
+{"n":42,"count":48135,"top":[{"a":"A000203","name":"a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)."},{"a":"A000010","name":"Euler totient function phi(n): count numbers <= n and prime to n."},{"a":"A000108","name":"Catalan numbers: C(n) = binomial(2n,n)/(n+1) = (2n)!/(n!(n+1)!)."}]}

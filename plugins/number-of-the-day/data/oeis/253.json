@@ -1,0 +1,1 @@
+{"n":253,"count":5284,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A270831","name":"Numbers k such that (7*10^k + 71)/3 is prime."},{"a":"A002865","name":"Number of partitions of n that do not contain 1 as a part."}]}

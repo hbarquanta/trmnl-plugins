@@ -1,0 +1,191 @@
+{%- comment -%} House font (D-04), from snippets/house-font.liquid {%- endcomment -%}
+<style>
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 700; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); }
+  .trmnl { --framework-typeface: "M PLUS Rounded 1c"; }
+</style>
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup).
+
+  Layout grammar of the "of the day" science series (Molecule, Equation, Number), one look for all three:
+  - PLATE: here the equation itself is the hero (KaTeX, display style), fitted into a fixed box at the top.
+  - KICKER: label label--small label--underline, "who, year" and the field.
+  - NAME: title under the equation.
+  - SYMBOLS: here the formal objects are the symbols of the equation, 2-5 rows of KaTeX symbol + meaning.
+  - PLOT: a small SVG of what the equation does (function curve, phase trajectories or map dots), framed,
+    axis labels as small text outside the SVG (y label above, x label below). When there is no plot, the
+    symbol table takes its place.
+  - HOOK: our own one-liner, description--large; STORY: the sourced text, description, clamped.
+  - CREDIT: label label--small, last line of the text column.
+  Full = equation on top, name + kicker under it, then plot left (5 of 12 columns) + symbols, hook, story,
+  credit right; half_horizontal and half_vertical = equation + name + kicker; quadrant = equation only.
+  title_bar: series icon (hexagon with an integral sign), plugin name, local date as instance.
+
+  Variables (from src/transform.js): ok, name, field, year, who, tex, symbols [[tex, meaning]], hook, story,
+  plot {lines [[[x, y], ...]], xlabel, ylabel, dots?} | null (box 0..1000 x 0..600, y down), credit, message.
+  - has_eq: the transform returned an equation.
+  - has_plot: the plot has at least one line.
+  - story_og: the story also fits on the OG (no plot, or a plot with at most 3 symbol rows); else lg: only.
+  - kicker: "who, year &middot; field" (parts left out when empty).
+  - tex_plain: the raw TeX (escaped), the fallback shown until (or if not) KaTeX renders; it is fitted too.
+  - plot_body: the SVG children (thin frame, then polylines, or dots for a map) in the 1000 x 600 box; each
+    size wraps it in its own <svg viewBox="0 0 1000 600">.
+  - today: local date for the title bar (UTC timestamp plus the user's offset, R-113).
+
+  KaTeX: an element with data-tex is rendered inline (symbols); with data-tex-fit it is rendered in display
+  style and then FITTED (as in Phase-Portrait, but to both sides of its box): its font size starts at
+  data-tex-fit times the box height and shrinks until the equation fits the box (the element's parent,
+  which carries a fixed w--full h--[Ncqh] size). It runs once after KaTeX renders and again when the fonts
+  have loaded, since their widths differ from the fallback font's. The fit also runs on the fallback text.
+  A system written on one line with \quad between its parts (Maxwell, Lotka-Volterra) is also tried
+  stacked, one part per row (gathered); the stacked form wins when it gives at least 15 % larger type, which
+  happens in the narrow boxes (half_vertical, quadrant).
+  SVG fill and stroke attributes are the one sanctioned use of colour values (black only here).
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+  L-11: no replace with a quoted brace anywhere (none is needed here); if one is added, only in an assign tag.
+{%- endcomment -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script>
+  // Render every [data-tex] element as KaTeX, then fit every [data-tex-fit] element into its box.
+  // Without KaTeX the plain-text fallback stays and is fitted the same way.
+  (function () {
+    var MIN_FONT_PX = 6; // smallest font size the fit may set (px)
+    var FIT_MARGIN = 0.96; // fraction of the box the equation may fill
+    var STACK_GAIN = 1.15; // the stacked form must give at least this much larger type to win
+
+    // Render one TeX string into el; strict mode throws on a parse error (the caller keeps what it had).
+    function put(el, tex, display, strict) {
+      el.innerHTML = katex.renderToString(tex, { throwOnError: strict, output: 'html', displayMode: display });
+      // Display mode puts a 1em margin around a block; inside the fitted box it is a tight inline block.
+      var block = el.querySelector('.katex-display');
+      if (block) block.style.margin = '0';
+      var html = el.querySelector('.katex-display .katex-html');
+      if (html) html.style.display = 'inline-block';
+    }
+
+    // A system written on one line with \quad between its parts, stacked one part per row (or null).
+    function stacked(tex) {
+      if (tex.indexOf('\\quad') < 0) return null;
+      var parts = tex.split(/,?\s*\\quad\s*/).filter(function (p) { return p.trim() !== ''; });
+      if (parts.length < 2) return null;
+      return '\\begin{gathered}' + parts.join('\\\\') + '\\end{gathered}';
+    }
+
+    function renderTex() {
+      if (!window.katex) return;
+      var nodes = document.querySelectorAll('[data-tex]');
+      for (var i = 0; i < nodes.length; i++) {
+        var tex = nodes[i].getAttribute('data-tex');
+        if (!tex) continue;
+        try {
+          put(nodes[i], tex, nodes[i].hasAttribute('data-tex-fit'), false);
+        } catch (e) { /* keep the fallback */ }
+      }
+    }
+
+    // Shrink el until its content fits the parent box (width and height, layout px); returns the font size.
+    function fitSize(el) {
+      var box = el.parentNode;
+      var boxW = box.clientWidth;
+      var boxH = box.clientHeight;
+      if (!boxW || !boxH) return 0;
+      var inner = el.querySelector('.katex-html') || el;
+      var start = parseFloat(el.getAttribute('data-tex-fit')) || 0.4;
+      var size = boxH * start;
+      el.style.fontSize = size + 'px';
+      for (var step = 0; step < 4; step++) {
+        var w = inner.offsetWidth;
+        var h = inner.offsetHeight;
+        if (!w || !h) return size;
+        var scale = Math.min(FIT_MARGIN * boxW / w, FIT_MARGIN * boxH / h);
+        if (scale >= 1) return size;
+        size = Math.max(MIN_FONT_PX, Math.floor(size * scale * 10) / 10);
+        el.style.fontSize = size + 'px';
+        if (size === MIN_FONT_PX) return size;
+      }
+      return size;
+    }
+
+    // Fit the one-line form; when it gets small (narrow box), try the stacked form and keep the larger type.
+    function fitOne(el) {
+      var tex = el.getAttribute('data-tex');
+      var alt = window.katex && tex ? stacked(tex) : null;
+      if (!alt) {
+        fitSize(el);
+        return;
+      }
+      try { put(el, tex, true, false); } catch (e) { return; }
+      var lineSize = fitSize(el);
+      try { put(el, alt, true, true); } catch (e) { put(el, tex, true, false); fitSize(el); return; }
+      var stackSize = fitSize(el);
+      if (stackSize < lineSize * STACK_GAIN) {
+        put(el, tex, true, false);
+        fitSize(el);
+      }
+    }
+
+    function fitAll() {
+      var nodes = document.querySelectorAll('[data-tex-fit]');
+      for (var i = 0; i < nodes.length; i++) fitOne(nodes[i]);
+    }
+
+    function start() {
+      renderTex();
+      fitAll();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  })();
+</script>
+{%- capture svg_logo -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M14.6 7.7c-.4-1.1-2-1.1-2.3.3l-1.6 8c-.3 1.4-1.9 1.4-2.3.3" stroke-width="1.8"/></svg>
+{%- endcapture -%}
+{%- assign has_eq = false -%}
+{%- if ok == true and tex != blank -%}
+  {%- assign has_eq = true -%}
+{%- endif -%}
+{%- assign has_plot = false -%}
+{%- if has_eq and plot and plot.lines.size > 0 -%}
+  {%- assign has_plot = true -%}
+{%- endif -%}
+{%- assign story_og = true -%}
+{%- if has_plot and symbols.size > 3 -%}
+  {%- assign story_og = false -%}
+{%- endif -%}
+{%- capture kicker -%}
+  {{ who | escape }}{% if who != blank and year != blank %}, {% endif %}{{ year }}
+  {%- if field != blank and who == blank and year == blank %}{{ field | escape }}{% elsif field != blank %} &middot; {{ field | escape }}{% endif -%}
+{%- endcapture -%}
+{%- assign kicker = kicker | strip -%}
+{%- assign tex_plain = tex | escape -%}
+{%- capture plot_body -%}
+  {%- if has_plot -%}
+  <rect x="2" y="2" width="996" height="596" fill="none" stroke="black" stroke-width="4"/>
+  {%- if plot.dots -%}
+  <g fill="black">
+    {%- for line in plot.lines limit: 4 -%}
+    {%- for p in line limit: 120 -%}
+    <circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="6"/>
+    {%- endfor -%}
+    {%- endfor -%}
+  </g>
+  {%- else -%}
+  <g fill="none" stroke="black" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    {%- for line in plot.lines limit: 4 -%}
+    <polyline points="{% for p in line limit: 120 %}{{ p[0] }},{{ p[1] }} {% endfor %}"/>
+    {%- endfor -%}
+  </g>
+  {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
