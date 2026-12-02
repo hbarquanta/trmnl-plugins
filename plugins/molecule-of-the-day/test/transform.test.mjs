@@ -486,3 +486,78 @@ test('run() never throws on garbage', () => {
     assert.doesNotThrow(() => run(bad));
   }
 });
+
+// ---------- day choice by local date (two day files, spec "Polling and day choice") ----------
+// Written from the spec only. Input: { IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } }.
+const NEW_YEAR_UTC = new Date(Date.UTC(2026, 11, 31, 23, 30)); // Vienna 2027-01-01 00:30, New York 2026-12-31 18:30
+const VIENNA_ZONE = 'Europe/Vienna';
+const NEW_YORK_ZONE = 'America/New_York';
+
+function dated(date, name) {
+  return { date, ...water(), name };
+}
+
+function pick(idx0, idx1, zone, now) {
+  return transform({ IDX_0: idx0, IDX_1: idx1, trmnl: { user: { time_zone_iana: zone } } }, now);
+}
+
+test('day choice: Vienna at 2026-12-31T23:30Z is 01-01 and shows IDX_1', () => {
+  assert.equal(pick(dated('12-31', 'A'), dated('01-01', 'B'), VIENNA_ZONE, NEW_YEAR_UTC).name, 'B');
+});
+
+test('day choice: New York at 2026-12-31T23:30Z is 12-31 and shows IDX_0', () => {
+  assert.equal(pick(dated('12-31', 'A'), dated('01-01', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'A');
+});
+
+test('day choice: a missing IDX_0 falls back to IDX_1', () => {
+  assert.equal(pick(undefined, dated('01-01', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'B');
+});
+
+test('day choice: no match, closest on the leap-year circle (12-31 vs 01-01 and 01-03 -> 01-01)', () => {
+  assert.equal(pick(dated('01-03', 'far'), dated('01-01', 'near'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'near');
+});
+
+test('day choice: no match, the circle has 29 February (local 03-01; IDX_0 03-04 is 3 away, IDX_1 02-27 is 3 away: tie -> IDX_0)', () => {
+  const now = new Date(Date.UTC(2027, 2, 1, 12, 0)); // Vienna 2027-03-01 13:00
+  assert.equal(pick(dated('03-04', 'A'), dated('02-27', 'B'), VIENNA_ZONE, now).name, 'A');
+});
+
+test('day choice: no match, a tie goes to IDX_0 (local 12-31; 12-29 and 01-02 are both 2 away)', () => {
+  assert.equal(pick(dated('12-29', 'A'), dated('01-02', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'A');
+});
+
+test('day choice: an undated file loses to a dated one, even a far one', () => {
+  assert.equal(pick({ ...water(), name: 'U' }, dated('06-15', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'B');
+});
+
+test('day choice: an undated file alone is shown', () => {
+  const o = pick({ ...water(), name: 'Alone' }, undefined, NEW_YORK_ZONE, NEW_YEAR_UTC);
+  assert.equal(o.ok, true);
+  assert.equal(o.name, 'Alone');
+});
+
+test('day choice: a dated file alone is shown whatever its date', () => {
+  assert.equal(pick(undefined, dated('06-15', 'Alone'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'Alone');
+});
+
+test('rotation follows the local hour: 10:00 in Vienna and 10:00 in New York give the same picture', () => {
+  const rod = dated('12-02', 'Rod');
+  rod.atoms = [['C', 1, 0, 0], ['C', -1, 0, 0]];
+  rod.bonds = [[0, 1, 1]];
+  const vienna10 = pick(rod, undefined, VIENNA_ZONE, new Date(Date.UTC(2026, 11, 2, 9, 0))); // 10:00 CET
+  const newYork10 = pick(rod, undefined, NEW_YORK_ZONE, new Date(Date.UTC(2026, 11, 2, 15, 0))); // 10:00 EST
+  const newYork4 = pick(rod, undefined, NEW_YORK_ZONE, new Date(Date.UTC(2026, 11, 2, 9, 0))); // 04:00 EST
+  assert.deepEqual(vienna10.atoms, newYork10.atoms);
+  assert.notDeepEqual(vienna10.atoms, newYork4.atoms);
+});
+
+test('rotation at local hour 10 (150 deg) of a rod along x: x spread = cos 150 * 2, y spread = sin 150 * sin 20 * 2', () => {
+  // hand values: dx = 1.732, dy = 0.342 (Angstrom); the ratio dy/dx = 0.1975 survives the uniform scaling
+  const rod = dated('12-02', 'Rod');
+  rod.atoms = [['C', 1, 0, 0], ['C', -1, 0, 0]];
+  rod.bonds = [[0, 1, 1]];
+  const o = pick(rod, undefined, VIENNA_ZONE, new Date(Date.UTC(2026, 11, 2, 9, 0)));
+  const [a, b] = o.atoms;
+  const ratio = Math.abs(a[1] - b[1]) / Math.abs(a[0] - b[0]);
+  assert.ok(Math.abs(ratio - 0.1975) < 0.02, `ratio ${ratio}`);
+});

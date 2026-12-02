@@ -1,6 +1,8 @@
 // Transform for the TRMNL plugin "Molecule of the Day".
-// Input: one day file (atoms, bonds in Angstrom) plus the user's time zone.
-// Output: the molecule rotated by the local hour and projected into a 1000 x 1000 box, plus text,
+// Input: IDX_0 = the day file of today's UTC date, IDX_1 = the day file of tomorrow's UTC date
+// (data/days/MM-DD.json; each a parsed object, { data: "<json text>" } or missing), plus trmnl.user.time_zone_iana.
+// The older single-file input (the day file itself, or { data }) is still accepted.
+// Output: the molecule of the day file whose date is the local date, rotated by the local hour and projected into a 1000 x 1000 box, plus text,
 // at most 4500 bytes as JSON.
 // Spec: docs/specs/molecule-of-the-day.md
 
@@ -36,7 +38,11 @@ const CONFIG = {
   abbreviations: ['e.g', 'i.e', 'etc', 'approx', 'ca', 'c', 'vs', 'cf', 'al', 'st', 'dr', 'mr', 'mrs', 'ms', 'no', 'nos',
     'fig', 'inc', 'ltd', 'co', 'corp', 'prof', 'sr', 'jr', 'u.s', 'u.k', 'vol', 'ed', 'mt', 'ft'],
   ellipsis: String.fromCharCode(8230), // horizontal ellipsis
+  undatedDistance: 367, // days; a file without a valid date loses to any dated one (but is shown when alone)
 };
+
+// Days in each month of a leap year (02-29 is a valid date of the day files).
+const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 // ---------------------------------------------------------------------------------------------
 // Public interface
@@ -44,7 +50,8 @@ const CONFIG = {
 
 /**
  * Entry point called by TRMNL.
- * @param {object} input - the day file (or { data: "<json text>" }), plus trmnl.user.time_zone_iana.
+ * @param {object} input - { IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } } (or the single day file, or
+ *   { data: "<json text>" }); any part may be missing.
  * @returns {object} merge variables for the Liquid markup.
  */
 function run(input) {
@@ -52,8 +59,10 @@ function run(input) {
 }
 
 /**
- * Rotate and project the molecule of the day. Never throws.
- * @param {object} input - the day file (parsed object, or { data: "<json text>" }), plus trmnl.user.time_zone_iana.
+ * Pick the day file for the local date, rotate and project its molecule. Never throws.
+ * @param {object} input - { IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } }; IDX_k is a day file object,
+ *   { data: "<json text>" | object } or missing. Without IDX_0 and IDX_1 the input itself is the only candidate
+ *   (the day file, or { data }), as before 2026-12-02.
  * @param {Date} [now] - the current instant (injectable for tests).
  * @returns {object} { ok: true, name, category, hook, formula_tex, weight (g/mol), story, n_atoms, heavy_atoms,
  *   atoms: [[cx, cy, r, shade, label]], bonds: [[x1, y1, x2, y2, w]], credit } (coordinates in box units 0..1000),
@@ -81,7 +90,13 @@ function buildOutput(input, now) {
   const safeInput = isObject(input) ? input : {};
   const zone = resolveZone(readPath(safeInput, ['trmnl', 'user', 'time_zone_iana']));
   const hour = localHour(now, zone);
-  const molecule = parseMolecule(safeInput);
+  const polled = 'IDX_0' in safeInput || 'IDX_1' in safeInput;
+  const candidates = polled ? [safeInput.IDX_0, safeInput.IDX_1] : [safeInput];
+  const day = pickDay(candidates.map(unwrap), localMonthDay(now, zone));
+  if (day === null) {
+    return failureOutput();
+  }
+  const molecule = parseMolecule(day);
 
   const nAtoms = molecule.atoms.length;
   const heavyAtoms = molecule.atoms.filter((atom) => atom.symbol !== 'H').length;
@@ -158,6 +173,77 @@ function assemble(base, story, storyLimit, molecule, hour, stage) {
  */
 function failureOutput() {
   return { ok: false, message: CONFIG.failureMessage };
+}
+
+/**
+ * Choose the day file whose date equals the local date; if none does, the one closest to it (days on a
+ * leap-year circle, a tie goes to the first); a file without a valid date counts as farther than any dated one;
+ * a missing file or one without a drawable molecule is skipped. Never throws.
+ * @param {Array<object|null>} days - candidate day files in input order (IDX_0, IDX_1).
+ * @param {string} localDate - local date "MM-DD".
+ * @returns {object|null} the chosen day file, or null if no candidate has a molecule.
+ */
+function pickDay(days, localDate) {
+  try {
+    const target = dayIndex(localDate);
+    let best = null;
+    let bestDistance = Infinity;
+    (Array.isArray(days) ? days : []).forEach((day) => {
+      if (!isObject(day) || !hasMolecule(day)) {
+        return;
+      }
+      const index = dayIndex(day.date);
+      let distance = CONFIG.undatedDistance;
+      if (index >= 0 && target >= 0) {
+        const raw = Math.abs(index - target);
+        distance = Math.min(raw, 366 - raw);
+      }
+      if (distance < bestDistance) {
+        best = day;
+        bestDistance = distance;
+      }
+    });
+    return best;
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Whether a day file parses into a molecule.
+ * @param {object} day - day file object.
+ * @returns {boolean} true if parseMolecule accepts it.
+ */
+function hasMolecule(day) {
+  try {
+    parseMolecule(day);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+/**
+ * Read one polled file: the object itself, or its `data` member (JSON text or object).
+ * @param {*} value - IDX_k of the input (or the whole single-file input).
+ * @returns {object|null} day file object or null.
+ */
+function unwrap(value) {
+  try {
+    if (!isObject(value)) {
+      return null;
+    }
+    if (typeof value.data === 'string') {
+      const parsed = JSON.parse(value.data);
+      return isObject(parsed) ? parsed : null;
+    }
+    if (isObject(value.data)) {
+      return value.data;
+    }
+    return value;
+  } catch (error) {
+    return null;
+  }
 }
 
 /**
@@ -442,6 +528,41 @@ function resolveZone(zone) {
 }
 
 /**
+ * Local date of an instant as "MM-DD".
+ * @param {Date} now - the instant.
+ * @param {string} zone - valid IANA zone name.
+ * @returns {string} "MM-DD".
+ */
+function localMonthDay(now, zone) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const month = parts.find((part) => part.type === 'month').value;
+  const day = parts.find((part) => part.type === 'day').value;
+  return month + '-' + day;
+}
+
+/**
+ * Index of a "MM-DD" date in a leap year (01-01 = 0, 12-31 = 365).
+ * @param {*} date - "MM-DD".
+ * @returns {number} 0..365, or -1 for an invalid date.
+ */
+function dayIndex(date) {
+  const match = /^(\d\d)-(\d\d)$/.exec(textOf(date));
+  if (!match) {
+    return -1;
+  }
+  const month = Number(match[1]);
+  const day = Number(match[2]);
+  if (month < 1 || month > 12 || day < 1 || day > MONTH_DAYS[month - 1]) {
+    return -1;
+  }
+  let index = day - 1;
+  for (let m = 0; m < month - 1; m += 1) {
+    index += MONTH_DAYS[m];
+  }
+  return index;
+}
+
+/**
  * Local hour of an instant.
  * @param {Date} now - the instant.
  * @param {string} zone - valid IANA zone name.
@@ -599,5 +720,5 @@ function readPath(root, keys) {
 // CommonJS export: TRMNL's serverless Node runtime prepends `require('fs')` to this file and calls
 // run(input), so the file must not be an ES module. Node's ESM import still sees these names (tests).
 if (typeof module !== 'undefined') {
-  module.exports = { run, transform };
+  module.exports = { run, transform, pickDay, localMonthDay };
 }

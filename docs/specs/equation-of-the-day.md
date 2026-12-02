@@ -26,11 +26,22 @@ layout grammar as Molecule and Number of the Day: plate, kicker, name, symbol, h
    - Checks: the QID resolves; the sitelink matches `wiki`; the page is not a disambiguation page; `tex` parses with
      KaTeX (`katex.renderToString`, `throwOnError: true`; katex from npx or a project-local dev dependency); hook and
      meanings stay within their lengths.
-   - Writes `data/days/001..366.json`, cycling the list in a seeded shuffle that keeps the fields mixed, plus
-     `data/index.json`.
+   - Writes `data/days/MM-DD.json` for the 366 calendar dates (02-29 included), cycling the list in a seeded shuffle
+     that keeps the fields mixed, plus `data/index.json`. Cycle day N goes to the date that is day N of the leap year
+     2028 (`monthDayOfLeapDay`), so every date keeps the equation its day-of-year file `NNN.json` had before
+     2026-12-02 (in a leap year). Each file carries its date as the first field `date` (`"MM-DD"`). Nothing is
+     written if any check fails.
    - Wikidata is CC0. The Wikipedia extract is CC BY-SA; credit "Wikidata (CC0) · Wikipedia (CC BY-SA)".
-3. **Polling URL:**
-   `https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/equation-of-the-day/data/days/{{ "now" | date: "%j" }}.json`.
+3. **Polling and day choice** (changed 2026-12-02, same scheme as Number of the Day v2; before, one URL keyed by the
+   UTC day of the year `%j`, so installers far from UTC saw the day change at the wrong local time, store panel).
+   Two URLs, today's and tomorrow's UTC date as MM-DD, served by jsDelivr from the public repo:
+   - `.../plugins/equation-of-the-day/data/days/{{ "now" | date: "%m-%d" }}.json` (IDX_0)
+   - `.../plugins/equation-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}.json` (IDX_1)
+   (base `https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main`; the `date` filter reads the integer from `plus`
+   as a Unix timestamp, see `number-of-the-day.md`). The transform shows the file whose `date` equals the local date
+   (`trmnl.user.time_zone_iana`, fallback Europe/Vienna); if neither does, the one closest to it (days on a leap-year
+   circle, a tie goes to IDX_0); a missing file or one without `name` and `tex` is skipped, so one file alone is
+   shown whatever its date. A file without a valid `date` counts as farther than any dated one.
 
 ## Plot hints
 Each hint is computed into an SVG polyline in the transform, in a 0..1000 x 0..600 box:
@@ -46,6 +57,10 @@ Each hint is computed into an SVG polyline in the transform, in a 0..1000 x 0..6
 Each curve carries axis labels, as short text, from the same table.
 
 ## Transform output (at most 4500 bytes)
+Input: `{ IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } }`; each IDX is a day file, `{ data: "<json text>" }` or
+missing. For backward compatibility an input without IDX_0 and IDX_1 is read as the single day file (parsed object,
+or `{ data: "<json text>" | object }`), the only candidate. Day choice as in "Polling and day choice" above
+(`pickDay`, exported with `localMonthDay`).
 ```js
 { ok, name, field, year, who, tex, symbols: [[tex, meaning]], hook, story, plot: { lines: [[[x, y], ...]],
   xlabel, ylabel } | null, credit }
@@ -73,3 +88,7 @@ Science series Template B "Band" (panel 3 of `plan/reviews/2026-12-01_community-
 - Story cut, size budget and bad input.
 - The build check fails when `tex` does not parse and when the sitelink differs (fixtures).
 - Shuffle: no field twice in a row.
+- Day choice (2026-12-02): the file whose date is the local date is shown, across zones (east and west of UTC, around
+  UTC midnight); closest date otherwise, tie to IDX_0; a missing or invalid file is skipped; the single-file and
+  `{ data }` inputs still work. The build writes 366 files named `MM-DD.json` whose `date` field equals the name, and
+  cycle day N lands on day N of 2028.

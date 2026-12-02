@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build script for the TRMNL plugin "Molecule of the Day" (run by hand or in CI, never at render time).
 // Reads the curated list, fetches PubChem (3D, else 2D, plus properties) and the Wikipedia summary,
-// runs the checks and writes data/days/001..366.json and data/index.json.
+// runs the checks and writes data/days/MM-DD.json (366 calendar dates, 02-29 included) and data/index.json.
 // Spec: docs/specs/molecule-of-the-day.md
 //
 // Usage: node scripts/build-molecules.mjs [--limit N] [--offline DIR] [--cache DIR] [--list FILE] [--out DIR]
@@ -27,7 +27,8 @@ export const CONFIG = {
   retryWaitMs: 2000, // milliseconds before a retry
   maxHeavyAtoms: 60, // molecules with more non-hydrogen atoms are excluded
   maxDayFileBytes: 12000, // bytes per day file
-  daysPerYear: 366, // day-of-year files 001..366
+  daysPerYear: 366, // calendar-date files 01-01..12-31 incl. 02-29 (day N of the cycle = day N of leapYear)
+  leapYear: 2028, // leap year whose day N names the date of cycle day N (keeps the old day-of-year mapping)
   seed: 20261129, // seed of the shuffled cycle (fixed: reproducible)
   coordDecimals: 3, // decimals of coordinates in Angstrom
   coordDecimalsSmall: 2, // decimals if the day file is too large
@@ -503,12 +504,41 @@ export async function build(options) {
   const schedule = assignDays(good, CONFIG.daysPerYear, CONFIG.seed);
   const daysDir = path.join(options.outDir, 'days');
   fs.mkdirSync(daysDir, { recursive: true });
-  schedule.forEach((item, d) => {
-    fs.writeFileSync(path.join(daysDir, `${String(d + 1).padStart(3, '0')}.json`), item.text + '\n');
+  const files = schedule.map((item, d) => {
+    const date = monthDayOfLeapDay(d + 1);
+    return { date, text: withDate(item.text, date) };
+  });
+  const tooLarge = files.filter((file) => Buffer.byteLength(file.text, 'utf8') > CONFIG.maxDayFileBytes);
+  if (tooLarge.length > 0) {
+    return { ok: false, errors: tooLarge.map((file) => `${file.date}: day file larger than ${CONFIG.maxDayFileBytes} bytes`), count: 0 };
+  }
+  files.forEach((file) => {
+    fs.writeFileSync(path.join(daysDir, `${file.date}.json`), file.text + '\n');
   });
   const index = { count: good.length, days: CONFIG.daysPerYear, built: new Date().toISOString().slice(0, 10) };
   fs.writeFileSync(path.join(options.outDir, 'index.json'), JSON.stringify(index) + '\n');
   return { ok: true, errors: [], count: good.length };
+}
+
+/**
+ * Calendar date "MM-DD" of day N of the leap year CONFIG.leapYear (1 -> "01-01", 60 -> "02-29", 366 -> "12-31").
+ * Cycle day N used to be the day-of-year file NNN.json; naming it by this date keeps every date's entry in a leap year.
+ * @param {number} dayOfYear - 1..366.
+ * @returns {string} "MM-DD".
+ */
+export function monthDayOfLeapDay(dayOfYear) {
+  const date = new Date(Date.UTC(CONFIG.leapYear, 0, dayOfYear));
+  return String(date.getUTCMonth() + 1).padStart(2, '0') + '-' + String(date.getUTCDate()).padStart(2, '0');
+}
+
+/**
+ * Put the calendar date as the first field into a day record's JSON text.
+ * @param {string} text - JSON text of a day record (an object).
+ * @param {string} date - "MM-DD".
+ * @returns {string} JSON text with "date" first.
+ */
+export function withDate(text, date) {
+  return JSON.stringify({ date, ...JSON.parse(text) });
 }
 
 /**

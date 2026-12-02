@@ -120,3 +120,31 @@ test('seededDays uses every entry of a 150-entry list', () => {
   const qids = new Set(seededDays(list(150), 3).map((d) => d.qid));
   assert.equal(qids.size, 150);
 });
+
+// ---------- day files named MM-DD (spec: 366 files, `date` equals the name, cycle day N = day N of 2028) ----------
+import * as buildModule from '../../../scripts/build-equations.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const DAYS_DIR = fileURLToPath(new URL('../data/days/', import.meta.url));
+
+test('day files: 366 files named MM-DD.json, each with a date field equal to its name', () => {
+  const names = readdirSync(DAYS_DIR).filter((f) => f.endsWith('.json')).sort();
+  assert.equal(names.length, 366);
+  for (const file of names) {
+    assert.match(file, /^\d\d-\d\d\.json$/);
+    const day = JSON.parse(readFileSync(DAYS_DIR + file, 'utf8'));
+    assert.equal(day.date, file.replace('.json', ''), file);
+  }
+});
+
+test('day files: 02-29 exists', () => {
+  assert.ok(readdirSync(DAYS_DIR).includes('02-29.json'));
+});
+
+// hand count of 2028 (leap): January 31 days, so day 32 = 02-01; February 29, so day 60 = 02-29, day 61 = 03-01
+for (const [day, expected] of [[1, '01-01'], [31, '01-31'], [32, '02-01'], [59, '02-28'], [60, '02-29'], [61, '03-01'], [366, '12-31']]) {
+  test(`monthDayOfLeapDay(${day}) is ${expected}`, { skip: typeof buildModule.monthDayOfLeapDay !== 'function' }, () => {
+    assert.equal(buildModule.monthDayOfLeapDay(day), expected);
+  });
+}

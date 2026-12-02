@@ -1,6 +1,9 @@
 // Transform for the TRMNL plugin "Equation of the Day".
-// Input: one day file (name, field, year, who, tex, symbols, hook, plot hint, story) from the polling URL.
-// Output: the text fields plus the plot hint computed into polylines in a 1000 x 600 box (screen coordinates,
+// Input: IDX_0 = the day file of today's UTC date, IDX_1 = the day file of tomorrow's UTC date
+// (data/days/MM-DD.json: name, field, year, who, tex, symbols, hook, plot hint, story; each a parsed object,
+// { data: "<json text>" } or missing), plus trmnl.user.time_zone_iana. The older single-file input (the day file
+// itself, or { data }) is still accepted.
+// Output: of the day file whose date is the local date, the text fields plus the plot hint computed into polylines in a 1000 x 600 box (screen coordinates,
 // y grows downward), at most 4500 bytes as JSON.
 // Spec: docs/specs/equation-of-the-day.md
 
@@ -9,6 +12,8 @@
 // ---------------------------------------------------------------------------------------------
 const CONFIG = {
   failureMessage: 'No equation today',
+  defaultZone: 'Europe/Vienna', // IANA zone when trmnl.user.time_zone_iana is missing or invalid
+  undatedDistance: 367, // days; a file without a valid date loses to any dated one (but is shown when alone)
   credit: 'Wikidata (CC0) ' + String.fromCharCode(183) + ' Wikipedia (CC BY-SA)',
   maxOutputBytes: 4500, // bytes of JSON.stringify(output) in UTF-8
   boxWidth: 1000, // plot box width in box units (x 0..1000, left to right)
@@ -30,6 +35,9 @@ const CONFIG = {
   rk4: { dt: 0.01, maxSteps: 20000 }, // time step (dimensionless model time) and step cap for the phase systems
   bifurcation: { transient: 400, rangeDefault: [2.8, 4.0], x0: 0.5 }, // iterations discarded; growth rate r range
 };
+
+// Days in each month of a leap year (02-29 is a valid date of the day files).
+const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 // Physical constants (SI) for the Planck curve.
 const PLANCK_H = 6.62607015e-34; // J s
@@ -129,7 +137,8 @@ const MAP_SYSTEMS = {
 
 /**
  * Entry point called by TRMNL.
- * @param {object} input - the day file (or { data: "<json text>" }).
+ * @param {object} input - { IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } } (or the single day file, or
+ *   { data: "<json text>" }); any part may be missing.
  * @returns {object} merge variables for the Liquid markup.
  */
 function run(input) {
@@ -137,9 +146,11 @@ function run(input) {
 }
 
 /**
- * Turn the day file into merge variables. Never throws.
- * @param {object} input - the day file (parsed object, or { data: "<json text>" | object }).
- * @param {Date} [now] - the current instant (unused today; kept for the common transform interface and tests).
+ * Pick the day file for the local date and turn it into merge variables. Never throws.
+ * @param {object} input - { IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } }; IDX_k is a day file object,
+ *   { data: "<json text>" | object } or missing. Without IDX_0 and IDX_1 the input itself is the only candidate
+ *   (the day file, or { data }), as before 2026-12-02.
+ * @param {Date} [now] - the current instant (injectable for tests); sets the local date.
  * @returns {object} { ok: true, name, field, year, who, tex, symbols: [[tex, meaning]], hook, story,
  *   plot: { lines: [[[x, y], ...]], xlabel, ylabel } | null, credit } (plot in box units, integers),
  *   or { ok: false, message }.
@@ -190,11 +201,19 @@ function plotLines(hint, pointsPerLine = CONFIG.pointsPerLine) {
  * Assemble the output object within the size budget (may throw; transform() catches).
  * Stages: full story; shorter story (down to storyMinChars); fewer plot points; no plot; failure.
  * @param {object} input - raw plugin input.
- * @param {Date} now - current instant (unused).
+ * @param {Date} now - current instant (sets the local date).
  * @returns {object} output object.
  */
 function buildOutput(input, now) {
-  const day = parseDay(isObject(input) ? input : {});
+  const safeInput = isObject(input) ? input : {};
+  const user = isObject(safeInput.trmnl) && isObject(safeInput.trmnl.user) ? safeInput.trmnl.user : {};
+  const polled = 'IDX_0' in safeInput || 'IDX_1' in safeInput;
+  const candidates = polled ? [safeInput.IDX_0, safeInput.IDX_1] : [safeInput];
+  const chosen = pickDay(candidates.map(unwrap), localMonthDay(now, user.time_zone_iana));
+  if (chosen === null) {
+    return failureOutput();
+  }
+  const day = parseDay(chosen);
   const story = collapse(textOf(day.story));
 
   const fits = (output) => utf8Bytes(JSON.stringify(output)) <= CONFIG.maxOutputBytes;
@@ -249,6 +268,107 @@ function assemble(day, story, storyLimit, plot) {
  */
 function failureOutput() {
   return { ok: false, message: CONFIG.failureMessage };
+}
+
+/**
+ * Choose the day file whose date equals the local date; if none does, the one closest to it (days on a
+ * leap-year circle, a tie goes to the first); a file without a valid date counts as farther than any dated one;
+ * a missing file or one without name and tex is skipped. Never throws.
+ * @param {Array<object|null>} days - candidate day files in input order (IDX_0, IDX_1).
+ * @param {string} localDate - local date "MM-DD".
+ * @returns {object|null} the chosen day file, or null if no candidate has an equation.
+ */
+function pickDay(days, localDate) {
+  try {
+    const target = dayIndex(localDate);
+    let best = null;
+    let bestDistance = Infinity;
+    (Array.isArray(days) ? days : []).forEach((day) => {
+      if (!isObject(day) || textOf(day.name).trim() === '' || textOf(day.tex).trim() === '') {
+        return;
+      }
+      const index = dayIndex(day.date);
+      let distance = CONFIG.undatedDistance;
+      if (index >= 0 && target >= 0) {
+        const raw = Math.abs(index - target);
+        distance = Math.min(raw, 366 - raw);
+      }
+      if (distance < bestDistance) {
+        best = day;
+        bestDistance = distance;
+      }
+    });
+    return best;
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Read one polled file: the object itself, or its `data` member (JSON text or object).
+ * @param {*} value - IDX_k of the input (or the whole single-file input).
+ * @returns {object|null} day file object or null.
+ */
+function unwrap(value) {
+  try {
+    if (!isObject(value)) {
+      return null;
+    }
+    if (typeof value.data === 'string') {
+      const parsed = JSON.parse(value.data);
+      return isObject(parsed) ? parsed : null;
+    }
+    if (isObject(value.data)) {
+      return value.data;
+    }
+    return value;
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Local date as "MM-DD" in an IANA zone (CONFIG.defaultZone when missing or invalid).
+ * @param {Date} now - the instant.
+ * @param {*} zone - IANA zone name.
+ * @returns {string} "MM-DD".
+ */
+function localMonthDay(now, zone) {
+  let timeZone = CONFIG.defaultZone;
+  try {
+    if (typeof zone === 'string' && zone.trim() !== '') {
+      new Intl.DateTimeFormat('en-US', { timeZone: zone }).format(0);
+      timeZone = zone;
+    }
+  } catch (error) {
+    timeZone = CONFIG.defaultZone;
+  }
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const month = parts.find((part) => part.type === 'month').value;
+  const day = parts.find((part) => part.type === 'day').value;
+  return month + '-' + day;
+}
+
+/**
+ * Index of a "MM-DD" date in a leap year (01-01 = 0, 12-31 = 365).
+ * @param {*} date - "MM-DD".
+ * @returns {number} 0..365, or -1 for an invalid date.
+ */
+function dayIndex(date) {
+  const match = /^(\d\d)-(\d\d)$/.exec(textOf(date));
+  if (!match) {
+    return -1;
+  }
+  const month = Number(match[1]);
+  const day = Number(match[2]);
+  if (month < 1 || month > 12 || day < 1 || day > MONTH_DAYS[month - 1]) {
+    return -1;
+  }
+  let index = day - 1;
+  for (let m = 0; m < month - 1; m += 1) {
+    index += MONTH_DAYS[m];
+  }
+  return index;
 }
 
 /**
@@ -657,5 +777,5 @@ function isObject(value) {
 // CommonJS export: TRMNL's serverless Node runtime prepends `require('fs')` to this file and calls
 // run(input), so the file must not be an ES module. Node's ESM import still sees these names (tests).
 if (typeof module !== 'undefined') {
-  module.exports = { run, transform, plotLines };
+  module.exports = { run, transform, plotLines, pickDay, localMonthDay };
 }

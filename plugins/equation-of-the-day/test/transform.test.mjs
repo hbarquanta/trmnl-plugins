@@ -292,3 +292,56 @@ test('blackbody: the hotter curve peaks higher and further left (Wien)', () => {
   peaks.sort((a, b) => a.y - b.y); // highest on screen (smallest y) first = hottest
   assert.ok(peaks[0].x < peaks[1].x && peaks[1].x < peaks[2].x, `peak x ${peaks.map((p) => p.x)}`);
 });
+
+// ---------- day choice by local date (two day files, spec "Polling and day choice") ----------
+// Written from the spec only. Input: { IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } }.
+const NEW_YEAR_UTC = new Date(Date.UTC(2026, 11, 31, 23, 30)); // Vienna 2027-01-01 00:30, New York 2026-12-31 18:30
+const VIENNA_ZONE = 'Europe/Vienna';
+const NEW_YORK_ZONE = 'America/New_York';
+
+function dated(date, name) {
+  return { date, ...dayFile(), name };
+}
+
+function pick(idx0, idx1, zone, now) {
+  return transform({ IDX_0: idx0, IDX_1: idx1, trmnl: { user: { time_zone_iana: zone } } }, now);
+}
+
+test('day choice: Vienna at 2026-12-31T23:30Z is 01-01 and shows IDX_1', () => {
+  assert.equal(pick(dated('12-31', 'A'), dated('01-01', 'B'), VIENNA_ZONE, NEW_YEAR_UTC).name, 'B');
+});
+
+test('day choice: New York at 2026-12-31T23:30Z is 12-31 and shows IDX_0', () => {
+  assert.equal(pick(dated('12-31', 'A'), dated('01-01', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'A');
+});
+
+test('day choice: a missing IDX_0 falls back to IDX_1', () => {
+  assert.equal(pick(undefined, dated('01-01', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'B');
+});
+
+test('day choice: no match, closest on the leap-year circle (12-31 vs 01-01 and 01-03 -> 01-01)', () => {
+  assert.equal(pick(dated('01-03', 'far'), dated('01-01', 'near'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'near');
+});
+
+test('day choice: no match, the circle has 29 February (local 03-01; IDX_0 03-04 is 3 away, IDX_1 02-27 is 3 away: tie -> IDX_0)', () => {
+  const now = new Date(Date.UTC(2027, 2, 1, 12, 0)); // Vienna 2027-03-01 13:00
+  assert.equal(pick(dated('03-04', 'A'), dated('02-27', 'B'), VIENNA_ZONE, now).name, 'A');
+});
+
+test('day choice: no match, a tie goes to IDX_0 (local 12-31; 12-29 and 01-02 are both 2 away)', () => {
+  assert.equal(pick(dated('12-29', 'A'), dated('01-02', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'A');
+});
+
+test('day choice: an undated file loses to a dated one, even a far one', () => {
+  assert.equal(pick({ ...dayFile(), name: 'U' }, dated('06-15', 'B'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'B');
+});
+
+test('day choice: an undated file alone is shown', () => {
+  const o = pick({ ...dayFile(), name: 'Alone' }, undefined, NEW_YORK_ZONE, NEW_YEAR_UTC);
+  assert.equal(o.ok, true);
+  assert.equal(o.name, 'Alone');
+});
+
+test('day choice: a dated file alone is shown whatever its date', () => {
+  assert.equal(pick(undefined, dated('06-15', 'Alone'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'Alone');
+});

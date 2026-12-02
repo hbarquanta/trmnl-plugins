@@ -16,23 +16,37 @@ one name, one formula, one story, two or three numbers.
    - Wikipedia summary: `https://en.wikipedia.org/api/rest_v1/page/summary/<wiki>` -> `extract` (plain text).
    - Checks: the CID resolves, the formula from atoms matches `MolecularFormula`, the Wikipedia page exists and is not
      a disambiguation; the build fails on any mismatch (no silent bad data).
-   - Writes `plugins/molecule-of-the-day/data/days/<NNN>.json` for day-of-year NNN = 001..366, cycling through
-     the list in a fixed shuffled order (seeded, reproducible), and `data/index.json` (count, build date).
+   - Writes `plugins/molecule-of-the-day/data/days/<MM-DD>.json` for the 366 calendar dates (02-29 included), cycling
+     through the list in a fixed shuffled order (seeded, reproducible), and `data/index.json` (count, build date).
+     Cycle day N goes to the date that is day N of the leap year 2028 (`monthDayOfLeapDay`), so every date keeps the
+     molecule its day-of-year file `<NNN>.json` had before 2026-12-02 (in a leap year). Each file carries its date as
+     the first field `date`. Nothing is written if any check fails.
    - Each day file at most 12 kB. Heavy molecules (> 60 heavy atoms) are excluded at build time.
-3. **TRMNL polling URL** (one URL, served by jsDelivr from the public repo):
-   `https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/molecule-of-the-day/data/days/{{ "now" | date: "%j" }}.json`
-   (UTC date: the molecule changes at 01:00/02:00 local, accepted; see L-09.)
+3. **Polling and day choice** (changed 2026-12-02, same scheme as Number of the Day v2; before, one URL keyed by the
+   UTC day of the year `%j`, so installers far from UTC saw the day change at the wrong local time, store panel).
+   Two URLs, today's and tomorrow's UTC date as MM-DD, served by jsDelivr from the public repo:
+   - `.../plugins/molecule-of-the-day/data/days/{{ "now" | date: "%m-%d" }}.json` (IDX_0)
+   - `.../plugins/molecule-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}.json` (IDX_1)
+   (base `https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main`; the `date` filter reads the integer from `plus`
+   as a Unix timestamp, see `number-of-the-day.md`). The transform shows the file whose `date` equals the local date
+   (`trmnl.user.time_zone_iana`, fallback Europe/Vienna); if neither does, the one closest to it (days on a leap-year
+   circle, a tie goes to IDX_0); a missing file or one without a drawable molecule is skipped, so one file alone is
+   shown whatever its date. A file without a valid `date` counts as farther than any dated one.
 
 ## Day file shape
 ```js
-{ cid, name, category, hook, formula, weight,           // weight in g/mol, number
+{ date,                                                // "MM-DD", the calendar date of the file (since 2026-12-02)
+  cid, name, category, hook, formula, weight,           // weight in g/mol, number
   iupac, story,                                         // story: Wikipedia extract, plain text
   atoms: [[el, x, y, z], ...], bonds: [[i, j, order], ...], dims: 3 | 2,
   source: { pubchem: "https://pubchem.ncbi.nlm.nih.gov/compound/<cid>", wiki: "<url>" } }
 ```
 
 ## Transform (`src/transform.js`, CommonJS, L-05)
-Input: the day file (parsed object, or `{ data: <json string> }`), plus `trmnl.user.time_zone_iana`.
+Input: `{ IDX_0, IDX_1, trmnl: { user: { time_zone_iana } } }`; each IDX is a day file, `{ data: <json string> }` or
+missing. For backward compatibility an input without IDX_0 and IDX_1 is read as the single day file (parsed object,
+or `{ data: <json string> | object }`), the only candidate. Day choice as in "Polling and day choice" above
+(`pickDay`, exported with `localMonthDay`).
 Output (at most 4500 bytes):
 ```js
 { ok, name, category, hook, formula_tex, weight /* g/mol, 2 decimals */, story, n_atoms, heavy_atoms,
@@ -78,3 +92,7 @@ through `scripts/sync-series.mjs`.
 Projection keeps all atoms inside 0..1000; painter order is back to front; rotation by hour changes coordinates and
 is periodic over 24 h; 2D molecules are not rotated; hydrogen dropping above 40 atoms; formula_tex; story cut;
 size budget; bad input; the build script's formula check fails on a mismatch (unit test with a fixture).
+Day choice (2026-12-02): the file whose date is the local date is shown, across zones (east and west of UTC, around
+UTC midnight); closest date otherwise, tie to IDX_0; a missing or invalid file is skipped; the single-file and
+`{ data }` inputs still work. The build writes 366 files named `MM-DD.json` whose `date` field equals the name, and
+cycle day N lands on day N of 2028.
