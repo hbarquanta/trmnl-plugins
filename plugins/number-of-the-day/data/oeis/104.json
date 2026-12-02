@@ -1,1 +1,0 @@
-{"n":104,"count":17557,"top":[{"a":"A000203","name":"a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)."},{"a":"A000009","name":"Expansion of Product_{m >= 1} (1 + x^m); number of partitions of n into distinc…"},{"a":"A005843","name":"The nonnegative even numbers: a(n) = 2n."}]}

@@ -1,1 +1,0 @@
-{"n":322,"count":3716,"top":[{"a":"A000032","name":"Lucas numbers beginning at 2: L(n) = L(n-1) + L(n-2), L(0) = 2, L(1) = 1."},{"a":"A000204","name":"Lucas numbers (beginning with 1): L(n) = L(n-1) + L(n-2) with L(1) = 1, L(2) =…"},{"a":"A007090","name":"Numbers in base 4."}]}

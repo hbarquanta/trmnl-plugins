@@ -1,1 +1,0 @@
-{"n":190,"count":8434,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A000384","name":"Hexagonal numbers: a(n) = n*(2*n-1)."},{"a":"A006093","name":"a(n) = prime(n) - 1."}]}

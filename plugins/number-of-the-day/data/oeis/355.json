@@ -1,1 +1,0 @@
-{"n":355,"count":2424,"top":[{"a":"A000213","name":"Tribonacci numbers: a(n) = a(n-1) + a(n-2) + a(n-3) with a(0)=a(1)=a(2)=1."},{"a":"A014580","name":"Binary irreducible polynomials (primes in the ring GF(2)[X]), evaluated at X=2."},{"a":"A046034","name":"Numbers whose digits are primes."}]}

@@ -1,1 +1,0 @@
-{"n":90,"count":27962,"top":[{"a":"A000203","name":"a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)."},{"a":"A002378","name":"Oblong (or promic, pronic, or heteromecic) numbers: a(n) = n*(n+1)."},{"a":"A005843","name":"The nonnegative even numbers: a(n) = 2n."}]}

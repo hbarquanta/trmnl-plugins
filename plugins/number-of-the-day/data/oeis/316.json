@@ -1,1 +1,0 @@
-{"n":316,"count":2796,"top":[{"a":"A067538","name":"Number of partitions of n in which the number of parts divides n."},{"a":"A005448","name":"Centered triangular numbers: a(n) = 3*n*(n-1)/2 + 1."},{"a":"A002858","name":"Ulam numbers: a(1) = 1; a(2) = 2; for n>2, a(n) = least number > a(n-1) which i…"}]}

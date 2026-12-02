@@ -1,1 +1,0 @@
-{"n":276,"count":4642,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A000700","name":"Expansion of Product_{k>=0} (1 + x^(2k+1)); number of partitions of n into dist…"},{"a":"A000695","name":"Moser-de Bruijn sequence: sums of distinct powers of 4."}]}

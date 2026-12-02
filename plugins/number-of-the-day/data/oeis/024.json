@@ -1,1 +1,0 @@
-{"n":24,"count":null,"top":[{"a":"A000203","name":"a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)."},{"a":"A000010","name":"Euler totient function phi(n): count numbers <= n and prime to n."},{"a":"A000142","name":"Factorial numbers: n! = 1*2*3*4*...*n (order of symmetric group S_n, number of…"}]}

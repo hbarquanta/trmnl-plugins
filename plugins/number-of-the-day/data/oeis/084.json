@@ -1,1 +1,0 @@
-{"n":84,"count":27298,"top":[{"a":"A000203","name":"a(n) = sigma(n), the sum of the divisors of n. Also called sigma_1(n)."},{"a":"A007318","name":"Pascal's triangle read by rows: C(n,k) = binomial(n,k) = n!/(k!*(n-k)!), 0 <= k…"},{"a":"A002808","name":"The composite numbers: numbers n of the form x*y for x > 1 and y > 1."}]}

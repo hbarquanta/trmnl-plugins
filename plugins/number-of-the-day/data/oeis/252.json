@@ -1,1 +1,0 @@
-{"n":252,"count":8812,"top":[{"a":"A007318","name":"Pascal's triangle read by rows: C(n,k) = binomial(n,k) = n!/(k!*(n-k)!), 0 <= k…"},{"a":"A169452","name":"Number of reduced words of length n in Coxeter group on 7 generators S_i with r…"},{"a":"A000984","name":"Central binomial coefficients: binomial(2*n,n) = (2*n)!/(n!)^2."}]}

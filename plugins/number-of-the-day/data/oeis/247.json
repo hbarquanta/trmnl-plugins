@@ -1,1 +1,0 @@
-{"n":247,"count":4742,"top":[{"a":"A000326","name":"Pentagonal numbers: a(n) = n*(3*n-1)/2."},{"a":"A008292","name":"Triangle of Eulerian numbers T(n,k) (n >= 1, 1 <= k <= n) read by rows."},{"a":"A006218","name":"a(n) = Sum_{k=1..n} floor(n/k); also Sum_{k=1..n} d(k), where d = number of div…"}]}

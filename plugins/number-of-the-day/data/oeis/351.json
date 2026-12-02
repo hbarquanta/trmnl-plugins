@@ -1,1 +1,0 @@
-{"n":351,"count":3784,"top":[{"a":"A000217","name":"Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n."},{"a":"A000931","name":"Padovan sequence (or Padovan numbers): a(n) = a(n-2) + a(n-3) with a(0) = 1, a(…"},{"a":"A005836","name":"Numbers whose base-3 representation contains no 2."}]}
