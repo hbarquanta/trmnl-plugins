@@ -561,3 +561,10 @@ test('rotation at local hour 10 (150 deg) of a rod along x: x spread = cos 150 *
   const ratio = Math.abs(a[1] - b[1]) / Math.abs(a[0] - b[0]);
   assert.ok(Math.abs(ratio - 0.1975) < 0.02, `ratio ${ratio}`);
 });
+
+test('story: a single digit before the dot ends a sentence, "St. Louis" and "e.g." do not', () => {
+  const digit = out(dayFile({ ...water(), story: 'It freezes at 0. Ice floats. Third one.' }));
+  assert.equal(digit.story, 'It freezes at 0. Ice floats.');
+  const abbreviation = out(dayFile({ ...water(), story: 'Made in St. Louis, e.g. in bulk. Second one. Third one.' }));
+  assert.equal(abbreviation.story, 'Made in St. Louis, e.g. in bulk. Second one.');
+});

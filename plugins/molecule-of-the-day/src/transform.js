@@ -589,7 +589,7 @@ function collapse(text) {
 
 /**
  * Split text into sentences: ".", "!" or "?" followed by a space and a capital letter or digit,
- * unless the word before the dot is an abbreviation or a single initial.
+ * unless the word before the dot is an abbreviation or a single-letter initial (a digit such as "0." ends a sentence).
  * @param {string} text - collapsed text.
  * @returns {string[]} sentences, punctuation kept.
  */
@@ -624,7 +624,7 @@ function endsWithAbbreviation(candidate) {
     return false;
   }
   const lastWord = candidate.split(' ').pop().replace(/\.$/, '').toLowerCase();
-  return lastWord.length === 1 || CONFIG.abbreviations.includes(lastWord);
+  return /^[a-z]$/.test(lastWord) || CONFIG.abbreviations.includes(lastWord);
 }
 
 /**

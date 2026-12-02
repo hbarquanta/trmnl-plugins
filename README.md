@@ -7,8 +7,9 @@ Plugins for [TRMNL](https://trmnl.com) e-ink displays, and the data files they l
 | Plugin | What it shows | Data |
 |---|---|---|
 | Molecule of the Day | one molecule per day, drawn from its real 3D structure, with a short story | PubChem, Wikipedia |
-| Number of the Day | a number with what makes it special, an Ulam prime spiral, the prime race on prime days | computed, OEIS |
+| Number of the Day | one remarkable number a day (integers, mathematical and physical constants) with what makes it special and a plot | Wikipedia, OEIS, NIST CODATA |
 | Equation of the Day | an important equation with its symbols, a computed plot and a short story | Wikidata, Wikipedia |
+| Atom of the Day | one element a day: electron shells, its place in the periodic table, a trend plot or its valence orbital, and on 40 days the anniversary of its discovery | PubChem, Wikidata, Wikipedia |
 
 Each plugin lives in `plugins/<name>/`: markup per size and the transform in `src/`, data in `data/`, tests in
 `test/`, the spec in `docs/specs/<name>.md`. The build scripts in `scripts/` make the data files; TRMNL fetches them

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Half vertical (400x480 OG, 520x780 X). Template A poster: the shell diagram across the top, then a centred stack
+  of name and symbol line, and the mini periodic table at the bottom.
+{%- endcomment -%}
+<div class="layout layout--col layout--center-y layout--stretch-x typeface">
+  <div class="flex flex--col flex--center-x gap w--full{% unless has_atom %} hidden{% endunless %}">
+    <div class="flex flex--center-x w--full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1080 1080" class="w--full h--[44cqh]">{{ shell_body }}</svg>
+    </div>
+    <span class="{{ ts_name }} text--center" data-clamp="1">{{ name | escape }}</span>
+    <span class="{{ ts_symbol }} text--center" data-clamp="1">{{ atom_symbol_line }}</span>
+    <div class="flex flex--center-x w--full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 182 97" class="w--full h--[20cqh]">{{ table_body }}</svg>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_atom %} hidden{% endif %}">
+    {{ series_empty }}
+  </div>
+</div>
+{{ series_title_bar }}

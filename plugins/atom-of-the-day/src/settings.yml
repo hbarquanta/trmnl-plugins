@@ -1,0 +1,16 @@
+---
+# One chemical element per calendar day (scripts/build-atoms.mjs; spec docs/specs/atom-of-the-day.md, section 7).
+# Day files are keyed by calendar date MM-DD (366 files, 02-29 included), so anniversaries keep their date.
+# Two polling URLs: IDX_0 the day file of today's UTC date, IDX_1 the one of tomorrow's UTC date; the transform
+# shows the one whose date is the local date (L-09). Liquid's date filter reads the integer from `plus` as a Unix
+# timestamp (Liquid 5 Utils.to_date: Integer -> Time.at).
+name: Atom of the Day
+strategy: polling
+polling_url: |-
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/atom-of-the-day/data/days/{{ "now" | date: "%m-%d" }}.json
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/atom-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}.json
+polling_verb: get
+refresh_interval: 60
+framework_version: latest
+no_screen_padding: "no"
+dark_mode: "no"

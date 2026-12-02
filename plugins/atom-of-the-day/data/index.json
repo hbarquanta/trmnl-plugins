@@ -1,0 +1,40 @@
+{
+ "seed": "atom-of-the-day-v1",
+ "build_date": "2026-12-02",
+ "days": 366,
+ "anniversary_days": 40,
+ "pool_days": 326,
+ "elements": 118,
+ "losers": [
+  {
+   "symbol": "K",
+   "mmdd": "11-19",
+   "winner": "Na"
+  },
+  {
+   "symbol": "Ba",
+   "mmdd": "06-30",
+   "winner": "Ca"
+  },
+  {
+   "symbol": "Ir",
+   "mmdd": "06-21",
+   "winner": "Os"
+  },
+  {
+   "symbol": "Cm",
+   "mmdd": "11-11",
+   "winner": "Am"
+  },
+  {
+   "symbol": "B",
+   "mmdd": "06-21",
+   "winner": "Os"
+  },
+  {
+   "symbol": "B",
+   "mmdd": "06-30",
+   "winner": "Ca"
+  }
+ ]
+}

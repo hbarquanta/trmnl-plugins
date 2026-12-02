@@ -345,3 +345,10 @@ test('day choice: an undated file alone is shown', () => {
 test('day choice: a dated file alone is shown whatever its date', () => {
   assert.equal(pick(undefined, dated('06-15', 'Alone'), NEW_YORK_ZONE, NEW_YEAR_UTC).name, 'Alone');
 });
+
+test('story: a single digit before the dot ends a sentence, "St. Louis" and "e.g." do not', () => {
+  const digit = run(dayFile({ story: 'It freezes at 0. Ice floats. Third one.', extract: 'x' }));
+  assert.equal(digit.story, 'It freezes at 0. Ice floats.');
+  const abbreviation = run(dayFile({ story: 'Made in St. Louis, e.g. in bulk. Second one. Third one.', extract: 'x' }));
+  assert.equal(abbreviation.story, 'Made in St. Louis, e.g. in bulk. Second one.');
+});

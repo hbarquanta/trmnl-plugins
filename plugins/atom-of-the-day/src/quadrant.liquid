@@ -1,0 +1,19 @@
+{%- comment -%}
+  Quadrant (400x240 OG, 520x390 X). Template A: the shell diagram (5 of 12 columns), the symbol large and the name
+  under it; no table, no text.
+{%- endcomment -%}
+<div class="layout layout--row layout--stretch-x typeface">
+  <div class="grid gap w--full{% unless has_atom %} hidden{% endunless %}">
+    <div class="col--span-5 flex flex--center-x flex--center-y">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1080 1080" class="w--full h--[78cqh]">{{ shell_body }}</svg>
+    </div>
+    <div class="col--span-7 flex flex--col flex--left flex--center-y gap--small">
+      <span class="{{ ts_name_hero }}" data-clamp="1">{{ symbol | escape }}</span>
+      <span class="{{ ts_name_small }}" data-clamp="2">{{ name | escape }}</span>
+    </div>
+  </div>
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_atom %} hidden{% endif %}">
+    {{ series_empty_small }}
+  </div>
+</div>
+{{ series_title_bar }}
