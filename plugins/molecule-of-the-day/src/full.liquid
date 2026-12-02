@@ -1,43 +1,35 @@
 {%- comment -%}
-  Full (800x480 OG, 1040x780 X). Science plate: the molecule large on the left (7 of 12 columns), on the
-  right kicker, name, formula, hook, story, two facts and the credit (series grammar in shared.liquid).
+  Full (800x480 OG, 1040x780 X). Template A "Plate": the molecule large on the left (7 of 12 columns, centred,
+  never cropped); on the right kicker, name, formula, hook, story, divider, two fact rows and the credit
+  (series grammar and type scale in shared.liquid). The story drops first: 3 lines on the OG, 4 on the X.
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+<div class="layout layout--col layout--center-y layout--stretch-x typeface">
   <div class="grid gap--large w--full{% unless has_mol %} hidden{% endunless %}">
     <div class="col--span-7 flex flex--center-x flex--center-y">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="w--full h--[92cqh]">{{ molecule_body }}</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 1140 1140" class="w--full h--[92cqh]">{{ molecule_body }}</svg>
     </div>
     <div class="col--span-5 flex flex--col flex--left flex--center-y gap">
-      <span class="label label--small label--underline lg:label--base">{{ category | capitalize }}</span>
-      <span class="title title--xlarge lg:title--xxlarge" data-clamp="2">{{ name }}</span>
-      <span class="title title--base lg:title--large" data-tex="{{ formula_tex | escape }}">{{ formula_html }}</span>
-      <span class="description description--large lg:description--xlarge" data-clamp="2">{{ hook }}</span>
-      <span class="description lg:description--large" data-clamp="4" data-clamp-lg="5">{{ story }}</span>
+      <span class="{{ ts_kicker }}{% if mol_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ mol_kicker }}</span>
+      <span class="{{ ts_name_hero }}" data-clamp="2">{{ name }}</span>
+      <span class="{{ ts_symbol }}" data-tex="{{ formula_tex | escape }}" data-tex-mode="mathrm">{{ mol_formula_html }}</span>
+      <span class="{{ ts_hook }}" data-clamp="2">{{ hook }}</span>
+      <span class="{{ ts_story }}{% if story == blank %} hidden{% endif %}" data-clamp="3" data-clamp-lg="4">{{ story }}</span>
       <div class="divider"></div>
-      <div class="grid grid--cols-2 gap">
-        <div class="item">
-          <div class="content">
-            <span class="value value--small lg:value--base value--tnums">{{ weight | round: 2 }}</span>
-            <span class="label label--small">g/mol molar mass</span>
-          </div>
+      <div class="flex flex--col gap--xsmall w--full">
+        <div class="flex flex--row flex--left flex--center-y gap w--full">
+          <span class="shrink-0 w--[13cqw] {{ ts_fact_label }}">Molar mass</span>
+          <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ mol_weight }} g/mol</span>
         </div>
-        <div class="item">
-          <div class="content">
-            <span class="value value--small lg:value--base value--tnums">{{ n_atoms }}</span>
-            <span class="label label--small">atoms</span>
-          </div>
+        <div class="flex flex--row flex--left flex--center-y gap w--full">
+          <span class="shrink-0 w--[13cqw] {{ ts_fact_label }}">Atoms</span>
+          <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ n_atoms }}</span>
         </div>
       </div>
-      <span class="label label--small text--gray-30 1bit:text--black" data-clamp="1">{{ credit | default: "PubChem &middot; Wikipedia (CC BY-SA)" }}</span>
+      {{ series_credit }}
     </div>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_mol %} hidden{% endif %}">
-    <span class="title title--large">Molecule of the Day</span>
-    <span class="description description--large text--center" data-clamp="2">{{ message | default: "No molecule today" }}</span>
+    {{ series_empty }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Molecule of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

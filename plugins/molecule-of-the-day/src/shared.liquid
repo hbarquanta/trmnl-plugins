@@ -1,4 +1,79 @@
-{%- comment -%} House font (D-04), from snippets/house-font.liquid {%- endcomment -%}
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup). Molecule of the Day, science series
+  Template A "Plate" (panel 3, D-07): the plate (the 3D molecule) left in 7 of 12 columns, the text column right
+  in 5: kicker, name (the hero text), formula, hook, story, divider, fact rows, credit.
+  The series core (house font, KaTeX, icon, title bar, empty state, credit, type scale ts_*) is the marked block
+  below, copied from snippets/series-core.liquid by scripts/sync-series.mjs: never edit it here.
+
+  Variables (from src/transform.js): ok, name, category, hook, formula_tex, weight (g/mol), story, n_atoms,
+  heavy_atoms, atoms [[cx, cy, r, shade, label]] back to front, bonds [[x1, y1, x2, y2, w]], credit, message.
+  Shade: heavy atoms 0..9 by depth (front 0 = black), hydrogens 10..15; label is the element symbol for
+  atoms other than C and H, else empty.
+  - has_mol: the transform returned a molecule with a name and atoms.
+  - molecule_body: the SVG children in the 1000 x 1000 box (each size wraps it in its own
+    <svg viewBox="-70 -70 1140 1140">: the transform places atom centres in 0..1000, so the 70-unit margin keeps
+    the outer atoms' discs and outlines inside the plate): the bonds, then the atoms twice, back to front:
+    - 4-bit and up (group class 1bit:hidden): grey fills, the 16 levels #000000..#ffffff (greys[shade]); labels
+      white on the darker half (shade < 8), black otherwise. SVG fill attributes are the one sanctioned use of
+      colour values.
+    - 1-bit (group class "hidden 1bit:block"; the framework shows it only on screen--1bit): line art, since a
+      threshold turns the greys into black or white at random depth. Labelled atoms (O, N, S, ...) solid black
+      with a white label; carbons white with a black outline, thicker in front (shade 0..4) than behind;
+      hydrogens white with a thin outline. Drawn back to front, the white fills hide what is behind them, so
+      the overlap shows depth.
+    The groups carry ts_plate_text ("title") only so the labels inherit the house font (framework CSS beats an
+    SVG font-family attribute); size and weight are set on each <text>.
+  - mol_formula_html: the formula with HTML subscripts, the fallback shown until (or if not) KaTeX renders
+    (replace with a quoted brace only in an assign tag, L-11).
+  - mol_weight: molar mass to 0.1 g/mol (the transform sends the raw number).
+  - mol_kicker: the category in Sentence case (the transform sends it lower case).
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+{%- endcomment -%}
+{%- assign series_kind = "molecule" -%}
+{%- assign series_name = "Molecule of the Day" -%}
+{%- assign series_noun = "molecule" -%}
+{%- comment -%} SERIES-CORE START {%- endcomment -%}
+{%- comment -%}
+  Series core: edit snippets/series-core.liquid, then run node scripts/sync-series.mjs (never edit it here).
+  Before this block the plugin assigns: series_kind ("molecule" | "equation" | "number" | "atom"),
+  series_name ("Molecule of the Day") and series_noun ("molecule").
+  It provides:
+  - the house font (D-04) and one KaTeX 0.19.1 loader with the fit step (below);
+  - series_today: local date "1 December" (UTC timestamp plus the user's offset, R-113);
+  - series_icon_svg: the 24 x 24 icon, a hexagon frame (stroke 2) with one glyph per kind (stroke 1.5-1.6),
+    paths only (no <text>, which would depend on the renderer's fonts);
+  - series_title_bar: the whole title_bar (icon, series_name, series_today); every size outputs it;
+  - series_empty / series_empty_small: the no-data state ("No molecule today", the transform's message when
+    it says more, "Tries again at the next refresh"); small = quadrant, icon and title only. Each size puts it
+    in its own centred wrapper that is hidden when there is content;
+  - series_credit: the credit line (the transform's credit), hidden when empty;
+  - the type scale ts_* (one row per text slot; scripts/lint-markup.mjs allows only these combinations of
+    title / label / description / value / font classes in series plugins, and grey text only with
+    1bit:text--black). Use them as class="{{ ts_hook }}" plus layout classes.
+
+  Type scale (OG, then lg: for the TRMNL X; 1bit: for the 1-bit OG):
+  - ts_name_hero: the name when it is the hero (Molecule, Atom), clamp 2.
+  - ts_name: the name when something else is the hero (Equation, Number), clamp 1-2.
+  - ts_name_small: the name in the quadrant and the small Equation views.
+  - ts_kicker: the category, Sentence case, at most 3 words.
+  - ts_symbol: the formal object (formula, factorisation), KaTeX via data-tex.
+  - ts_hook: our one-liner, bold on both screens (description--xlarge alone is weight 500, lighter than
+    description--large at 700, so the weight is pinned).
+  - ts_story: the sourced text, regular on 4-bit; bold on 1-bit, where weight 400 at this size breaks up.
+  - ts_fact_label / ts_fact_value: one fact row (label left, value right).
+  - ts_symbol_big / ts_meaning_big: the Equation symbol table when it fills the plate cell (no plot).
+  - ts_caption: credit and plate captions, the only grey text, black on 1-bit.
+  - ts_plate_text: SVG text inside a plate (font family only; size and weight are set on each <text>).
+
+  KaTeX: an element with data-tex is rendered inline; data-tex-mode="mathrm" wraps the TeX in \mathrm{...}
+  (chemical formulas). With data-tex-fit it is rendered in display style and then fitted to both sides of
+  its parent box (which carries a fixed size): the font starts at data-tex-fit times the box height and
+  shrinks until the equation fits. A system written on one line with \quad between its parts is also tried
+  stacked (gathered) and wins when that gives at least 15 % larger type. The fit runs again when the fonts
+  have loaded. Without KaTeX the fallback text stays (and is fitted the same way).
+  L-10: this block is pure ASCII (entities for special characters). L-11: no quoted closing brace inside an
+  output tag; such replaces go into assign tags.
+{%- endcomment -%}
 <style>
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); }
@@ -6,60 +81,165 @@
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); }
   .trmnl { --framework-typeface: "M PLUS Rounded 1c"; }
 </style>
-{%- comment -%}
-  Shared by all four sizes (TRMNL prepends it to each size's markup).
-
-  Layout grammar of the "of the day" science series (Molecule, Equation, Number), one look for all three:
-  - PLATE: the hero graphic (here the 3D molecule as an inline SVG), never cropped, centred in its cell.
-  - KICKER: label label--small label--underline, the category (one word).
-  - NAME: title, the largest text on the screen, at most 2 lines.
-  - SYMBOL: the formal object in KaTeX (here the sum formula), one line under the name.
-  - HOOK: our own one-liner, description--large; STORY: the sourced text, description, clamped.
-  - FACTS: a two-column grid of value + label pairs (number large, unit and meaning in the label).
-  - CREDIT: label label--small, last line of the text column.
-  Full = plate left (7 of 12 columns) + text right; half_horizontal = plate + name + symbol in a row;
-  half_vertical = plate on top, name + symbol below; quadrant = plate + name.
-  title_bar: series icon, plugin name, local date as instance.
-
-  Variables (from src/transform.js): ok, name, category, hook, formula_tex, weight, story, n_atoms,
-  heavy_atoms, atoms [[cx, cy, r, shade, label]] back to front, bonds [[x1, y1, x2, y2, w]], credit, message.
-  - has_mol: the transform returned a molecule with a name and atoms.
-  - molecule_body: the SVG children (bonds, then atoms back to front) in the 1000 x 1000 box; each size wraps
-    it in its own <svg viewBox="0 0 1000 1000"> with its own size classes.
-  - greys: the 16 grey levels for shade 0..15 (#000000 to #ffffff in steps of 0x11). SVG fill attributes are the
-    one sanctioned use of colour values; labels are white on the darker half (shade < 8), black otherwise.
-    The atom group carries class "title" only so the labels inherit the house font (framework CSS beats an SVG
-    font-family attribute); size and weight are set on each <text>.
-  - formula_html: the formula with HTML subscripts, the fallback shown until (or if not) KaTeX renders.
-  - today: local date for the title bar (UTC timestamp plus the user's offset, R-113).
-  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
-{%- endcomment -%}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
 <script>
-  // Render every [data-tex] element as upright KaTeX (chemical formula); without KaTeX the HTML fallback stays.
+  // Render every [data-tex] element as KaTeX, then fit every [data-tex-fit] element into its box.
   (function () {
+    var MIN_FONT_PX = 6; // smallest font size the fit may set (px)
+    var FIT_MARGIN = 0.96; // fraction of the box the equation may fill
+    var STACK_GAIN = 1.15; // the stacked form must give at least this much larger type to win
+
+    // The TeX of an element, wrapped in \mathrm{...} when data-tex-mode="mathrm" (upright chemistry).
+    function texOf(el) {
+      var tex = el.getAttribute('data-tex');
+      if (tex && el.getAttribute('data-tex-mode') === 'mathrm') tex = '\\mathrm{' + tex + '}';
+      return tex;
+    }
+
+    // Render one TeX string into el; strict mode throws on a parse error (the caller keeps what it had).
+    function put(el, tex, display, strict) {
+      el.innerHTML = katex.renderToString(tex, { throwOnError: strict, output: 'html', displayMode: display });
+      // Display mode puts a 1em margin around a block; inside the fitted box it is a tight inline block.
+      var block = el.querySelector('.katex-display');
+      if (block) block.style.margin = '0';
+      var html = el.querySelector('.katex-display .katex-html');
+      if (html) html.style.display = 'inline-block';
+    }
+
+    // A system written on one line with \quad between its parts, stacked one part per row (or null).
+    function stacked(tex) {
+      if (tex.indexOf('\\quad') < 0) return null;
+      var parts = tex.split(/,?\s*\\quad\s*/).filter(function (p) { return p.trim() !== ''; });
+      if (parts.length < 2) return null;
+      return '\\begin{gathered}' + parts.join('\\\\') + '\\end{gathered}';
+    }
+
     function renderTex() {
       if (!window.katex) return;
       var nodes = document.querySelectorAll('[data-tex]');
       for (var i = 0; i < nodes.length; i++) {
-        var tex = '\\mathrm{' + nodes[i].getAttribute('data-tex') + '}';
+        var tex = texOf(nodes[i]);
+        if (!tex) continue;
         try {
-          nodes[i].innerHTML = katex.renderToString(tex, { throwOnError: false, output: 'html' });
+          put(nodes[i], tex, nodes[i].hasAttribute('data-tex-fit'), false);
         } catch (e) { /* keep the fallback */ }
       }
     }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', renderTex);
-    } else {
+
+    // Shrink el until its content fits the parent box (width and height, layout px); returns the font size.
+    function fitSize(el) {
+      var box = el.parentNode;
+      var boxW = box.clientWidth;
+      var boxH = box.clientHeight;
+      if (!boxW || !boxH) return 0;
+      var inner = el.querySelector('.katex-html') || el;
+      var start = parseFloat(el.getAttribute('data-tex-fit')) || 0.4;
+      var size = boxH * start;
+      el.style.fontSize = size + 'px';
+      for (var step = 0; step < 4; step++) {
+        var w = inner.offsetWidth;
+        var h = inner.offsetHeight;
+        if (!w || !h) return size;
+        var scale = Math.min(FIT_MARGIN * boxW / w, FIT_MARGIN * boxH / h);
+        if (scale >= 1) return size;
+        size = Math.max(MIN_FONT_PX, Math.floor(size * scale * 10) / 10);
+        el.style.fontSize = size + 'px';
+        if (size === MIN_FONT_PX) return size;
+      }
+      return size;
+    }
+
+    // Fit the one-line form; when it gets small (narrow box), try the stacked form and keep the larger type.
+    function fitOne(el) {
+      var tex = texOf(el);
+      var alt = window.katex && tex ? stacked(tex) : null;
+      if (!alt) {
+        fitSize(el);
+        return;
+      }
+      try { put(el, tex, true, false); } catch (e) { return; }
+      var lineSize = fitSize(el);
+      try { put(el, alt, true, true); } catch (e) { put(el, tex, true, false); fitSize(el); return; }
+      var stackSize = fitSize(el);
+      if (stackSize < lineSize * STACK_GAIN) {
+        put(el, tex, true, false);
+        fitSize(el);
+      }
+    }
+
+    function fitAll() {
+      var nodes = document.querySelectorAll('[data-tex-fit]');
+      for (var i = 0; i < nodes.length; i++) fitOne(nodes[i]);
+    }
+
+    function start() {
       renderTex();
+      fitAll();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
     }
   })();
 </script>
-{%- capture svg_logo -%}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="4.2"/></svg>
+{%- assign ts_name_hero = "title title--xlarge lg:title--xxlarge" -%}
+{%- assign ts_name = "title title--large lg:title--xlarge" -%}
+{%- assign ts_name_small = "title title--base lg:title--large" -%}
+{%- assign ts_kicker = "label label--small label--underline lg:label--base" -%}
+{%- assign ts_symbol = "title title--base lg:title--large" -%}
+{%- assign ts_hook = "description description--large lg:description--xlarge font--bold" -%}
+{%- assign ts_story = "description lg:description--large font--regular lg:font--regular 1bit:font--bold" -%}
+{%- assign ts_fact_label = "label label--small lg:label--base" -%}
+{%- assign ts_fact_value = "title title--small lg:title--base font--bold" -%}
+{%- assign ts_symbol_big = "title title--base lg:title--large" -%}
+{%- assign ts_meaning_big = "title title--small lg:title--base font--bold" -%}
+{%- assign ts_caption = "label label--small text--gray-30 1bit:text--black" -%}
+{%- assign ts_plate_text = "title" -%}
+{%- capture series_glyph -%}
+  {%- case series_kind -%}
+    {%- when "molecule" -%}<circle cx="12" cy="12" r="4.2" stroke-width="1.6"/>
+    {%- when "equation" -%}<path d="M14.6 7.7c-.4-1.1-2-1.1-2.3.3l-1.6 8c-.3 1.4-1.9 1.4-2.3.3" stroke-width="1.6"/>
+    {%- when "number" -%}<path d="M10.75 13.25h2.5v-2.5h-5v5h7.5v-7.5" stroke-width="1.5"/>
+    {%- when "atom" -%}<path d="M6.6 12a5.4 2.3 0 1 0 10.8 0a5.4 2.3 0 1 0 -10.8 0" transform="rotate(-30 12 12)" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="black" stroke="none"/>
+  {%- endcase -%}
 {%- endcapture -%}
+{%- capture series_icon_svg -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/>{{ series_glyph }}</svg>
+{%- endcapture -%}
+{%- assign series_icon_b64 = series_icon_svg | base64_encode -%}
+{%- assign series_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
+{%- capture series_title_bar -%}
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+  <span class="title">{{ series_name }}</span>
+  <span class="instance">{{ series_today }}</span>
+</div>
+{%- endcapture -%}
+{%- capture series_empty_title -%}No {{ series_noun }} today{%- endcapture -%}
+{%- assign series_empty_message = message | default: "" | strip -%}
+{%- if series_empty_message == series_empty_title -%}
+  {%- assign series_empty_message = "" -%}
+{%- endif -%}
+{%- capture series_empty -%}
+<img class="image image--adaptive w--[48px] h--[48px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--base lg:title--large text--center">{{ series_empty_title }}</span>
+<span class="description lg:description--large 1bit:font--bold text--center{% if series_empty_message == blank %} hidden{% endif %}" data-clamp="2">{{ series_empty_message | escape }}</span>
+<span class="label label--small lg:label--base">Tries again at the next refresh</span>
+{%- endcapture -%}
+{%- capture series_empty_small -%}
+<img class="image image--adaptive w--[40px] h--[40px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--small lg:title--base text--center">{{ series_empty_title }}</span>
+{%- endcapture -%}
+{%- capture series_credit -%}
+<span class="label label--small text--gray-30 1bit:text--black{% if credit == blank %} hidden{% endif %}" data-clamp="1">{{ credit }}</span>
+{%- endcapture -%}
+{%- comment -%} SERIES-CORE END {%- endcomment -%}
 {%- assign has_mol = false -%}
 {%- if ok == true and name != blank and atoms and atoms.size > 0 -%}
   {%- assign has_mol = true -%}
@@ -72,7 +252,7 @@
     <line x1="{{ b[0] }}" y1="{{ b[1] }}" x2="{{ b[2] }}" y2="{{ b[3] }}" stroke-width="{{ b[4] }}"/>
     {%- endfor -%}
   </g>
-  <g class="title" stroke="black" stroke-width="6" text-anchor="middle" dominant-baseline="central">
+  <g class="{{ ts_plate_text }} 1bit:hidden" stroke="black" stroke-width="6" text-anchor="middle" dominant-baseline="central">
     {%- for a in atoms limit: 80 -%}
     {%- assign shade = a[3] | default: 0 | at_least: 0 | at_most: 15 -%}
     <circle cx="{{ a[0] }}" cy="{{ a[1] }}" r="{{ a[2] }}" fill="{{ greys[shade] }}"/>
@@ -81,7 +261,23 @@
     {%- endif -%}
     {%- endfor -%}
   </g>
+  <g class="{{ ts_plate_text }} hidden 1bit:block" stroke="black" text-anchor="middle" dominant-baseline="central">
+    {%- for a in atoms limit: 80 -%}
+    {%- assign shade = a[3] | default: 0 | at_least: 0 | at_most: 15 -%}
+    {%- if a[4] != blank -%}
+    <circle cx="{{ a[0] }}" cy="{{ a[1] }}" r="{{ a[2] }}" fill="#000000" stroke-width="6"/>
+    <text x="{{ a[0] }}" y="{{ a[1] }}" font-weight="700" font-size="{{ a[2] | times: 1.1 | round }}" stroke="none" fill="#ffffff">{{ a[4] }}</text>
+    {%- elsif shade >= 10 -%}
+    <circle cx="{{ a[0] }}" cy="{{ a[1] }}" r="{{ a[2] }}" fill="#ffffff" stroke-width="5"/>
+    {%- elsif shade <= 4 -%}
+    <circle cx="{{ a[0] }}" cy="{{ a[1] }}" r="{{ a[2] }}" fill="#ffffff" stroke-width="12"/>
+    {%- else -%}
+    <circle cx="{{ a[0] }}" cy="{{ a[1] }}" r="{{ a[2] }}" fill="#ffffff" stroke-width="7"/>
+    {%- endif -%}
+    {%- endfor -%}
+  </g>
   {%- endif -%}
 {%- endcapture -%}
-{%- assign formula_html = formula_tex | replace: "_{", "<sub>" | replace: "}", "</sub>" -%}
-{%- assign today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
+{%- assign mol_formula_html = formula_tex | replace: "_{", "<sub>" | replace: "}", "</sub>" -%}
+{%- assign mol_weight = weight | round: 1 -%}
+{%- assign mol_kicker = category | capitalize -%}

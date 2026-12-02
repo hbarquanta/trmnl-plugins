@@ -1,22 +1,18 @@
 {%- comment -%}
-  Quadrant (400x240 OG, 520x390 X). The molecule (5 of 12 columns) and its name; no formula, no text.
+  Quadrant (400x240 OG, 520x390 X). Template A: the molecule (5 of 12 columns) and its name; no kicker, no
+  formula, no text.
 {%- endcomment -%}
 <div class="layout layout--row layout--stretch-x typeface">
   <div class="grid gap w--full{% unless has_mol %} hidden{% endunless %}">
     <div class="col--span-5 flex flex--center-x flex--center-y">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="w--full h--[78cqh]">{{ molecule_body }}</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 1140 1140" class="w--full h--[78cqh]">{{ molecule_body }}</svg>
     </div>
-    <div class="col--span-7 flex flex--col flex--left flex--center-y gap--small">
-      <span class="title title--base lg:title--large" data-clamp="3">{{ name }}</span>
+    <div class="col--span-7 flex flex--col flex--left flex--center-y">
+      <span class="{{ ts_name_small }}" data-clamp="3">{{ name }}</span>
     </div>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_mol %} hidden{% endif %}">
-    <span class="title title--small">Molecule of the Day</span>
-    <span class="description text--center" data-clamp="2">{{ message | default: "No molecule today" }}</span>
+    {{ series_empty_small }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Molecule of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

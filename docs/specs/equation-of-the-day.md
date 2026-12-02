@@ -55,10 +55,16 @@ Each curve carries axis labels, as short text, from the same table.
 - Never throws. On bad input it returns `{ ok: false, message: "No equation today" }`.
 
 ## Markup
-- **Full:** the equation large in KaTeX at the top centre (the hero), with the name and the "who, year" kicker. Below
-  on the left is the plot (SVG); on the right are the symbols (2-5 rows of KaTeX symbol and meaning), the hook, the
-  story and the credit. Long equations shrink with a fit step (as in Phase-Portrait).
-- **Half sizes:** equation and name. **Quadrant:** the equation only, fitted.
+Science series Template B "Band" (panel 3 of `plan/reviews/2026-12-01_community-batch/`, D-07); the shared parts
+(house font, KaTeX loader and fit, icon, title bar, empty state, credit, type scale) come from
+`snippets/series-core.liquid` through `scripts/sync-series.mjs`.
+- **Full:** the equation large in KaTeX in a band across the top (the hero, fitted), the name centred under it, a
+  divider, then 7 | 5 columns. With a plot: the framed plot left (axis captions above and below); right the field as
+  kicker, the hook, the story (X only), a divider, fact rows ("By | who, year", then the symbols: 2 on the OG, 3 on
+  the X) and the credit. Without a plot: the symbol table fills the left cell at the larger size (4 on the OG, 5 on
+  the X); right the kicker, hook, story, the "By" row and the credit.
+- **Half horizontal:** band (58cqh), name and kicker under it. **Half vertical:** band (50cqh), divider, name and
+  kicker centred. **Quadrant:** the equation only, fitted.
 - House font, framework classes, lessons L-10 and L-11.
 
 ## Tests (spec-only, separate agent)

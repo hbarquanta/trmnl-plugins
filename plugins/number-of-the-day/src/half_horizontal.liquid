@@ -1,28 +1,22 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). One shelf: the spiral (3 of 12 columns) | kicker, the number and
-  its name.
+  Half horizontal (800x240 OG, 1040x390 X). Template A shelf: the plot (3 of 12 columns, when there is one) | kicker,
+  the number fitted, name. No hook, story, facts or credit below full.
 {%- endcomment -%}
 <div class="layout layout--row layout--stretch-x typeface">
   <div class="grid gap--large w--full{% unless has_num %} hidden{% endunless %}">
-    <div class="col--span-3 flex flex--center-x flex--center-y">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ spiral_view }}" class="w--full h--[90cqh]">{{ spiral_body }}</svg>
+    <div class="col--span-3 flex flex--center-x flex--center-y{% unless has_plot %} hidden{% endunless %}">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ plot_view }}" class="w--full h--[88cqh]">{{ plot_body }}</svg>
     </div>
-    <div class="col--span-9 flex flex--col flex--left flex--center-y gap--small">
-      <span class="label label--small label--underline lg:label--base">{{ kicker }}</span>
-      <div class="flex flex--row flex--wrap flex--left flex--bottom gap--large">
-        <span class="value value--xxxlarge lg:value--mega value--tnums">{{ n }}</span>
-        <span class="title title--base lg:title--large{% unless show_symbol %} hidden{% endunless %}" data-tex="{% if show_symbol %}{= {{ symbol_tex | escape }}}{% endif %}">= {{ symbol_html }}</span>
+    <div class="{% if has_plot %}col--span-9{% else %}col--span-12{% endif %} flex flex--col flex--left flex--center-y gap--small">
+      <span class="{{ ts_kicker }}{% if num_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ num_kicker }}</span>
+      <div class="flex flex--left flex--center-y w--full h--[40cqh]">
+        <span data-tex="{{ value_tex | escape }}" data-tex-fit="0.8">{{ num_fallback }}</span>
       </div>
-      <span class="title title--small lg:title--base" data-clamp="1">{{ name }}</span>
+      <span class="{{ ts_name }}" data-clamp="1">{{ name | escape }}</span>
     </div>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
-    <span class="title">Number of the Day</span>
-    <span class="description text--center" data-clamp="2">{{ message | default: "No number today" }}</span>
+    {{ series_empty }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Number of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

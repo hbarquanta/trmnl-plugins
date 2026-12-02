@@ -1,24 +1,20 @@
 {%- comment -%}
-  Half vertical (400x480 OG, 520x780 X). Plate upright: the spiral across the top, kicker and the number below.
+  Half vertical (400x480 OG, 520x780 X). Template A poster: the plot across the top (46cqh, when there is one),
+  then a centred stack of kicker, the number fitted (larger without a plot) and the name.
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
-  <div class="flex flex--col flex--left gap w--full{% unless has_num %} hidden{% endunless %}">
-    <div class="flex flex--center-x w--full">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ spiral_view }}" class="w--full h--[58cqh]">{{ spiral_body }}</svg>
+<div class="layout layout--col layout--center-y layout--stretch-x typeface">
+  <div class="flex flex--col flex--center-x gap w--full{% unless has_num %} hidden{% endunless %}">
+    <div class="flex flex--center-x w--full{% unless has_plot %} hidden{% endunless %}">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ plot_view }}" class="w--full h--[46cqh]">{{ plot_body }}</svg>
     </div>
-    <span class="label label--small label--underline lg:label--base">{{ kicker }}</span>
-    <div class="flex flex--row flex--wrap flex--left flex--bottom gap">
-      <span class="value value--xxxlarge lg:value--mega value--tnums">{{ n }}</span>
-      <span class="title title--base lg:title--large{% unless show_symbol %} hidden{% endunless %}" data-tex="{% if show_symbol %}{= {{ symbol_tex | escape }}}{% endif %}">= {{ symbol_html }}</span>
+    <span class="{{ ts_kicker }} text--center{% if num_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ num_kicker }}</span>
+    <div class="flex flex--center-x flex--center-y w--full {% if has_plot %}h--[16cqh]{% else %}h--[36cqh]{% endif %}">
+      <span class="text--center" data-tex="{{ value_tex | escape }}" data-tex-fit="0.7">{{ num_fallback }}</span>
     </div>
+    <span class="{{ ts_name }} text--center" data-clamp="2">{{ name | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
-    <span class="title">Number of the Day</span>
-    <span class="description text--center" data-clamp="3">{{ message | default: "No number today" }}</span>
+    {{ series_empty }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Number of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

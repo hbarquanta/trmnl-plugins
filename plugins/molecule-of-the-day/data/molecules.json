@@ -273,11 +273,11 @@
     "hook": "Volcanic and coal-smoke gas behind acid rain."
   },
   {
-    "cid": 16782,
-    "name": "Peroxyacetyl nitrate",
-    "wiki": "Peroxyacetyl nitrate",
+    "cid": 6325,
+    "name": "Ethylene",
+    "wiki": "Ethylene",
     "category": "atmosphere",
-    "hook": "Eye-stinging pollutant of photochemical smog."
+    "hook": "Simplest alkene and a plant hormone that ripens fruit."
   },
   {
     "cid": 712,
@@ -385,11 +385,11 @@
     "hook": "Made by yeast for millennia; in drinks, fuel and disinfectants."
   },
   {
-    "cid": 8025,
-    "name": "Ethyl formate",
-    "wiki": "Ethyl formate",
+    "cid": 5988,
+    "name": "Sucrose",
+    "wiki": "Sucrose",
     "category": "food & scent",
-    "hook": "Adds to the flavour of raspberries; found in Milky Way dust clouds (Sagittarius B2)."
+    "hook": "Table sugar: a glucose and a fructose unit, from sugarcane or sugar beet."
   },
   {
     "cid": 10215,
@@ -532,18 +532,18 @@
     "hook": "Five linearly fused benzene rings: an organic semiconductor."
   },
   {
-    "cid": 6658,
-    "name": "Methyl methacrylate",
-    "wiki": "Methyl methacrylate",
-    "category": "materials",
-    "hook": "Monomer of acrylic glass (Plexiglas)."
+    "cid": 311,
+    "name": "Citric acid",
+    "wiki": "Citric acid",
+    "category": "life",
+    "hook": "Acid of citrus fruits and an intermediate of the citric acid cycle."
   },
   {
-    "cid": 679,
-    "name": "DMSO",
-    "wiki": "Dimethyl sulfoxide",
-    "category": "materials",
-    "hook": "Solvent that passes through skin and leaves a garlic-like taste."
+    "cid": 612,
+    "name": "Lactic acid",
+    "wiki": "Lactic acid",
+    "category": "life",
+    "hook": "Acid found in milk; the body makes L-lactate during normal metabolism and exercise."
   },
   {
     "cid": 10907,
@@ -567,11 +567,11 @@
     "hook": "Fuel of top-fuel drag racers."
   },
   {
-    "cid": 7303,
-    "name": "Ethylene carbonate",
-    "wiki": "Ethylene carbonate",
+    "cid": 5957,
+    "name": "Adenosine triphosphate (ATP)",
+    "wiki": "Adenosine triphosphate",
     "category": "energy",
-    "hook": "Solvent in lithium-ion battery electrolytes."
+    "hook": "The cell's energy currency: an adult recycles about 50 kg of it every day."
   },
   {
     "cid": 8376,
@@ -616,18 +616,18 @@
     "hook": "Bleach, disinfectant and rocket propellant."
   },
   {
-    "cid": 8254,
-    "name": "Dimethyl ether",
-    "wiki": "Dimethyl ether",
-    "category": "energy",
-    "hook": "Clean-burning alternative to diesel fuel."
+    "cid": 942,
+    "name": "Nicotine",
+    "wiki": "Nicotine",
+    "category": "medicine",
+    "hook": "Stimulant alkaloid of tobacco; trace amounts also occur in tomatoes and potatoes."
   },
   {
-    "cid": 6334,
-    "name": "Propane",
-    "wiki": "Propane",
-    "category": "energy",
-    "hook": "Bottled gas of camping stoves and barbecues."
+    "cid": 119,
+    "name": "GABA",
+    "wiki": "GABA",
+    "category": "life",
+    "hook": "Chief inhibitory neurotransmitter of the mature mammalian nervous system."
   },
   {
     "cid": 1176,
@@ -749,11 +749,11 @@
     "hook": "Twenty carbons forming a dodecahedron, first made in 1982."
   },
   {
-    "cid": 12305738,
-    "name": "Prismane",
-    "wiki": "Prismane",
-    "category": "curiosity",
-    "hook": "Benzene isomer shaped like a triangular prism; highly strained."
+    "cid": 16078,
+    "name": "Tetrahydrocannabinol (THC)",
+    "wiki": "Tetrahydrocannabinol",
+    "category": "medicine",
+    "hook": "Principal psychoactive compound of cannabis; as a drug it is called dronabinol."
   },
   {
     "cid": 11831840,
@@ -770,11 +770,11 @@
     "hook": "A tiny cage with an inverted central carbon-carbon bond."
   },
   {
-    "cid": 136796,
-    "name": "Bullvalene",
-    "wiki": "Bullvalene",
-    "category": "curiosity",
-    "hook": "Its bonds keep shuffling, so all ten carbons end up equivalent."
+    "cid": 3345,
+    "name": "Fentanyl",
+    "wiki": "Fentanyl",
+    "category": "medicine",
+    "hook": "Synthetic opioid, 50 to 100 times more potent than morphine; used for pain."
   },
   {
     "cid": 98863,
@@ -805,11 +805,11 @@
     "hook": "Five rings joined like the Olympic rings; conceived in 2010 for the London Games."
   },
   {
-    "cid": 136326,
-    "name": "Barrelene",
-    "wiki": "Barrelene",
-    "category": "curiosity",
-    "hook": "Named for its barrel shape."
+    "cid": 3016,
+    "name": "Diazepam",
+    "wiki": "Diazepam",
+    "category": "medicine",
+    "hook": "Benzodiazepine sold as Valium; raises the effect of the neurotransmitter GABA."
   },
   {
     "cid": 9115,

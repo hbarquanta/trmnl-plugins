@@ -1,17 +1,12 @@
 {%- comment -%}
-  Quadrant (400x240 OG, 520x390 X). The equation only, fitted into the whole cell; no other text.
+  Quadrant (400x240 OG, 520x390 X). Template B: the equation only, fitted into the whole cell; no other text.
 {%- endcomment -%}
 <div class="layout layout--col layout--center-y layout--stretch-x typeface">
   <div class="flex flex--center-x flex--center-y w--full h--[88cqh]{% unless has_eq %} hidden{% endunless %}">
     <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.4">{{ tex_plain }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
-    <span class="title title--small">Equation of the Day</span>
-    <span class="description text--center" data-clamp="2">{{ message | default: "No equation today" }}</span>
+    {{ series_empty_small }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Equation of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

@@ -9,7 +9,7 @@
 // ---------------------------------------------------------------------------------------------
 const CONFIG = {
   defaultZone: 'Europe/Vienna',
-  failureMessage: 'Kein Molek' + String.fromCharCode(252) + 'l heute',
+  failureMessage: 'No molecule today',
   credit: 'PubChem ' + String.fromCharCode(183) + ' Wikipedia (CC BY-SA)',
   maxOutputBytes: 4500, // bytes of JSON.stringify(output) in UTF-8
   boxSize: 1000, // projected coordinates are integers 0..boxSize

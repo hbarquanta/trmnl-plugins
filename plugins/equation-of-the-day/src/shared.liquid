@@ -1,4 +1,72 @@
-{%- comment -%} House font (D-04), from snippets/house-font.liquid {%- endcomment -%}
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup). Equation of the Day, science series
+  Template B "Band" (panel 3, D-07): the equation is the hero, fitted into a band across the top; the name centred
+  under it; below a divider the 7 | 5 grid of Template A: the plot (PLATE) left in 7 of 12 columns, the text
+  column right in 5: kicker, hook, story, divider, fact rows (who and year, then the symbols), credit.
+  Without a plot the symbol table fills the plate cell at the larger size and the text column keeps only the
+  who/year row as a fact.
+  The series core (house font, KaTeX loader and fit, icon, title bar, empty state, credit, type scale ts_*) is
+  the marked block below, copied from snippets/series-core.liquid by scripts/sync-series.mjs: never edit it here.
+
+  Variables (from src/transform.js): ok, name, field, year, who, tex, symbols [[tex, meaning]], hook, story,
+  plot {lines [[[x, y], ...]], xlabel, ylabel, dots?} | null (box 0..1000 x 0..600, y down), credit, message.
+  - has_eq: the transform returned an equation.
+  - has_plot: the plot has at least one line.
+  - story_og: the story also fits on the OG (no plot, or a plot with at most 3 symbol rows); else lg: only.
+  - eq_kicker: the field in Sentence case (the transform sends it lower case).
+  - eq_by / eq_by_label: the first fact row, "By | Albert Einstein, 1905" (label "Year" when no one is named).
+  - tex_plain: the raw TeX (escaped), the fallback shown until (or if not) KaTeX renders; it is fitted too.
+  - plot_body: the SVG children (thin frame, then polylines, or dots for a map) in the 1000 x 600 box; each
+    size wraps it in its own <svg viewBox="0 0 1000 600">. Black only (SVG stroke and fill attributes are the
+    one sanctioned use of colour values), so 1-bit and 4-bit look the same.
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+  L-11: no replace with a quoted brace anywhere (none is needed here); if one is added, only in an assign tag.
+{%- endcomment -%}
+{%- assign series_kind = "equation" -%}
+{%- assign series_name = "Equation of the Day" -%}
+{%- assign series_noun = "equation" -%}
+{%- comment -%} SERIES-CORE START {%- endcomment -%}
+{%- comment -%}
+  Series core: edit snippets/series-core.liquid, then run node scripts/sync-series.mjs (never edit it here).
+  Before this block the plugin assigns: series_kind ("molecule" | "equation" | "number" | "atom"),
+  series_name ("Molecule of the Day") and series_noun ("molecule").
+  It provides:
+  - the house font (D-04) and one KaTeX 0.19.1 loader with the fit step (below);
+  - series_today: local date "1 December" (UTC timestamp plus the user's offset, R-113);
+  - series_icon_svg: the 24 x 24 icon, a hexagon frame (stroke 2) with one glyph per kind (stroke 1.5-1.6),
+    paths only (no <text>, which would depend on the renderer's fonts);
+  - series_title_bar: the whole title_bar (icon, series_name, series_today); every size outputs it;
+  - series_empty / series_empty_small: the no-data state ("No molecule today", the transform's message when
+    it says more, "Tries again at the next refresh"); small = quadrant, icon and title only. Each size puts it
+    in its own centred wrapper that is hidden when there is content;
+  - series_credit: the credit line (the transform's credit), hidden when empty;
+  - the type scale ts_* (one row per text slot; scripts/lint-markup.mjs allows only these combinations of
+    title / label / description / value / font classes in series plugins, and grey text only with
+    1bit:text--black). Use them as class="{{ ts_hook }}" plus layout classes.
+
+  Type scale (OG, then lg: for the TRMNL X; 1bit: for the 1-bit OG):
+  - ts_name_hero: the name when it is the hero (Molecule, Atom), clamp 2.
+  - ts_name: the name when something else is the hero (Equation, Number), clamp 1-2.
+  - ts_name_small: the name in the quadrant and the small Equation views.
+  - ts_kicker: the category, Sentence case, at most 3 words.
+  - ts_symbol: the formal object (formula, factorisation), KaTeX via data-tex.
+  - ts_hook: our one-liner, bold on both screens (description--xlarge alone is weight 500, lighter than
+    description--large at 700, so the weight is pinned).
+  - ts_story: the sourced text, regular on 4-bit; bold on 1-bit, where weight 400 at this size breaks up.
+  - ts_fact_label / ts_fact_value: one fact row (label left, value right).
+  - ts_symbol_big / ts_meaning_big: the Equation symbol table when it fills the plate cell (no plot).
+  - ts_caption: credit and plate captions, the only grey text, black on 1-bit.
+  - ts_plate_text: SVG text inside a plate (font family only; size and weight are set on each <text>).
+
+  KaTeX: an element with data-tex is rendered inline; data-tex-mode="mathrm" wraps the TeX in \mathrm{...}
+  (chemical formulas). With data-tex-fit it is rendered in display style and then fitted to both sides of
+  its parent box (which carries a fixed size): the font starts at data-tex-fit times the box height and
+  shrinks until the equation fits. A system written on one line with \quad between its parts is also tried
+  stacked (gathered) and wins when that gives at least 15 % larger type. The fit runs again when the fonts
+  have loaded. Without KaTeX the fallback text stays (and is fitted the same way).
+  L-10: this block is pure ASCII (entities for special characters). L-11: no quoted closing brace inside an
+  output tag; such replaces go into assign tags.
+{%- endcomment -%}
 <style>
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); }
@@ -6,57 +74,23 @@
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); }
   .trmnl { --framework-typeface: "M PLUS Rounded 1c"; }
 </style>
-{%- comment -%}
-  Shared by all four sizes (TRMNL prepends it to each size's markup).
-
-  Layout grammar of the "of the day" science series (Molecule, Equation, Number), one look for all three:
-  - PLATE: here the equation itself is the hero (KaTeX, display style), fitted into a fixed box at the top.
-  - KICKER: label label--small label--underline, "who, year" and the field.
-  - NAME: title under the equation.
-  - SYMBOLS: here the formal objects are the symbols of the equation, 2-5 rows of KaTeX symbol + meaning.
-  - PLOT: a small SVG of what the equation does (function curve, phase trajectories or map dots), framed,
-    axis labels as small text outside the SVG (y label above, x label below). When there is no plot, the
-    symbol table takes its place.
-  - HOOK: our own one-liner, description--large; STORY: the sourced text, description, clamped.
-  - CREDIT: label label--small, last line of the text column.
-  Full = equation on top, name + kicker under it, then plot left (5 of 12 columns) + symbols, hook, story,
-  credit right; half_horizontal and half_vertical = equation + name + kicker; quadrant = equation only.
-  title_bar: series icon (hexagon with an integral sign), plugin name, local date as instance.
-
-  Variables (from src/transform.js): ok, name, field, year, who, tex, symbols [[tex, meaning]], hook, story,
-  plot {lines [[[x, y], ...]], xlabel, ylabel, dots?} | null (box 0..1000 x 0..600, y down), credit, message.
-  - has_eq: the transform returned an equation.
-  - has_plot: the plot has at least one line.
-  - story_og: the story also fits on the OG (no plot, or a plot with at most 3 symbol rows); else lg: only.
-  - kicker: "who, year &middot; field" (parts left out when empty).
-  - tex_plain: the raw TeX (escaped), the fallback shown until (or if not) KaTeX renders; it is fitted too.
-  - plot_body: the SVG children (thin frame, then polylines, or dots for a map) in the 1000 x 600 box; each
-    size wraps it in its own <svg viewBox="0 0 1000 600">.
-  - today: local date for the title bar (UTC timestamp plus the user's offset, R-113).
-
-  KaTeX: an element with data-tex is rendered inline (symbols); with data-tex-fit it is rendered in display
-  style and then FITTED (as in Phase-Portrait, but to both sides of its box): its font size starts at
-  data-tex-fit times the box height and shrinks until the equation fits the box (the element's parent,
-  which carries a fixed w--full h--[Ncqh] size). It runs once after KaTeX renders and again when the fonts
-  have loaded, since their widths differ from the fallback font's. The fit also runs on the fallback text.
-  A system written on one line with \quad between its parts (Maxwell, Lotka-Volterra) is also tried
-  stacked, one part per row (gathered); the stacked form wins when it gives at least 15 % larger type, which
-  happens in the narrow boxes (half_vertical, quadrant).
-  SVG fill and stroke attributes are the one sanctioned use of colour values (black only here).
-  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
-  L-11: no replace with a quoted brace anywhere (none is needed here); if one is added, only in an assign tag.
-{%- endcomment -%}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
 <script>
   // Render every [data-tex] element as KaTeX, then fit every [data-tex-fit] element into its box.
-  // Without KaTeX the plain-text fallback stays and is fitted the same way.
   (function () {
     var MIN_FONT_PX = 6; // smallest font size the fit may set (px)
     var FIT_MARGIN = 0.96; // fraction of the box the equation may fill
     var STACK_GAIN = 1.15; // the stacked form must give at least this much larger type to win
+
+    // The TeX of an element, wrapped in \mathrm{...} when data-tex-mode="mathrm" (upright chemistry).
+    function texOf(el) {
+      var tex = el.getAttribute('data-tex');
+      if (tex && el.getAttribute('data-tex-mode') === 'mathrm') tex = '\\mathrm{' + tex + '}';
+      return tex;
+    }
 
     // Render one TeX string into el; strict mode throws on a parse error (the caller keeps what it had).
     function put(el, tex, display, strict) {
@@ -80,7 +114,7 @@
       if (!window.katex) return;
       var nodes = document.querySelectorAll('[data-tex]');
       for (var i = 0; i < nodes.length; i++) {
-        var tex = nodes[i].getAttribute('data-tex');
+        var tex = texOf(nodes[i]);
         if (!tex) continue;
         try {
           put(nodes[i], tex, nodes[i].hasAttribute('data-tex-fit'), false);
@@ -113,7 +147,7 @@
 
     // Fit the one-line form; when it gets small (narrow box), try the stacked form and keep the larger type.
     function fitOne(el) {
-      var tex = el.getAttribute('data-tex');
+      var tex = texOf(el);
       var alt = window.katex && tex ? stacked(tex) : null;
       if (!alt) {
         fitSize(el);
@@ -147,9 +181,58 @@
     }
   })();
 </script>
-{%- capture svg_logo -%}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M14.6 7.7c-.4-1.1-2-1.1-2.3.3l-1.6 8c-.3 1.4-1.9 1.4-2.3.3" stroke-width="1.8"/></svg>
+{%- assign ts_name_hero = "title title--xlarge lg:title--xxlarge" -%}
+{%- assign ts_name = "title title--large lg:title--xlarge" -%}
+{%- assign ts_name_small = "title title--base lg:title--large" -%}
+{%- assign ts_kicker = "label label--small label--underline lg:label--base" -%}
+{%- assign ts_symbol = "title title--base lg:title--large" -%}
+{%- assign ts_hook = "description description--large lg:description--xlarge font--bold" -%}
+{%- assign ts_story = "description lg:description--large font--regular lg:font--regular 1bit:font--bold" -%}
+{%- assign ts_fact_label = "label label--small lg:label--base" -%}
+{%- assign ts_fact_value = "title title--small lg:title--base font--bold" -%}
+{%- assign ts_symbol_big = "title title--base lg:title--large" -%}
+{%- assign ts_meaning_big = "title title--small lg:title--base font--bold" -%}
+{%- assign ts_caption = "label label--small text--gray-30 1bit:text--black" -%}
+{%- assign ts_plate_text = "title" -%}
+{%- capture series_glyph -%}
+  {%- case series_kind -%}
+    {%- when "molecule" -%}<circle cx="12" cy="12" r="4.2" stroke-width="1.6"/>
+    {%- when "equation" -%}<path d="M14.6 7.7c-.4-1.1-2-1.1-2.3.3l-1.6 8c-.3 1.4-1.9 1.4-2.3.3" stroke-width="1.6"/>
+    {%- when "number" -%}<path d="M10.75 13.25h2.5v-2.5h-5v5h7.5v-7.5" stroke-width="1.5"/>
+    {%- when "atom" -%}<path d="M6.6 12a5.4 2.3 0 1 0 10.8 0a5.4 2.3 0 1 0 -10.8 0" transform="rotate(-30 12 12)" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="black" stroke="none"/>
+  {%- endcase -%}
 {%- endcapture -%}
+{%- capture series_icon_svg -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/>{{ series_glyph }}</svg>
+{%- endcapture -%}
+{%- assign series_icon_b64 = series_icon_svg | base64_encode -%}
+{%- assign series_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
+{%- capture series_title_bar -%}
+<div class="title_bar typeface">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+  <span class="title">{{ series_name }}</span>
+  <span class="instance">{{ series_today }}</span>
+</div>
+{%- endcapture -%}
+{%- capture series_empty_title -%}No {{ series_noun }} today{%- endcapture -%}
+{%- assign series_empty_message = message | default: "" | strip -%}
+{%- if series_empty_message == series_empty_title -%}
+  {%- assign series_empty_message = "" -%}
+{%- endif -%}
+{%- capture series_empty -%}
+<img class="image image--adaptive w--[48px] h--[48px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--base lg:title--large text--center">{{ series_empty_title }}</span>
+<span class="description lg:description--large 1bit:font--bold text--center{% if series_empty_message == blank %} hidden{% endif %}" data-clamp="2">{{ series_empty_message | escape }}</span>
+<span class="label label--small lg:label--base">Tries again at the next refresh</span>
+{%- endcapture -%}
+{%- capture series_empty_small -%}
+<img class="image image--adaptive w--[40px] h--[40px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--small lg:title--base text--center">{{ series_empty_title }}</span>
+{%- endcapture -%}
+{%- capture series_credit -%}
+<span class="label label--small text--gray-30 1bit:text--black{% if credit == blank %} hidden{% endif %}" data-clamp="1">{{ credit }}</span>
+{%- endcapture -%}
+{%- comment -%} SERIES-CORE END {%- endcomment -%}
 {%- assign has_eq = false -%}
 {%- if ok == true and tex != blank -%}
   {%- assign has_eq = true -%}
@@ -162,11 +245,13 @@
 {%- if has_plot and symbols.size > 3 -%}
   {%- assign story_og = false -%}
 {%- endif -%}
-{%- capture kicker -%}
-  {{ who | escape }}{% if who != blank and year != blank %}, {% endif %}{{ year }}
-  {%- if field != blank and who == blank and year == blank %}{{ field | escape }}{% elsif field != blank %} &middot; {{ field | escape }}{% endif -%}
-{%- endcapture -%}
-{%- assign kicker = kicker | strip -%}
+{%- assign eq_kicker = field | escape | capitalize -%}
+{%- capture eq_by -%}{{ who | escape }}{% if who != blank and year != blank %}, {% endif %}{{ year }}{%- endcapture -%}
+{%- assign eq_by = eq_by | strip -%}
+{%- assign eq_by_label = "By" -%}
+{%- if who == blank -%}
+  {%- assign eq_by_label = "Year" -%}
+{%- endif -%}
 {%- assign tex_plain = tex | escape -%}
 {%- capture plot_body -%}
   {%- if has_plot -%}
@@ -188,4 +273,3 @@
   {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
-{%- assign today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}

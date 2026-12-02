@@ -1,6 +1,6 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). The equation fitted across the shelf, the name and the kicker
-  under it.
+  Half horizontal (800x240 OG, 1040x390 X). Template B: the equation fitted across the shelf (58cqh), the name
+  and the kicker centred under it.
 {%- endcomment -%}
 <div class="layout layout--col layout--center-y layout--stretch-x gap--small typeface">
   <div class="flex flex--col flex--center-x gap--small w--full{% unless has_eq %} hidden{% endunless %}">
@@ -8,17 +8,12 @@
       <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.42">{{ tex_plain }}</span>
     </div>
     <div class="flex flex--row flex--wrap flex--center-x flex--bottom gap">
-      <span class="title title--base lg:title--large" data-clamp="1">{{ name | escape }}</span>
-      <span class="label label--small label--underline lg:label--base" data-clamp="1">{{ kicker }}</span>
+      <span class="{{ ts_name_small }}" data-clamp="1">{{ name | escape }}</span>
+      <span class="{{ ts_kicker }}{% if eq_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ eq_kicker }}</span>
     </div>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
-    <span class="title">Equation of the Day</span>
-    <span class="description text--center" data-clamp="2">{{ message | default: "No equation today" }}</span>
+    {{ series_empty }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Equation of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

@@ -1,11 +1,13 @@
 ---
-# Today's number (day of the year) with its properties, an Ulam spiral and, on prime days, Chebyshev's prime race
-# (spec docs/specs/number-of-the-day.md). Two polling URLs: IDX_0 the OEIS day file, IDX_1 the prime race.
+# One remarkable number per calendar day from a curated list of 366 (scripts/build-numbers.mjs), with a computed plot
+# (spec docs/specs/number-of-the-day.md, version 2). Two polling URLs: IDX_0 the day file of today's UTC date, IDX_1
+# the one of tomorrow's UTC date; the transform shows the one whose date is the local date (L-09). Liquid's date
+# filter reads the integer from `plus` as a Unix timestamp (Liquid 5 Utils.to_date: Integer -> Time.at).
 name: Number of the Day
 strategy: polling
 polling_url: |-
-  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/number-of-the-day/data/oeis/{{ "now" | date: "%j" }}.json
-  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/number-of-the-day/data/prime-race.json
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/number-of-the-day/data/days/{{ "now" | date: "%m-%d" }}.json
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/number-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}.json
 polling_verb: get
 refresh_interval: 60
 framework_version: latest

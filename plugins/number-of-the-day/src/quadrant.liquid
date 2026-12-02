@@ -1,23 +1,16 @@
 {%- comment -%}
-  Quadrant (400x240 OG, 520x390 X). A small spiral (4 of 12 columns), the number and the kicker; no other text.
+  Quadrant (400x240 OG, 520x390 X). Template A: the number fitted across the cell and its name under it; no plot,
+  no kicker, no other text.
 {%- endcomment -%}
-<div class="layout layout--row layout--stretch-x typeface">
-  <div class="grid gap w--full{% unless has_num %} hidden{% endunless %}">
-    <div class="col--span-5 flex flex--center-x flex--center-y">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ spiral_view }}" class="w--full h--[78cqh]">{{ spiral_body }}</svg>
+<div class="layout layout--col layout--center-y layout--stretch-x gap--small typeface">
+  <div class="flex flex--col flex--center-x gap--small w--full{% unless has_num %} hidden{% endunless %}">
+    <div class="flex flex--center-x flex--center-y w--full h--[52cqh]">
+      <span class="text--center" data-tex="{{ value_tex | escape }}" data-tex-fit="0.6">{{ num_fallback }}</span>
     </div>
-    <div class="col--span-7 flex flex--col flex--left flex--center-y gap--small">
-      <span class="value value--xxlarge lg:value--xxxlarge value--tnums">{{ n }}</span>
-      <span class="label label--small label--underline lg:label--base" data-clamp="2">{{ kicker }}</span>
-    </div>
+    <span class="{{ ts_name_small }} text--center" data-clamp="2">{{ name | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
-    <span class="title title--small">Number of the Day</span>
-    <span class="description text--center" data-clamp="2">{{ message | default: "No number today" }}</span>
+    {{ series_empty_small }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Number of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}

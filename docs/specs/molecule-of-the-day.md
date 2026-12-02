@@ -56,13 +56,23 @@ Rules:
 7. **story:** first two sentences of the Wikipedia extract, at most 260 characters, cut at a sentence end where possible
    (same sentence rule and abbreviation list as Wien Fakten).
 8. **Size budget:** if the output exceeds 4500 bytes, drop hydrogens; if still too large, round coordinates to
-   multiples of 2; never throw; on bad input `{ ok: false, message: "Kein Molekül heute" }`.
+   multiples of 2; never throw; on bad input `{ ok: false, message: "No molecule today" }`.
 
 ## Markup
-Full: the molecule large on the left (inline `<svg viewBox="0 0 1000 1000">`: bonds as lines, atoms as circles with
-fill from `shade` mapped to the 16 greys and a dark outline; heteroatom labels), on the right: category label, name
-(large), formula (KaTeX), hook, story, two numbers (molar mass, atom count), credit line. Half/quadrant: molecule +
-name + formula only. House font (D-04); framework classes; the SVG is the one allowed graphic.
+Science series Template A "Plate" (panel 3 of `plan/reviews/2026-12-01_community-batch/`, D-07); the shared parts
+(house font, KaTeX loader, icon, title bar, empty state, credit, type scale) come from `snippets/series-core.liquid`
+through `scripts/sync-series.mjs`.
+- **Full:** the molecule large on the left (7 of 12 columns; inline `<svg viewBox="-70 -70 1140 1140">` around the
+  1000 box, so outer atoms are never cut: bonds as lines, atoms as circles back to front, heteroatom labels), on the
+  right: category as kicker, name (the hero text), formula (KaTeX, upright), hook (bold), story (regular; bold on
+  1-bit), divider, fact rows "Molar mass | 334.4 g/mol" and "Atoms | 41", credit line.
+- **Greys:** on 4-bit and up the atom fill is `shade` mapped to the 16 greys. On 1-bit (a threshold would turn the
+  greys into black or white at random) the atoms are drawn as line art instead: labelled atoms solid black with a
+  white label, carbons white with a black outline (thicker in front), hydrogens white with a thin outline; switched
+  by the framework classes `1bit:hidden` / `hidden 1bit:block` on two SVG groups.
+- **Half horizontal:** molecule (3 of 12) and kicker, name, formula left-aligned. **Half vertical:** molecule on top,
+  kicker, name, formula centred. **Quadrant:** molecule and name.
+- House font (D-04); framework classes; the SVG is the one allowed graphic.
 
 ## Tests (to be written from this spec by a separate agent)
 Projection keeps all atoms inside 0..1000; painter order is back to front; rotation by hour changes coordinates and

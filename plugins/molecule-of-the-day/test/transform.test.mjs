@@ -11,7 +11,7 @@ const BOX = 1000; // projected coordinates are integers 0..BOX
 const SIZE_LIMIT_BYTES = 4500;
 const STORY_LIMIT = 260; // characters
 const H_DROP_ABOVE = 40; // atoms
-const FAILURE_MESSAGE = 'Kein Molekül heute';
+const FAILURE_MESSAGE = 'No molecule today';
 const ZONE = 'Europe/Vienna';
 
 // ---------- helpers ----------
@@ -411,7 +411,7 @@ test('output carries the descriptive fields and the credit line', () => {
 });
 
 // ---------- bad input and input forms ----------
-test('bad input gives ok false and the German message', () => {
+test('bad input gives ok false and the failure message', () => {
   for (const bad of [undefined, null, 42, 'garbage', [], {}, { data: 'not json' }, { data: '{}' }, { atoms: 'x' }]) {
     const result = transform(bad, viennaHour(12));
     assert.equal(result.ok, false, JSON.stringify(bad));

@@ -1,23 +1,20 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). One shelf: the molecule (3 of 12 columns) | name and formula.
+  Half horizontal (800x240 OG, 1040x390 X). Template A shelf: the molecule (3 of 12 columns, square) | kicker,
+  name and formula, left-aligned. No hook, story, facts or credit below full.
 {%- endcomment -%}
 <div class="layout layout--row layout--stretch-x typeface">
   <div class="grid gap--large w--full{% unless has_mol %} hidden{% endunless %}">
     <div class="col--span-3 flex flex--center-x flex--center-y">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="w--full h--[90cqh]">{{ molecule_body }}</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 1140 1140" class="w--full h--[90cqh]">{{ molecule_body }}</svg>
     </div>
     <div class="col--span-9 flex flex--col flex--left flex--center-y gap">
-      <span class="title title--xlarge lg:title--xxlarge" data-clamp="2">{{ name }}</span>
-      <span class="title title--base lg:title--large" data-tex="{{ formula_tex | escape }}">{{ formula_html }}</span>
+      <span class="{{ ts_kicker }}{% if mol_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ mol_kicker }}</span>
+      <span class="{{ ts_name_hero }}" data-clamp="2">{{ name }}</span>
+      <span class="{{ ts_symbol }}" data-tex="{{ formula_tex | escape }}" data-tex-mode="mathrm">{{ mol_formula_html }}</span>
     </div>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_mol %} hidden{% endif %}">
-    <span class="title">Molecule of the Day</span>
-    <span class="description text--center" data-clamp="2">{{ message | default: "No molecule today" }}</span>
+    {{ series_empty }}
   </div>
 </div>
-<div class="title_bar typeface">
-  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ svg_logo | base64_encode }}" alt="">
-  <span class="title">Molecule of the Day</span>
-  <span class="instance">{{ today }}</span>
-</div>
+{{ series_title_bar }}
