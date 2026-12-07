@@ -1,8 +1,8 @@
 {%- comment -%}
-  Quadrant (400x240 OG, 520x390 X). Template A: the number fitted across the cell and its name under it; no plot,
+  Quadrant (400x240 OG, 520x390 X, 390x520 X portrait; a column, so it reflows by itself). Template A: the number fitted across the cell and its name under it; no plot,
   no kicker, no other text.
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x gap--small typeface">
+<div class="layout layout--col layout--center-y layout--stretch-x gap--small {{ series_typeface }}">
   <div class="flex flex--col flex--center-x gap--small w--full{% unless has_num %} hidden{% endunless %}">
     <div class="flex flex--center-x flex--center-y w--full h--[52cqh]">
       <span class="text--center" data-tex="{{ value_tex | escape }}" data-tex-fit="0.6">{{ num_fallback }}</span>

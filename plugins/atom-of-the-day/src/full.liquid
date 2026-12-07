@@ -1,6 +1,6 @@
 {%- comment -%}
-  Full (800x480 OG, 1040x780 X). Template A "Plate": on the left the shell diagram over the mini periodic table
-  (5 of 12 columns); on the right kicker, name, symbol line, configuration, hook, the anniversary line (bold, with
+  Full (800x480 OG, 1040x780 X, 780x1040 X portrait). Template A "Plate": on the left the shell diagram over the
+  mini periodic table (5 of 12 columns; in portrait across the top, side by side, and the text column under it); on the right kicker, name, symbol line, configuration, hook, the anniversary line (bold, with
   a black bar on its left), story, divider, fact rows, the hourly panel and the credit (series grammar and type
   scale in shared.liquid). On the OG the story (2 lines) shows only without an anniversary line, and 2 facts;
   the X shows the story (3 lines) and 3 facts.
@@ -9,29 +9,29 @@
 {%- if anniversary_line == blank -%}
   {%- assign story_og = "" -%}
 {%- endif -%}
-<div class="layout layout--col layout--center-y layout--stretch-x typeface">
-  <div class="grid gap--large w--full{% unless has_atom %} hidden{% endunless %}">
-    <div class="col--span-5 flex flex--col flex--center-x flex--center-y gap--large">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1080 1080" class="w--full h--[50cqh]">{{ shell_body }}</svg>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 182 97" class="w--full h--[26cqh]">{{ table_body }}</svg>
+<div class="layout layout--col layout--center-y layout--stretch-x {{ series_typeface }}">
+  <div class="grid grid--cols-12 gap--large w--full{% unless has_atom %} hidden{% endunless %}">
+    <div class="col--span-5 portrait:col--span-12 flex flex--col portrait:flex--row flex--center-x flex--center-y gap--large">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1080 1080" class="w--full h--[50cqh] portrait:h--[22cqh]">{{ shell_body }}</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 182 97" class="w--full h--[26cqh] portrait:h--[16cqh]">{{ table_body }}</svg>
     </div>
-    <div class="col--span-7 flex flex--col flex--left flex--center-y gap">
+    <div class="col--span-7 portrait:col--span-12 flex flex--col flex--left flex--center-y gap">
       <span class="{{ ts_kicker }}{% if kicker == blank %} hidden{% endif %}" data-clamp="1">{{ kicker | escape }}</span>
       <span class="{{ ts_name_hero }}" data-clamp="1">{{ name | escape }}</span>
       <span class="{{ ts_symbol }}" data-clamp="1">{{ atom_symbol_line }}</span>
       <span class="{{ ts_symbol }}{% if config_tex == blank %} hidden{% endif %}" data-tex="{{ config_tex | escape }}">{{ atom_config_html }}</span>
-      <span class="{{ ts_hook }}" data-clamp="2">{{ hook | escape }}</span>
+      <span class="{{ ts_hook }}" data-clamp="2" data-clamp-lg="3">{{ hook | escape }}</span>
       <div class="flex flex--row flex--stretch-y flex--left gap--small w--full{% if anniversary_line == blank %} hidden{% endif %}">
         <div class="shrink-0 w--1 bg--black"></div>
         <span class="stretch-x {{ ts_meaning_big }}" data-clamp="3">{{ anniversary_line | escape }}</span>
       </div>
-      <span class="{{ ts_story }} {{ story_og }}{% if story == blank %} hidden{% endif %}" data-clamp="2" data-clamp-lg="3">{{ story | escape }}</span>
+      <span class="{{ ts_story }} {{ story_og }}{% if story == blank %} hidden{% endif %}" data-clamp="2" data-clamp-lg="3" data-clamp-portrait="4">{{ story | escape }}</span>
       <div class="divider"></div>
       <div class="flex flex--col gap--xsmall w--full">
         {%- for f in facts limit: 3 -%}
         <div class="w--full{% if forloop.index > 2 %} hidden lg:block{% endif %}">
           <div class="flex flex--row flex--left flex--center-y gap w--full">
-            <span class="shrink-0 w--[17cqw] {{ ts_fact_label }}" data-clamp="1">{{ f.label | escape }}</span>
+            <span class="shrink-0 w--[17cqw] portrait:w--[24cqw] {{ ts_fact_label }}" data-clamp="1">{{ f.label | escape }}</span>
             <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ f.value | escape }}</span>
           </div>
         </div>

@@ -1,13 +1,13 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). Template A shelf: the molecule (3 of 12 columns, square) | kicker,
-  name and formula, left-aligned. No hook, story, facts or credit below full.
+  Half horizontal (800x240 OG, 1040x390 X, 780x520 X portrait). Template A shelf: the molecule (4 of 12 columns,
+  square; 5 in portrait) | kicker, name and formula, left-aligned. No hook, story, facts or credit below full.
 {%- endcomment -%}
-<div class="layout layout--row layout--stretch-x typeface">
-  <div class="grid gap--large w--full{% unless has_mol %} hidden{% endunless %}">
-    <div class="col--span-3 flex flex--center-x flex--center-y">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 1140 1140" class="w--full h--[90cqh]">{{ molecule_body }}</svg>
+<div class="layout layout--row layout--stretch-x {{ series_typeface }}">
+  <div class="grid grid--cols-12 gap--large w--full{% unless has_mol %} hidden{% endunless %}">
+    <div class="col--span-4 portrait:col--span-5 flex flex--center-x flex--center-y">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ mol_view }}" class="w--full h--[90cqh]">{{ molecule_body }}</svg>
     </div>
-    <div class="col--span-9 flex flex--col flex--left flex--center-y gap">
+    <div class="col--span-8 portrait:col--span-7 flex flex--col flex--left flex--center-y gap">
       <span class="{{ ts_kicker }}{% if mol_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ mol_kicker }}</span>
       <span class="{{ ts_name_hero }}" data-clamp="2">{{ name }}</span>
       <span class="{{ ts_symbol }}" data-tex="{{ formula_tex | escape }}" data-tex-mode="mathrm">{{ mol_formula_html }}</span>

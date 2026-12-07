@@ -4,6 +4,7 @@
   "description": "Dev dependencies for the build scripts and tests (KaTeX checks equation TeX, same version as the markup's CDN KaTeX; js-yaml reads the Matbench Discovery model files).",
   "devDependencies": {
     "js-yaml": "5.5.0",
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "liquidjs": "10.19.0"
   }
 }

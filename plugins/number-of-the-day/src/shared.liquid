@@ -34,7 +34,11 @@
   Before this block the plugin assigns: series_kind ("molecule" | "equation" | "number" | "atom"),
   series_name ("Molecule of the Day") and series_noun ("molecule").
   It provides:
-  - the house font (D-04) and one KaTeX 0.19.1 loader with the fit step (below);
+  - the house font (D-04) between the HOUSE-FONT START and END markers: the @font-face block and
+    series_typeface = "typeface" (the framework class that switches to it; every layout and the title bar carry
+    class="... {{ series_typeface }}"). sync-series.mjs also writes src/shared.public.liquid, identical except
+    that this block is cut out: the store copies (D-07) then use TRMNL's own font (series_typeface empty);
+  - one KaTeX 0.19.1 loader with the fit step (below);
   - series_today: local date "1 December" (UTC timestamp plus the user's offset, R-113);
   - series_icon_svg: the 24 x 24 icon, a hexagon frame (stroke 2) with one glyph per kind (stroke 1.5-1.6),
     paths only (no <text>, which would depend on the renderer's fonts);
@@ -70,6 +74,8 @@
   L-10: this block is pure ASCII (entities for special characters). L-11: no quoted closing brace inside an
   output tag; such replaces go into assign tags.
 {%- endcomment -%}
+{%- assign series_typeface = "" -%}
+{%- comment -%} HOUSE-FONT START {%- endcomment -%}
 <style>
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2"); }
@@ -77,6 +83,8 @@
   @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: block; src: url("https://cdn.jsdelivr.net/npm/@fontsource/m-plus-rounded-1c@5/files/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); }
   .trmnl { --framework-typeface: "M PLUS Rounded 1c"; }
 </style>
+{%- assign series_typeface = "typeface" -%}
+{%- comment -%} HOUSE-FONT END {%- endcomment -%}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2">
@@ -185,17 +193,17 @@
   })();
 </script>
 {%- assign ts_name_hero = "title title--xlarge lg:title--xxlarge" -%}
-{%- assign ts_name = "title title--large lg:title--xlarge" -%}
-{%- assign ts_name_small = "title title--base lg:title--large" -%}
-{%- assign ts_kicker = "label label--small label--underline lg:label--base" -%}
-{%- assign ts_symbol = "title title--base lg:title--large" -%}
-{%- assign ts_hook = "description description--large lg:description--xlarge font--bold" -%}
-{%- assign ts_story = "description lg:description--large font--regular lg:font--regular 1bit:font--bold" -%}
+{%- assign ts_name = "title title--large lg:title--xxlarge" -%}
+{%- assign ts_name_small = "title title--base lg:title--xlarge" -%}
+{%- assign ts_kicker = "label label--small label--underline lg:label--large" -%}
+{%- assign ts_symbol = "title title--base lg:title--xlarge" -%}
+{%- assign ts_hook = "description description--large lg:description--xxlarge font--bold" -%}
+{%- assign ts_story = "description lg:description--xlarge font--regular lg:font--regular 1bit:font--bold" -%}
 {%- assign ts_fact_label = "label label--small lg:label--base" -%}
 {%- assign ts_fact_value = "title title--small lg:title--base font--bold" -%}
-{%- assign ts_symbol_big = "title title--base lg:title--large" -%}
-{%- assign ts_meaning_big = "title title--small lg:title--base font--bold" -%}
-{%- assign ts_caption = "label label--small text--gray-30 1bit:text--black" -%}
+{%- assign ts_symbol_big = "title title--base lg:title--xlarge" -%}
+{%- assign ts_meaning_big = "title title--small lg:title--large font--bold" -%}
+{%- assign ts_caption = "label label--small lg:label--base text--gray-30 1bit:text--black" -%}
 {%- assign ts_plate_text = "title" -%}
 {%- capture series_glyph -%}
   {%- case series_kind -%}
@@ -211,7 +219,7 @@
 {%- assign series_icon_b64 = series_icon_svg | base64_encode -%}
 {%- assign series_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
 {%- capture series_title_bar -%}
-<div class="title_bar typeface">
+<div class="title_bar {{ series_typeface }}">
   <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
   <span class="title">{{ series_name }}</span>
   <span class="instance">{{ series_today }}</span>

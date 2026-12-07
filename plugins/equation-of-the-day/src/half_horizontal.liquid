@@ -1,8 +1,8 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). Template B: the equation fitted across the shelf (58cqh), the name
+  Half horizontal (800x240 OG, 1040x390 X, 780x520 X portrait; a column, so it reflows by itself). Template B: the equation fitted across the shelf (58cqh), the name
   and the kicker centred under it.
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x gap--small typeface">
+<div class="layout layout--col layout--center-y layout--stretch-x gap--small {{ series_typeface }}">
   <div class="flex flex--col flex--center-x gap--small w--full{% unless has_eq %} hidden{% endunless %}">
     <div class="flex flex--center-x flex--center-y w--full h--[58cqh]">
       <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.42">{{ tex_plain }}</span>

@@ -1,0 +1,336 @@
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup). Number of the Day (version 2), science series
+  Template A "Plate" (panel 3, D-07): the plate (the computed plot) left in 7 of 12 columns, the text column right
+  in 5: kicker (kind), the number as the hero (KaTeX, fitted), name, hook, story, divider, fact rows, credit.
+  Without a plot the plate is the number itself, large and calm, and the text column drops the hero.
+  The series core (house font, KaTeX, icon, title bar, empty state, credit, type scale ts_*) is the marked block
+  below, copied from snippets/series-core.liquid by scripts/sync-series.mjs: never edit it here.
+
+  Variables (from src/transform.js): ok, date_label, value_tex, value_plain, name, kind, hook, facts [[label,
+  value]], story, plot, credit, message. plot is null or one of (box units, integers):
+  - { type: "ulam", side, rows, mark [x, y], caption }: rows = one base-32 string per row (alphabet below), each
+    character 5 cells, the leftmost cell the highest bit (16); a set bit is a prime. One unit per cell.
+  - { type: "digits", length, base, bars [[x, top, height, count, digit]], mean_y, caption }: 1000 x 800 box.
+  - { type: "continued_fraction", terms, font, rows [[x_end, y, term]], bars [[x1, x2, y]], ones [[x, y]],
+    dots [x, y], convergents, caption }: 1000 x 1000 box.
+  - { type: "factor_tree", font, nodes [[x, y, base, exp, r]], edges [[x1, y1, x2, y2]], tex, caption }:
+    1000 x 800 box; r > 0 marks a leaf (a prime power), drawn circled.
+  Provides:
+  - has_num: the transform returned a number; has_plot: with a plot.
+  - plot_view: the plot's SVG viewBox; plot_body: its SVG children. Each size wraps them in its own
+    <svg viewBox="{{ plot_view }}"> with its own size classes. Black on white only, so 1-bit and 4-bit agree.
+    SVG text groups carry ts_plate_text ("title") only for the house font; size and weight are set per element.
+  - num_kicker: the kind in Sentence case. num_fallback: the plain value, shown until (or if not) KaTeX renders.
+  - num_facts_og: fact rows on the OG (2 with a plot, 3 without); the X shows all 3.
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+  L-11: no replace with a quoted brace anywhere; if one is added, only in an assign tag. L-10: pure ASCII.
+{%- endcomment -%}
+{%- assign series_kind = "number" -%}
+{%- assign series_name = "Number of the Day" -%}
+{%- assign series_noun = "number" -%}
+{%- comment -%} SERIES-CORE START {%- endcomment -%}
+{%- comment -%}
+  Series core: edit snippets/series-core.liquid, then run node scripts/sync-series.mjs (never edit it here).
+  Before this block the plugin assigns: series_kind ("molecule" | "equation" | "number" | "atom"),
+  series_name ("Molecule of the Day") and series_noun ("molecule").
+  It provides:
+  - the house font (D-04) between the HOUSE-FONT START and END markers: the @font-face block and
+    series_typeface = "typeface" (the framework class that switches to it; every layout and the title bar carry
+    class="... {{ series_typeface }}"). sync-series.mjs also writes src/shared.public.liquid, identical except
+    that this block is cut out: the store copies (D-07) then use TRMNL's own font (series_typeface empty);
+  - one KaTeX 0.19.1 loader with the fit step (below);
+  - series_today: local date "1 December" (UTC timestamp plus the user's offset, R-113);
+  - series_icon_svg: the 24 x 24 icon, a hexagon frame (stroke 2) with one glyph per kind (stroke 1.5-1.6),
+    paths only (no <text>, which would depend on the renderer's fonts);
+  - series_title_bar: the whole title_bar (icon, series_name, series_today); every size outputs it;
+  - series_empty / series_empty_small: the no-data state ("No molecule today", the transform's message when
+    it says more, "Tries again at the next refresh"); small = quadrant, icon and title only. Each size puts it
+    in its own centred wrapper that is hidden when there is content;
+  - series_credit: the credit line (the transform's credit), hidden when empty;
+  - the type scale ts_* (one row per text slot; scripts/lint-markup.mjs allows only these combinations of
+    title / label / description / value / font classes in series plugins, and grey text only with
+    1bit:text--black). Use them as class="{{ ts_hook }}" plus layout classes.
+
+  Type scale (OG, then lg: for the TRMNL X; 1bit: for the 1-bit OG):
+  - ts_name_hero: the name when it is the hero (Molecule, Atom), clamp 2.
+  - ts_name: the name when something else is the hero (Equation, Number), clamp 1-2.
+  - ts_name_small: the name in the quadrant and the small Equation views.
+  - ts_kicker: the category, Sentence case, at most 3 words.
+  - ts_symbol: the formal object (formula, factorisation), KaTeX via data-tex.
+  - ts_hook: our one-liner, bold on both screens (description--xlarge alone is weight 500, lighter than
+    description--large at 700, so the weight is pinned).
+  - ts_story: the sourced text, regular on 4-bit; bold on 1-bit, where weight 400 at this size breaks up.
+  - ts_fact_label / ts_fact_value: one fact row (label left, value right).
+  - ts_symbol_big / ts_meaning_big: the Equation symbol table when it fills the plate cell (no plot).
+  - ts_caption: credit and plate captions, the only grey text, black on 1-bit.
+  - ts_plate_text: SVG text inside a plate (font family only; size and weight are set on each <text>).
+
+  KaTeX: an element with data-tex is rendered inline; data-tex-mode="mathrm" wraps the TeX in \mathrm{...}
+  (chemical formulas). With data-tex-fit it is rendered in display style and then fitted to both sides of
+  its parent box (which carries a fixed size): the font starts at data-tex-fit times the box height and
+  shrinks until the equation fits. A system written on one line with \quad between its parts is also tried
+  stacked (gathered) and wins when that gives at least 15 % larger type. The fit runs again when the fonts
+  have loaded. Without KaTeX the fallback text stays (and is fitted the same way).
+  L-10: this block is pure ASCII (entities for special characters). L-11: no quoted closing brace inside an
+  output tag; such replaces go into assign tags.
+{%- endcomment -%}
+{%- assign series_typeface = "" -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script>
+  // Render every [data-tex] element as KaTeX, then fit every [data-tex-fit] element into its box.
+  (function () {
+    var MIN_FONT_PX = 6; // smallest font size the fit may set (px)
+    var FIT_MARGIN = 0.96; // fraction of the box the equation may fill
+    var STACK_GAIN = 1.15; // the stacked form must give at least this much larger type to win
+
+    // The TeX of an element, wrapped in \mathrm{...} when data-tex-mode="mathrm" (upright chemistry).
+    function texOf(el) {
+      var tex = el.getAttribute('data-tex');
+      if (tex && el.getAttribute('data-tex-mode') === 'mathrm') tex = '\\mathrm{' + tex + '}';
+      return tex;
+    }
+
+    // Render one TeX string into el; strict mode throws on a parse error (the caller keeps what it had).
+    function put(el, tex, display, strict) {
+      el.innerHTML = katex.renderToString(tex, { throwOnError: strict, output: 'html', displayMode: display });
+      // Display mode puts a 1em margin around a block; inside the fitted box it is a tight inline block.
+      var block = el.querySelector('.katex-display');
+      if (block) block.style.margin = '0';
+      var html = el.querySelector('.katex-display .katex-html');
+      if (html) html.style.display = 'inline-block';
+    }
+
+    // A system written on one line with \quad between its parts, stacked one part per row (or null).
+    function stacked(tex) {
+      if (tex.indexOf('\\quad') < 0) return null;
+      var parts = tex.split(/,?\s*\\quad\s*/).filter(function (p) { return p.trim() !== ''; });
+      if (parts.length < 2) return null;
+      return '\\begin{gathered}' + parts.join('\\\\') + '\\end{gathered}';
+    }
+
+    function renderTex() {
+      if (!window.katex) return;
+      var nodes = document.querySelectorAll('[data-tex]');
+      for (var i = 0; i < nodes.length; i++) {
+        var tex = texOf(nodes[i]);
+        if (!tex) continue;
+        try {
+          put(nodes[i], tex, nodes[i].hasAttribute('data-tex-fit'), false);
+        } catch (e) { /* keep the fallback */ }
+      }
+    }
+
+    // Shrink el until its content fits the parent box (width and height, layout px); returns the font size.
+    function fitSize(el) {
+      var box = el.parentNode;
+      var boxW = box.clientWidth;
+      var boxH = box.clientHeight;
+      if (!boxW || !boxH) return 0;
+      var inner = el.querySelector('.katex-html') || el;
+      var start = parseFloat(el.getAttribute('data-tex-fit')) || 0.4;
+      var size = boxH * start;
+      el.style.fontSize = size + 'px';
+      for (var step = 0; step < 4; step++) {
+        var w = inner.offsetWidth;
+        var h = inner.offsetHeight;
+        if (!w || !h) return size;
+        var scale = Math.min(FIT_MARGIN * boxW / w, FIT_MARGIN * boxH / h);
+        if (scale >= 1) return size;
+        size = Math.max(MIN_FONT_PX, Math.floor(size * scale * 10) / 10);
+        el.style.fontSize = size + 'px';
+        if (size === MIN_FONT_PX) return size;
+      }
+      return size;
+    }
+
+    // Fit the one-line form; when it gets small (narrow box), try the stacked form and keep the larger type.
+    function fitOne(el) {
+      var tex = texOf(el);
+      var alt = window.katex && tex ? stacked(tex) : null;
+      if (!alt) {
+        fitSize(el);
+        return;
+      }
+      try { put(el, tex, true, false); } catch (e) { return; }
+      var lineSize = fitSize(el);
+      try { put(el, alt, true, true); } catch (e) { put(el, tex, true, false); fitSize(el); return; }
+      var stackSize = fitSize(el);
+      if (stackSize < lineSize * STACK_GAIN) {
+        put(el, tex, true, false);
+        fitSize(el);
+      }
+    }
+
+    function fitAll() {
+      var nodes = document.querySelectorAll('[data-tex-fit]');
+      for (var i = 0; i < nodes.length; i++) fitOne(nodes[i]);
+    }
+
+    function start() {
+      renderTex();
+      fitAll();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  })();
+</script>
+{%- assign ts_name_hero = "title title--xlarge lg:title--xxlarge" -%}
+{%- assign ts_name = "title title--large lg:title--xxlarge" -%}
+{%- assign ts_name_small = "title title--base lg:title--xlarge" -%}
+{%- assign ts_kicker = "label label--small label--underline lg:label--large" -%}
+{%- assign ts_symbol = "title title--base lg:title--xlarge" -%}
+{%- assign ts_hook = "description description--large lg:description--xxlarge font--bold" -%}
+{%- assign ts_story = "description lg:description--xlarge font--regular lg:font--regular 1bit:font--bold" -%}
+{%- assign ts_fact_label = "label label--small lg:label--base" -%}
+{%- assign ts_fact_value = "title title--small lg:title--base font--bold" -%}
+{%- assign ts_symbol_big = "title title--base lg:title--xlarge" -%}
+{%- assign ts_meaning_big = "title title--small lg:title--large font--bold" -%}
+{%- assign ts_caption = "label label--small lg:label--base text--gray-30 1bit:text--black" -%}
+{%- assign ts_plate_text = "title" -%}
+{%- capture series_glyph -%}
+  {%- case series_kind -%}
+    {%- when "molecule" -%}<circle cx="12" cy="12" r="4.2" stroke-width="1.6"/>
+    {%- when "equation" -%}<path d="M14.6 7.7c-.4-1.1-2-1.1-2.3.3l-1.6 8c-.3 1.4-1.9 1.4-2.3.3" stroke-width="1.6"/>
+    {%- when "number" -%}<path d="M10.75 13.25h2.5v-2.5h-5v5h7.5v-7.5" stroke-width="1.5"/>
+    {%- when "atom" -%}<path d="M6.6 12a5.4 2.3 0 1 0 10.8 0a5.4 2.3 0 1 0 -10.8 0" transform="rotate(-30 12 12)" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="black" stroke="none"/>
+  {%- endcase -%}
+{%- endcapture -%}
+{%- capture series_icon_svg -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/>{{ series_glyph }}</svg>
+{%- endcapture -%}
+{%- assign series_icon_b64 = series_icon_svg | base64_encode -%}
+{%- assign series_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
+{%- capture series_title_bar -%}
+<div class="title_bar {{ series_typeface }}">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+  <span class="title">{{ series_name }}</span>
+  <span class="instance">{{ series_today }}</span>
+</div>
+{%- endcapture -%}
+{%- capture series_empty_title -%}No {{ series_noun }} today{%- endcapture -%}
+{%- assign series_empty_message = message | default: "" | strip -%}
+{%- if series_empty_message == series_empty_title -%}
+  {%- assign series_empty_message = "" -%}
+{%- endif -%}
+{%- capture series_empty -%}
+<img class="image image--adaptive w--[48px] h--[48px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--base lg:title--large text--center">{{ series_empty_title }}</span>
+<span class="description lg:description--large 1bit:font--bold text--center{% if series_empty_message == blank %} hidden{% endif %}" data-clamp="2">{{ series_empty_message | escape }}</span>
+<span class="label label--small lg:label--base">Tries again at the next refresh</span>
+{%- endcapture -%}
+{%- capture series_empty_small -%}
+<img class="image image--adaptive w--[40px] h--[40px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--small lg:title--base text--center">{{ series_empty_title }}</span>
+{%- endcapture -%}
+{%- capture series_credit -%}
+<span class="label label--small text--gray-30 1bit:text--black{% if credit == blank %} hidden{% endif %}" data-clamp="1">{{ credit }}</span>
+{%- endcapture -%}
+{%- comment -%} SERIES-CORE END {%- endcomment -%}
+{%- assign has_num = false -%}
+{%- if ok == true and value_tex != blank and name != blank -%}
+  {%- assign has_num = true -%}
+{%- endif -%}
+{%- assign has_plot = false -%}
+{%- if has_num and plot and plot.type != blank -%}
+  {%- assign has_plot = true -%}
+{%- endif -%}
+{%- assign num_kicker = kind | escape | capitalize -%}
+{%- assign num_fallback = value_plain | default: value_tex | escape -%}
+{%- assign num_facts_og = 3 -%}
+{%- if has_plot -%}
+  {%- assign num_facts_og = 2 -%}
+{%- endif -%}
+{%- assign plot_view = "0 0 1000 1000" -%}
+{%- capture plot_body -%}
+  {%- if has_plot -%}
+  {%- case plot.type -%}
+  {%- when "ulam" -%}
+    {%- assign ulam_alphabet = "0123456789abcdefghijklmnopqrstuv" -%}
+    {%- assign ulam_ring = plot.side | times: 0.045 | at_least: 1.8 -%}
+    {%- assign ulam_margin = ulam_ring | plus: 1 | ceil -%}
+    {%- assign ulam_box = plot.side | plus: ulam_margin | plus: ulam_margin -%}
+    {%- capture plot_view -%}-{{ ulam_margin }} -{{ ulam_margin }} {{ ulam_box }} {{ ulam_box }}{%- endcapture -%}
+  <g fill="black">
+    {%- for row in plot.rows limit: 101 -%}
+    {%- assign cy = forloop.index0 | plus: 0.5 -%}
+    {%- assign chars = row | split: "" -%}
+    {%- for c in chars limit: 21 -%}
+    {%- if c != "0" -%}
+    {%- assign v = ulam_alphabet | split: c | first | size -%}
+    {%- assign x0 = forloop.index0 | times: 5 | plus: 0.5 -%}
+    {%- if v >= 16 %}<circle cx="{{ x0 }}" cy="{{ cy }}" r="0.42"/>{% endif -%}
+    {%- assign v = v | modulo: 16 -%}
+    {%- if v >= 8 %}<circle cx="{{ x0 | plus: 1 }}" cy="{{ cy }}" r="0.42"/>{% endif -%}
+    {%- assign v = v | modulo: 8 -%}
+    {%- if v >= 4 %}<circle cx="{{ x0 | plus: 2 }}" cy="{{ cy }}" r="0.42"/>{% endif -%}
+    {%- assign v = v | modulo: 4 -%}
+    {%- if v >= 2 %}<circle cx="{{ x0 | plus: 3 }}" cy="{{ cy }}" r="0.42"/>{% endif -%}
+    {%- assign v = v | modulo: 2 -%}
+    {%- if v >= 1 %}<circle cx="{{ x0 | plus: 4 }}" cy="{{ cy }}" r="0.42"/>{% endif -%}
+    {%- endif -%}
+    {%- endfor -%}
+    {%- endfor -%}
+  </g>
+  <circle cx="{{ plot.mark[0] | plus: 0.5 }}" cy="{{ plot.mark[1] | plus: 0.5 }}" r="{{ ulam_ring }}" fill="none" stroke="white" stroke-width="{{ ulam_ring | times: 0.75 }}"/>
+  <circle cx="{{ plot.mark[0] | plus: 0.5 }}" cy="{{ plot.mark[1] | plus: 0.5 }}" r="{{ ulam_ring }}" fill="none" stroke="black" stroke-width="{{ ulam_ring | times: 0.35 }}"/>
+  {%- when "digits" -%}
+    {%- assign plot_view = "0 0 1000 800" -%}
+  <line x1="0" y1="{{ plot.mean_y }}" x2="1000" y2="{{ plot.mean_y }}" stroke="black" stroke-width="5" stroke-dasharray="18 14"/>
+  <line x1="0" y1="{{ plot.base }}" x2="1000" y2="{{ plot.base }}" stroke="black" stroke-width="5"/>
+  <g fill="black">
+    {%- for b in plot.bars limit: 10 -%}
+    <rect x="{{ b[0] }}" y="{{ b[1] }}" width="70" height="{{ b[2] }}"/>
+    {%- endfor -%}
+  </g>
+  <g class="{{ ts_plate_text }}" fill="black" text-anchor="middle">
+    {%- for b in plot.bars limit: 10 -%}
+    <text x="{{ b[0] | plus: 35 }}" y="{{ b[1] | minus: 16 }}" font-size="40" font-weight="500" stroke="white" stroke-width="12" paint-order="stroke">{{ b[3] }}</text>
+    <text x="{{ b[0] | plus: 35 }}" y="{{ plot.base | plus: 70 }}" font-size="56" font-weight="800">{{ b[4] }}</text>
+    {%- endfor -%}
+  </g>
+  {%- when "continued_fraction" -%}
+  <g stroke="black" stroke-width="{{ plot.font | times: 0.07 | round: 1 }}" stroke-linecap="round">
+    {%- for b in plot.bars limit: 8 -%}
+    <line x1="{{ b[0] }}" y1="{{ b[2] }}" x2="{{ b[1] }}" y2="{{ b[2] }}"/>
+    {%- endfor -%}
+  </g>
+  <g class="{{ ts_plate_text }}" fill="black" dominant-baseline="central">
+    {%- for r in plot.rows limit: 8 -%}
+    <text x="{{ r[0] }}" y="{{ r[1] }}" text-anchor="end" font-size="{{ plot.font }}" font-weight="800">{{ r[2] }} +</text>
+    {%- endfor -%}
+    {%- for o in plot.ones limit: 8 -%}
+    <text x="{{ o[0] }}" y="{{ o[1] }}" text-anchor="middle" font-size="{{ plot.font }}" font-weight="500">1</text>
+    {%- endfor -%}
+    <text x="{{ plot.dots[0] }}" y="{{ plot.dots[1] }}" text-anchor="start" font-size="{{ plot.font }}" font-weight="800">&#8943;</text>
+  </g>
+  {%- when "factor_tree" -%}
+    {%- assign plot_view = "0 0 1000 800" -%}
+  <g stroke="black" stroke-width="{{ plot.font | times: 0.07 | round: 1 }}" stroke-linecap="round" fill="none">
+    {%- for e in plot.edges limit: 80 -%}
+    <line x1="{{ e[0] }}" y1="{{ e[1] }}" x2="{{ e[2] }}" y2="{{ e[3] }}"/>
+    {%- endfor -%}
+    {%- for n in plot.nodes limit: 80 -%}
+    {%- if n[4] > 0 -%}
+    <circle cx="{{ n[0] }}" cy="{{ n[1] }}" r="{{ n[4] }}"/>
+    {%- endif -%}
+    {%- endfor -%}
+  </g>
+  <g class="{{ ts_plate_text }}" fill="black" text-anchor="middle" dominant-baseline="central">
+    {%- for n in plot.nodes limit: 80 -%}
+    <text x="{{ n[0] }}" y="{{ n[1] }}" font-size="{{ plot.font }}" font-weight="{% if n[4] > 0 %}800{% else %}500{% endif %}">{{ n[2] }}{% if n[3] != blank %}<tspan font-size="{{ plot.font | times: 0.6 | round }}" dy="{{ plot.font | times: -0.4 | round }}">{{ n[3] }}</tspan>{% endif %}</text>
+    {%- endfor -%}
+  </g>
+  {%- endcase -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture plot_caption -%}
+<span class="{{ ts_caption }} text--center{% unless has_plot %} hidden{% endunless %}" data-clamp="1"{% if plot.type == "factor_tree" %} data-tex="{{ plot.tex | escape }}"{% endif %}>{{ plot.caption | escape }}</span>
+{%- endcapture -%}

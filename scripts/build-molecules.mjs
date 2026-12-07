@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Build script for the TRMNL plugin "Molecule of the Day" (run by hand or in CI, never at render time).
 // Reads the curated list, fetches PubChem (3D, else 2D, plus properties) and the Wikipedia summary,
-// runs the checks and writes data/days/MM-DD.json (366 calendar dates, 02-29 included) and data/index.json.
+// runs the checks and writes data/days/MM-DD.json (366 calendar dates, 02-29 included), the family-safe
+// data/days/MM-DD-safe.json (same dates, entries flagged "sensitive" replaced) and data/index.json.
 // Spec: docs/specs/molecule-of-the-day.md
 //
 // Usage: node scripts/build-molecules.mjs [--limit N] [--offline DIR] [--cache DIR] [--list FILE] [--out DIR]
@@ -30,6 +31,12 @@ export const CONFIG = {
   daysPerYear: 366, // calendar-date files 01-01..12-31 incl. 02-29 (day N of the cycle = day N of leapYear)
   leapYear: 2028, // leap year whose day N names the date of cycle day N (keeps the old day-of-year mapping)
   seed: 20261129, // seed of the shuffled cycle (fixed: reproducible)
+  safeSeed: 20261203, // seed of the replacement choice in the family-safe calendar (fixed: reproducible)
+  safeReuseDays: 30, // days; a replacement molecule is not used as replacement again within this distance
+  safeNearDays: 10, // days; a replacement is not a molecule already shown within this distance in the safe calendar
+  // replacements come only from these categories, minus the named toxins (a stand-in for a drug should not be a poison)
+  safeReplacementCategories: ['life', 'food & scent', 'colour', 'atmosphere', 'curiosity'],
+  safeReplacementExclude: ['Tetrodotoxin', 'Batrachotoxin'],
   coordDecimals: 3, // decimals of coordinates in Angstrom
   coordDecimalsSmall: 2, // decimals if the day file is too large
   storyShrinkChars: 800, // characters; story cut if the day file is still too large
@@ -188,6 +195,9 @@ export function checkEntry(entry) {
   if (entry && typeof entry.hook === 'string' && entry.hook.length > CONFIG.maxHookChars) {
     problems.push(`hook longer than ${CONFIG.maxHookChars} characters`);
   }
+  if (entry && 'sensitive' in entry && typeof entry.sensitive !== 'boolean') {
+    problems.push('sensitive must be true or false');
+  }
   return problems;
 }
 
@@ -233,6 +243,63 @@ export function seededShuffle(items, seed) {
 export function assignDays(items, days, seed) {
   const order = seededShuffle(items, seed);
   return Array.from({ length: days }, (unused, d) => order[d % order.length]);
+}
+
+/**
+ * Distance in days between two days of a circular year (the calendar repeats, 12-31 is next to 01-01).
+ * @param {number} a - day index 0..days-1.
+ * @param {number} b - day index 0..days-1.
+ * @param {number} days - days in the circle (366).
+ * @returns {number} days between a and b, 0..days/2.
+ */
+export function circularDayDistance(a, b, days) {
+  const forward = (((a - b) % days) + days) % days;
+  return Math.min(forward, days - forward);
+}
+
+/**
+ * Family-safe calendar: every day whose item is flagged sensitive (item.entry.sensitive === true) gets a
+ * replacement from the non-sensitive items (optionally only those passing `allow`, e.g. harmless categories); all
+ * other days keep their item (same day mapping).
+ * Days are filled in calendar order; for each a seeded shuffle of the non-sensitive items is tried in turn and the
+ * first one is taken that (a) was not used as a replacement within `reuseDays` days and (b) is not shown on any other
+ * day within `nearDays` days of the safe calendar (distances on the circular year). If no item meets both, (a) is
+ * dropped; if still none, (b) is dropped too (only possible with a very short list).
+ * @param {Array} schedule - items of days 1..n (element d-1 = day d), each { entry, ... }.
+ * @param {{seed: number, reuseDays: number, nearDays: number, allow?: Function}} options - seed, distances in days,
+ *   and an optional filter (entry => boolean) on the replacement pool; default: every non-sensitive item.
+ * @returns {Array} items of days 1..n with no sensitive item; same length as `schedule`.
+ * @throws {Error} if a sensitive day exists but no item is non-sensitive.
+ */
+export function buildSafeSchedule(schedule, { seed, reuseDays, nearDays, allow = () => true }) {
+  const days = schedule.length;
+  const isSensitive = (item) => Boolean(item && item.entry && item.entry.sensitive === true);
+  const pool = [];
+  schedule.forEach((item) => {
+    if (!isSensitive(item) && allow(item.entry) && !pool.includes(item)) {
+      pool.push(item);
+    }
+  });
+  const safe = schedule.map((item) => (isSensitive(item) ? null : item));
+  if (safe.includes(null) && pool.length === 0) {
+    throw new Error('no non-sensitive molecule to replace a sensitive day with');
+  }
+  const random = seededRandom(seed);
+  const replacedOn = []; // [day index, item] of the replacements made so far
+  for (let d = 0; d < days; d += 1) {
+    if (safe[d] !== null) {
+      continue;
+    }
+    const order = seededShuffle(pool, Math.floor(random() * 4294967296));
+    const reusedNearby = (item) => replacedOn.some(([day, used]) => used === item && circularDayDistance(day, d, days) < reuseDays);
+    const shownNearby = (item) => safe.some((other, day) => other === item && day !== d && circularDayDistance(day, d, days) <= nearDays);
+    const choice = order.find((item) => !reusedNearby(item) && !shownNearby(item))
+      || order.find((item) => !shownNearby(item))
+      || order[0];
+    safe[d] = choice;
+    replacedOn.push([d, choice]);
+  }
+  return safe;
 }
 
 /**
@@ -504,16 +571,23 @@ export async function build(options) {
   const schedule = assignDays(good, CONFIG.daysPerYear, CONFIG.seed);
   const daysDir = path.join(options.outDir, 'days');
   fs.mkdirSync(daysDir, { recursive: true });
+  const safeSchedule = buildSafeSchedule(schedule, { seed: CONFIG.safeSeed, reuseDays: CONFIG.safeReuseDays, nearDays: CONFIG.safeNearDays,
+    allow: (entry) => CONFIG.safeReplacementCategories.includes(entry.category)
+      && !CONFIG.safeReplacementExclude.includes(entry.name) });
   const files = schedule.map((item, d) => {
     const date = monthDayOfLeapDay(d + 1);
-    return { date, text: withDate(item.text, date) };
+    return { date, name: `${date}.json`, text: withDate(item.text, date) };
+  });
+  safeSchedule.forEach((item, d) => {
+    const date = monthDayOfLeapDay(d + 1);
+    files.push({ date, name: `${date}-safe.json`, text: withDate(item.text, date) });
   });
   const tooLarge = files.filter((file) => Buffer.byteLength(file.text, 'utf8') > CONFIG.maxDayFileBytes);
   if (tooLarge.length > 0) {
-    return { ok: false, errors: tooLarge.map((file) => `${file.date}: day file larger than ${CONFIG.maxDayFileBytes} bytes`), count: 0 };
+    return { ok: false, errors: tooLarge.map((file) => `${file.name}: day file larger than ${CONFIG.maxDayFileBytes} bytes`), count: 0 };
   }
   files.forEach((file) => {
-    fs.writeFileSync(path.join(daysDir, `${file.date}.json`), file.text + '\n');
+    fs.writeFileSync(path.join(daysDir, file.name), file.text + '\n');
   });
   const index = { count: good.length, days: CONFIG.daysPerYear, built: new Date().toISOString().slice(0, 10) };
   fs.writeFileSync(path.join(options.outDir, 'index.json'), JSON.stringify(index) + '\n');
@@ -554,7 +628,7 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  console.log(`built ${result.count} molecules into ${CONFIG.daysPerYear} day files in ${options.outDir}`);
+  console.log(`built ${result.count} molecules into ${CONFIG.daysPerYear} day files and ${CONFIG.daysPerYear} family-safe day files in ${options.outDir}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

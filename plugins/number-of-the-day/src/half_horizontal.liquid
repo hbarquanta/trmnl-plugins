@@ -1,18 +1,19 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). Template A shelf: the plot (3 of 12 columns, when there is one) | kicker,
+  Half horizontal (800x240 OG, 1040x390 X, 780x520 X portrait). Template A shelf: the plot (4 of 12 columns, 5
+  in portrait, when there is one) | kicker,
   the number fitted, name. No hook, story, facts or credit below full.
 {%- endcomment -%}
-<div class="layout layout--row layout--stretch-x typeface">
-  <div class="grid gap--large w--full{% unless has_num %} hidden{% endunless %}">
-    <div class="col--span-3 flex flex--center-x flex--center-y{% unless has_plot %} hidden{% endunless %}">
+<div class="layout layout--row layout--stretch-x {{ series_typeface }}">
+  <div class="grid grid--cols-12 gap--large w--full{% unless has_num %} hidden{% endunless %}">
+    <div class="{% if has_plot %}col--span-4 portrait:col--span-5 {% endif %}flex flex--center-x flex--center-y{% unless has_plot %} hidden{% endunless %}">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ plot_view }}" class="w--full h--[88cqh]">{{ plot_body }}</svg>
     </div>
-    <div class="{% if has_plot %}col--span-9{% else %}col--span-12{% endif %} flex flex--col flex--left flex--center-y gap--small">
+    <div class="{% if has_plot %}col--span-8 portrait:col--span-7{% else %}col--span-12{% endif %} flex flex--col flex--left flex--center-y gap--small">
       <span class="{{ ts_kicker }}{% if num_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ num_kicker }}</span>
       <div class="flex flex--left flex--center-y w--full h--[40cqh]">
         <span data-tex="{{ value_tex | escape }}" data-tex-fit="0.8">{{ num_fallback }}</span>
       </div>
-      <span class="{{ ts_name }}" data-clamp="1">{{ name | escape }}</span>
+      <span class="{{ ts_name }}" data-clamp="1" data-clamp-portrait="2">{{ name | escape }}</span>
     </div>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">

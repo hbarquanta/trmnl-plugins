@@ -1,19 +1,20 @@
 {%- comment -%}
-  Half horizontal (800x240 OG, 1040x390 X). Template A shelf: the shell diagram (3 of 12 columns) | kicker, name and
-  symbol line, left-aligned (6 columns) | the mini periodic table (3 columns). No hook, story, facts or panel below
+  Half horizontal (800x240 OG, 1040x390 X, 780x520 X portrait). Template A shelf: the shell diagram (3 of 12
+  columns) | kicker, name and symbol line, left-aligned (6 columns) | the mini periodic table (3 columns). In
+  portrait the narrower shelf drops the table: shell 5 columns, text 7. No hook, story, facts or panel below
   full.
 {%- endcomment -%}
-<div class="layout layout--row layout--stretch-x typeface">
-  <div class="grid gap--large w--full{% unless has_atom %} hidden{% endunless %}">
-    <div class="col--span-3 flex flex--center-x flex--center-y">
+<div class="layout layout--row layout--stretch-x {{ series_typeface }}">
+  <div class="grid grid--cols-12 gap--large w--full{% unless has_atom %} hidden{% endunless %}">
+    <div class="col--span-3 portrait:col--span-5 flex flex--center-x flex--center-y">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1080 1080" class="w--full h--[88cqh]">{{ shell_body }}</svg>
     </div>
-    <div class="col--span-6 flex flex--col flex--left flex--center-y gap">
+    <div class="col--span-6 portrait:col--span-7 flex flex--col flex--left flex--center-y gap">
       <span class="{{ ts_kicker }}{% if kicker == blank %} hidden{% endif %}" data-clamp="1">{{ kicker | escape }}</span>
       <span class="{{ ts_name_hero }}" data-clamp="1">{{ name | escape }}</span>
       <span class="{{ ts_symbol }}" data-clamp="1">{{ atom_symbol_line }}</span>
     </div>
-    <div class="col--span-3 flex flex--center-x flex--center-y">
+    <div class="col--span-3 portrait:hidden flex flex--center-x flex--center-y">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 182 97" class="w--full">{{ table_body }}</svg>
     </div>
   </div>

@@ -1,7 +1,7 @@
 {%- comment -%}
-  Quadrant (400x240 OG, 520x390 X). Template B: the equation only, fitted into the whole cell; no other text.
+  Quadrant (400x240 OG, 520x390 X, 390x520 X portrait; one fitted box, so it reflows by itself). Template B: the equation only, fitted into the whole cell; no other text.
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x typeface">
+<div class="layout layout--col layout--center-y layout--stretch-x {{ series_typeface }}">
   <div class="flex flex--center-x flex--center-y w--full h--[88cqh]{% unless has_eq %} hidden{% endunless %}">
     <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.4">{{ tex_plain }}</span>
   </div>

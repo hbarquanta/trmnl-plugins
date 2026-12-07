@@ -1,0 +1,459 @@
+{%- comment -%}
+  Shared by all four sizes (TRMNL prepends it to each size's markup). Atom of the Day, science series Template A
+  "Plate" (panel 3, D-07; spec docs/specs/atom-of-the-day.md, sections 7 and 7.1): the plate on the left (the shell
+  diagram, the mini periodic table under it), the text column on the right: kicker, name (the hero text), symbol
+  line, configuration (KaTeX), hook, the anniversary line, story, divider, fact rows, the hourly panel, credit.
+  The series core (house font, KaTeX, icon, title bar, empty state, credit, type scale ts_*) is the marked block
+  below, copied from snippets/series-core.liquid by scripts/sync-series.mjs: never edit it here.
+
+  Variables (from src/transform.js): ok, z, symbol, name, mass (text, u), kicker, config_tex, predicted, shells,
+  plate {rings [[radius, electrons]], dots [[x, y]], nucleus}, hook, story, facts [{label, value}],
+  anniversary_line, panel, credit, message. The plate is in a 1000 x 1000 box, centre (500, 500), y down.
+  panel is null or one of:
+  - { type: "orbital", label ("3d, m = 0"), size (cells per side), extent_pm, rows, caption }: rows = one base-16
+    string per row, one character per cell, 0 = no density, f = the maximum.
+  - { type: "trend", label, unit, y_min, y_max (texts), points [[x, y]], mark [x, y] or null, value (text or null),
+    axis_label, caption }: one PubChem property across the table, x = (Z - 1) / 117 * 1000, y = 0..1000 (y up).
+  Provides:
+  - has_atom: the transform returned an element; has_panel / panel_kind: the hourly panel.
+  - shell_body: the shell diagram, SVG children for viewBox "-40 -40 1080 1080": the rings, the electrons as dots
+    (black, with a white halo so they stand off the ring), the nucleus as a black disc with Z in white. Black and
+    white only; on 1-bit the rings are drawn 1.6 times thicker and the dots 1.35 times larger (group "hidden 1bit:block") so the threshold
+    keeps them whole at the small sizes.
+  - table_body: the 18-column periodic table, SVG children for viewBox "0 0 180 95", one 10-unit cell pitch;
+    La-Yb and Ac-No in two rows under the main table (columns 3-16), Lu and Lr in group 3 (spec 7.1). The
+    element's cell is black, the cells of its block are mid grey, the others light grey (4-bit). On 1-bit (group
+    "hidden 1bit:block"), where a threshold would lose the greys: the others as small dots, the block cells as
+    outlined squares, the element solid black.
+  - orbital_body: the orbital grid, SVG children for viewBox "0 0 size size", one unit per cell; 4-bit: the
+    16 greys (f = black); 1-bit: shade 8 and up black, 4-7 a checkerboard, below 4 white.
+  - trend_body: the trend, SVG children for viewBox "-170 -30 1190 170": the points squeezed to a 1000 x 110 strip
+    (y down = 110 - 0.11 y), a base line under it, the curve as a thin polyline with small dots, the element's point
+    in a ring with its symbol beside it (right of it, left of it near the right end), y_max and y_min left of the
+    strip. Black only. trend_caption: "O 3.44 &middot; <the transform's caption>" (the value only when known).
+  - atom_symbol_line: "O &middot; Z = 8 &middot; 15.999 u". atom_config_html: the configuration with HTML
+    superscripts, the fallback until (or if not) KaTeX renders (replaces with a quoted brace only in assign tags,
+    L-11). atom_orbital_caption: "2p, m = 0 &middot; hydrogen-like model".
+  SVG fill and stroke attributes are the one sanctioned use of colour values. SVG text groups carry ts_plate_text
+  ("title") only for the house font; size and weight are set on each <text>.
+  Divs are never opened inside if/else; branches only switch classes or wrap SVG elements and spans.
+  L-10: pure ASCII (entities for special characters).
+{%- endcomment -%}
+{%- assign series_kind = "atom" -%}
+{%- assign series_name = "Atom of the Day" -%}
+{%- assign series_noun = "atom" -%}
+{%- comment -%} SERIES-CORE START {%- endcomment -%}
+{%- comment -%}
+  Series core: edit snippets/series-core.liquid, then run node scripts/sync-series.mjs (never edit it here).
+  Before this block the plugin assigns: series_kind ("molecule" | "equation" | "number" | "atom"),
+  series_name ("Molecule of the Day") and series_noun ("molecule").
+  It provides:
+  - the house font (D-04) between the HOUSE-FONT START and END markers: the @font-face block and
+    series_typeface = "typeface" (the framework class that switches to it; every layout and the title bar carry
+    class="... {{ series_typeface }}"). sync-series.mjs also writes src/shared.public.liquid, identical except
+    that this block is cut out: the store copies (D-07) then use TRMNL's own font (series_typeface empty);
+  - one KaTeX 0.19.1 loader with the fit step (below);
+  - series_today: local date "1 December" (UTC timestamp plus the user's offset, R-113);
+  - series_icon_svg: the 24 x 24 icon, a hexagon frame (stroke 2) with one glyph per kind (stroke 1.5-1.6),
+    paths only (no <text>, which would depend on the renderer's fonts);
+  - series_title_bar: the whole title_bar (icon, series_name, series_today); every size outputs it;
+  - series_empty / series_empty_small: the no-data state ("No molecule today", the transform's message when
+    it says more, "Tries again at the next refresh"); small = quadrant, icon and title only. Each size puts it
+    in its own centred wrapper that is hidden when there is content;
+  - series_credit: the credit line (the transform's credit), hidden when empty;
+  - the type scale ts_* (one row per text slot; scripts/lint-markup.mjs allows only these combinations of
+    title / label / description / value / font classes in series plugins, and grey text only with
+    1bit:text--black). Use them as class="{{ ts_hook }}" plus layout classes.
+
+  Type scale (OG, then lg: for the TRMNL X; 1bit: for the 1-bit OG):
+  - ts_name_hero: the name when it is the hero (Molecule, Atom), clamp 2.
+  - ts_name: the name when something else is the hero (Equation, Number), clamp 1-2.
+  - ts_name_small: the name in the quadrant and the small Equation views.
+  - ts_kicker: the category, Sentence case, at most 3 words.
+  - ts_symbol: the formal object (formula, factorisation), KaTeX via data-tex.
+  - ts_hook: our one-liner, bold on both screens (description--xlarge alone is weight 500, lighter than
+    description--large at 700, so the weight is pinned).
+  - ts_story: the sourced text, regular on 4-bit; bold on 1-bit, where weight 400 at this size breaks up.
+  - ts_fact_label / ts_fact_value: one fact row (label left, value right).
+  - ts_symbol_big / ts_meaning_big: the Equation symbol table when it fills the plate cell (no plot).
+  - ts_caption: credit and plate captions, the only grey text, black on 1-bit.
+  - ts_plate_text: SVG text inside a plate (font family only; size and weight are set on each <text>).
+
+  KaTeX: an element with data-tex is rendered inline; data-tex-mode="mathrm" wraps the TeX in \mathrm{...}
+  (chemical formulas). With data-tex-fit it is rendered in display style and then fitted to both sides of
+  its parent box (which carries a fixed size): the font starts at data-tex-fit times the box height and
+  shrinks until the equation fits. A system written on one line with \quad between its parts is also tried
+  stacked (gathered) and wins when that gives at least 15 % larger type. The fit runs again when the fonts
+  have loaded. Without KaTeX the fallback text stays (and is fitted the same way).
+  L-10: this block is pure ASCII (entities for special characters). L-11: no quoted closing brace inside an
+  output tag; such replaces go into assign tags.
+{%- endcomment -%}
+{%- assign series_typeface = "" -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script>
+  // Render every [data-tex] element as KaTeX, then fit every [data-tex-fit] element into its box.
+  (function () {
+    var MIN_FONT_PX = 6; // smallest font size the fit may set (px)
+    var FIT_MARGIN = 0.96; // fraction of the box the equation may fill
+    var STACK_GAIN = 1.15; // the stacked form must give at least this much larger type to win
+
+    // The TeX of an element, wrapped in \mathrm{...} when data-tex-mode="mathrm" (upright chemistry).
+    function texOf(el) {
+      var tex = el.getAttribute('data-tex');
+      if (tex && el.getAttribute('data-tex-mode') === 'mathrm') tex = '\\mathrm{' + tex + '}';
+      return tex;
+    }
+
+    // Render one TeX string into el; strict mode throws on a parse error (the caller keeps what it had).
+    function put(el, tex, display, strict) {
+      el.innerHTML = katex.renderToString(tex, { throwOnError: strict, output: 'html', displayMode: display });
+      // Display mode puts a 1em margin around a block; inside the fitted box it is a tight inline block.
+      var block = el.querySelector('.katex-display');
+      if (block) block.style.margin = '0';
+      var html = el.querySelector('.katex-display .katex-html');
+      if (html) html.style.display = 'inline-block';
+    }
+
+    // A system written on one line with \quad between its parts, stacked one part per row (or null).
+    function stacked(tex) {
+      if (tex.indexOf('\\quad') < 0) return null;
+      var parts = tex.split(/,?\s*\\quad\s*/).filter(function (p) { return p.trim() !== ''; });
+      if (parts.length < 2) return null;
+      return '\\begin{gathered}' + parts.join('\\\\') + '\\end{gathered}';
+    }
+
+    function renderTex() {
+      if (!window.katex) return;
+      var nodes = document.querySelectorAll('[data-tex]');
+      for (var i = 0; i < nodes.length; i++) {
+        var tex = texOf(nodes[i]);
+        if (!tex) continue;
+        try {
+          put(nodes[i], tex, nodes[i].hasAttribute('data-tex-fit'), false);
+        } catch (e) { /* keep the fallback */ }
+      }
+    }
+
+    // Shrink el until its content fits the parent box (width and height, layout px); returns the font size.
+    function fitSize(el) {
+      var box = el.parentNode;
+      var boxW = box.clientWidth;
+      var boxH = box.clientHeight;
+      if (!boxW || !boxH) return 0;
+      var inner = el.querySelector('.katex-html') || el;
+      var start = parseFloat(el.getAttribute('data-tex-fit')) || 0.4;
+      var size = boxH * start;
+      el.style.fontSize = size + 'px';
+      for (var step = 0; step < 4; step++) {
+        var w = inner.offsetWidth;
+        var h = inner.offsetHeight;
+        if (!w || !h) return size;
+        var scale = Math.min(FIT_MARGIN * boxW / w, FIT_MARGIN * boxH / h);
+        if (scale >= 1) return size;
+        size = Math.max(MIN_FONT_PX, Math.floor(size * scale * 10) / 10);
+        el.style.fontSize = size + 'px';
+        if (size === MIN_FONT_PX) return size;
+      }
+      return size;
+    }
+
+    // Fit the one-line form; when it gets small (narrow box), try the stacked form and keep the larger type.
+    function fitOne(el) {
+      var tex = texOf(el);
+      var alt = window.katex && tex ? stacked(tex) : null;
+      if (!alt) {
+        fitSize(el);
+        return;
+      }
+      try { put(el, tex, true, false); } catch (e) { return; }
+      var lineSize = fitSize(el);
+      try { put(el, alt, true, true); } catch (e) { put(el, tex, true, false); fitSize(el); return; }
+      var stackSize = fitSize(el);
+      if (stackSize < lineSize * STACK_GAIN) {
+        put(el, tex, true, false);
+        fitSize(el);
+      }
+    }
+
+    function fitAll() {
+      var nodes = document.querySelectorAll('[data-tex-fit]');
+      for (var i = 0; i < nodes.length; i++) fitOne(nodes[i]);
+    }
+
+    function start() {
+      renderTex();
+      fitAll();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  })();
+</script>
+{%- assign ts_name_hero = "title title--xlarge lg:title--xxlarge" -%}
+{%- assign ts_name = "title title--large lg:title--xxlarge" -%}
+{%- assign ts_name_small = "title title--base lg:title--xlarge" -%}
+{%- assign ts_kicker = "label label--small label--underline lg:label--large" -%}
+{%- assign ts_symbol = "title title--base lg:title--xlarge" -%}
+{%- assign ts_hook = "description description--large lg:description--xxlarge font--bold" -%}
+{%- assign ts_story = "description lg:description--xlarge font--regular lg:font--regular 1bit:font--bold" -%}
+{%- assign ts_fact_label = "label label--small lg:label--base" -%}
+{%- assign ts_fact_value = "title title--small lg:title--base font--bold" -%}
+{%- assign ts_symbol_big = "title title--base lg:title--xlarge" -%}
+{%- assign ts_meaning_big = "title title--small lg:title--large font--bold" -%}
+{%- assign ts_caption = "label label--small lg:label--base text--gray-30 1bit:text--black" -%}
+{%- assign ts_plate_text = "title" -%}
+{%- capture series_glyph -%}
+  {%- case series_kind -%}
+    {%- when "molecule" -%}<circle cx="12" cy="12" r="4.2" stroke-width="1.6"/>
+    {%- when "equation" -%}<path d="M14.6 7.7c-.4-1.1-2-1.1-2.3.3l-1.6 8c-.3 1.4-1.9 1.4-2.3.3" stroke-width="1.6"/>
+    {%- when "number" -%}<path d="M10.75 13.25h2.5v-2.5h-5v5h7.5v-7.5" stroke-width="1.5"/>
+    {%- when "atom" -%}<path d="M6.6 12a5.4 2.3 0 1 0 10.8 0a5.4 2.3 0 1 0 -10.8 0" transform="rotate(-30 12 12)" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="black" stroke="none"/>
+  {%- endcase -%}
+{%- endcapture -%}
+{%- capture series_icon_svg -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/>{{ series_glyph }}</svg>
+{%- endcapture -%}
+{%- assign series_icon_b64 = series_icon_svg | base64_encode -%}
+{%- assign series_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%-d %B" -%}
+{%- capture series_title_bar -%}
+<div class="title_bar {{ series_typeface }}">
+  <img class="image image-stroke image--adaptive" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+  <span class="title">{{ series_name }}</span>
+  <span class="instance">{{ series_today }}</span>
+</div>
+{%- endcapture -%}
+{%- capture series_empty_title -%}No {{ series_noun }} today{%- endcapture -%}
+{%- assign series_empty_message = message | default: "" | strip -%}
+{%- if series_empty_message == series_empty_title -%}
+  {%- assign series_empty_message = "" -%}
+{%- endif -%}
+{%- capture series_empty -%}
+<img class="image image--adaptive w--[48px] h--[48px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--base lg:title--large text--center">{{ series_empty_title }}</span>
+<span class="description lg:description--large 1bit:font--bold text--center{% if series_empty_message == blank %} hidden{% endif %}" data-clamp="2">{{ series_empty_message | escape }}</span>
+<span class="label label--small lg:label--base">Tries again at the next refresh</span>
+{%- endcapture -%}
+{%- capture series_empty_small -%}
+<img class="image image--adaptive w--[40px] h--[40px]" src="data:image/svg+xml;base64,{{ series_icon_b64 }}" alt="">
+<span class="title title--small lg:title--base text--center">{{ series_empty_title }}</span>
+{%- endcapture -%}
+{%- capture series_credit -%}
+<span class="label label--small text--gray-30 1bit:text--black{% if credit == blank %} hidden{% endif %}" data-clamp="1">{{ credit }}</span>
+{%- endcapture -%}
+{%- comment -%} SERIES-CORE END {%- endcomment -%}
+{%- assign has_atom = false -%}
+{%- if ok == true and name != blank and symbol != blank and z -%}
+  {%- assign has_atom = true -%}
+{%- endif -%}
+{%- assign panel_kind = "" -%}
+{%- if has_atom and panel and panel.type != blank -%}
+  {%- assign panel_kind = panel.type -%}
+{%- endif -%}
+{%- assign has_panel = false -%}
+{%- if panel_kind == "orbital" or panel_kind == "trend" -%}
+  {%- assign has_panel = true -%}
+{%- endif -%}
+{%- assign greys = "#000000,#111111,#222222,#333333,#444444,#555555,#666666,#777777,#888888,#999999,#aaaaaa,#bbbbbb,#cccccc,#dddddd,#eeeeee,#ffffff" | split: "," -%}
+{%- assign hex_digits = "0123456789abcdef" -%}
+{%- capture atom_symbol_line -%}{{ symbol | escape }} &middot; Z = {{ z }}{% if mass != blank %} &middot; {{ mass | escape }} u{% endif %}{%- endcapture -%}
+{%- assign atom_config_html = config_tex | replace: "\mathrm{", "" | replace: "}]", "]" | replace: "^{", "<sup>" | replace: "}", "</sup>" | replace: "\,", " " -%}
+{%- capture atom_orbital_caption -%}{{ panel.label | escape }} &middot; hydrogen-like model{%- endcapture -%}
+
+{%- comment -%} Shell diagram. {%- endcomment -%}
+{%- assign ring_count = plate.rings.size | default: 0 -%}
+{%- assign dot_r = 13 -%}
+{%- if ring_count <= 2 -%}{%- assign dot_r = 26 -%}
+{%- elsif ring_count == 3 -%}{%- assign dot_r = 22 -%}
+{%- elsif ring_count == 4 -%}{%- assign dot_r = 18 -%}
+{%- elsif ring_count == 5 -%}{%- assign dot_r = 15 -%}
+{%- endif -%}
+{%- assign ring_w = 7 -%}
+{%- if ring_count > 4 -%}{%- assign ring_w = 5 -%}{%- endif -%}
+{%- assign nucleus_r = plate.nucleus | default: 120 -%}
+{%- assign z_text = z | append: "" -%}
+{%- assign z_font = nucleus_r | times: 1.05 | round -%}
+{%- if z_text.size > 2 -%}{%- assign z_font = nucleus_r | times: 0.8 | round -%}{%- endif -%}
+{%- capture shell_body -%}
+  {%- if has_atom -%}
+  <g class="1bit:hidden" fill="none" stroke="black" stroke-width="{{ ring_w }}">
+    {%- for r in plate.rings limit: 8 -%}
+    <circle cx="500" cy="500" r="{{ r[0] }}"/>
+    {%- endfor -%}
+  </g>
+  <g class="hidden 1bit:block" fill="none" stroke="black" stroke-width="{{ ring_w | times: 1.6 | round }}">
+    {%- for r in plate.rings limit: 8 -%}
+    <circle cx="500" cy="500" r="{{ r[0] }}"/>
+    {%- endfor -%}
+  </g>
+  <g class="1bit:hidden" fill="black" stroke="white" stroke-width="{{ dot_r | times: 0.7 | round }}" paint-order="stroke">
+    {%- for d in plate.dots limit: 120 -%}
+    <circle cx="{{ d[0] }}" cy="{{ d[1] }}" r="{{ dot_r }}"/>
+    {%- endfor -%}
+  </g>
+  {%- assign dot_r1 = dot_r | times: 1.35 | round -%}
+  <g class="hidden 1bit:block" fill="black" stroke="white" stroke-width="{{ dot_r | times: 0.6 | round }}" paint-order="stroke">
+    {%- for d in plate.dots limit: 120 -%}
+    <circle cx="{{ d[0] }}" cy="{{ d[1] }}" r="{{ dot_r1 }}"/>
+    {%- endfor -%}
+  </g>
+  <circle cx="500" cy="500" r="{{ nucleus_r }}" fill="black"/>
+  <g class="{{ ts_plate_text }}" fill="white" text-anchor="middle" dominant-baseline="central">
+    <text x="500" y="504" font-size="{{ z_font }}" font-weight="800">{{ z }}</text>
+  </g>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} Mini periodic table: cell position and block of every Z, then the element's block. {%- endcomment -%}
+{%- capture table_cells -%}
+  {%- for e in (1..118) -%}
+    {%- assign row = 0 -%}
+    {%- assign col = 0 -%}
+    {%- assign blk = "p" -%}
+    {%- if e <= 2 -%}
+      {%- assign row = 0 -%}
+      {%- assign col = 1 -%}
+      {%- if e == 2 -%}{%- assign col = 18 -%}{%- endif -%}
+    {%- elsif e <= 18 -%}
+      {%- assign row = 1 -%}
+      {%- assign start = 3 -%}
+      {%- if e > 10 -%}{%- assign row = 2 -%}{%- assign start = 11 -%}{%- endif -%}
+      {%- assign off = e | minus: start -%}
+      {%- if off < 2 -%}{%- assign col = off | plus: 1 -%}{%- else -%}{%- assign col = off | plus: 11 -%}{%- endif -%}
+    {%- elsif e <= 54 -%}
+      {%- assign row = 3 -%}
+      {%- assign start = 19 -%}
+      {%- if e > 36 -%}{%- assign row = 4 -%}{%- assign start = 37 -%}{%- endif -%}
+      {%- assign col = e | minus: start | plus: 1 -%}
+    {%- else -%}
+      {%- assign row = 5 -%}
+      {%- assign start = 55 -%}
+      {%- if e > 86 -%}{%- assign row = 6 -%}{%- assign start = 87 -%}{%- endif -%}
+      {%- assign off = e | minus: start -%}
+      {%- if off < 2 -%}
+        {%- assign col = off | plus: 1 -%}
+      {%- elsif off <= 15 -%}
+        {%- assign col = off | plus: 1 -%}
+        {%- assign row = row | plus: 2 -%}
+        {%- assign blk = "f" -%}
+      {%- else -%}
+        {%- assign col = off | minus: 13 -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if blk != "f" -%}
+      {%- if col <= 2 or e == 2 -%}{%- assign blk = "s" -%}{%- elsif col <= 12 -%}{%- assign blk = "d" -%}{%- endif -%}
+    {%- endif -%}
+    {%- assign cx = col | minus: 1 | times: 10 -%}
+    {%- assign cy = row | times: 10 -%}
+    {%- if row >= 7 -%}{%- assign cy = cy | plus: 5 -%}{%- endif -%}
+    {{ cx }},{{ cy }},{{ blk }};
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign table_list = table_cells | strip | split: ";" -%}
+{%- assign own_index = z | minus: 1 | at_least: 0 | at_most: 117 -%}
+{%- assign own_cell = table_list[own_index] | split: "," -%}
+{%- assign own_block = own_cell[2] -%}
+{%- capture table_body -%}
+  {%- if has_atom -%}
+  <g class="1bit:hidden" stroke="none">
+    {%- for c in table_list limit: 118 -%}
+    {%- assign p = c | split: "," -%}
+    {%- if forloop.index == z -%}
+    <rect x="{{ p[0] }}" y="{{ p[1] }}" width="9" height="9" rx="1" fill="#000000"/>
+    {%- elsif p[2] == own_block -%}
+    <rect x="{{ p[0] }}" y="{{ p[1] }}" width="9" height="9" rx="1" fill="#999999"/>
+    {%- else -%}
+    <rect x="{{ p[0] }}" y="{{ p[1] }}" width="9" height="9" rx="1" fill="#dddddd"/>
+    {%- endif -%}
+    {%- endfor -%}
+  </g>
+  <g class="hidden 1bit:block" fill="#000000">
+    {%- for c in table_list limit: 118 -%}
+    {%- assign p = c | split: "," -%}
+    {%- if forloop.index == z -%}
+    <rect x="{{ p[0] }}" y="{{ p[1] }}" width="9" height="9" rx="1"/>
+    {%- elsif p[2] == own_block -%}
+    <rect x="{{ p[0] | plus: 0.7 }}" y="{{ p[1] | plus: 0.7 }}" width="7.6" height="7.6" rx="1" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    {%- else -%}
+    <rect x="{{ p[0] | plus: 3 }}" y="{{ p[1] | plus: 3 }}" width="3" height="3"/>
+    {%- endif -%}
+    {%- endfor -%}
+  </g>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} Orbital panel: one rect per cell with density (shade above 0). {%- endcomment -%}
+{%- assign orbital_size = panel.size | default: 40 -%}
+{%- capture orbital_body -%}
+  {%- if panel_kind == "orbital" -%}
+  <g class="1bit:hidden" stroke="none">
+    {%- for row in panel.rows limit: 40 -%}
+    {%- assign y = forloop.index0 -%}
+    {%- assign chars = row | split: "" -%}
+    {%- for c in chars limit: 40 -%}
+    {%- if c != "0" -%}
+    {%- assign v = hex_digits | split: c | first | size -%}
+    {%- assign g = 15 | minus: v -%}
+    <rect x="{{ forloop.index0 }}" y="{{ y }}" width="1.04" height="1.04" fill="{{ greys[g] }}"/>
+    {%- endif -%}
+    {%- endfor -%}
+    {%- endfor -%}
+  </g>
+  <g class="hidden 1bit:block" stroke="none" fill="#000000">
+    {%- for row in panel.rows limit: 40 -%}
+    {%- assign y = forloop.index0 -%}
+    {%- assign chars = row | split: "" -%}
+    {%- for c in chars limit: 40 -%}
+    {%- if c != "0" -%}
+    {%- assign v = hex_digits | split: c | first | size -%}
+    {%- assign parity = forloop.index0 | plus: y | modulo: 2 -%}
+    {%- assign ink = false -%}
+    {%- if v >= 8 -%}{%- assign ink = true -%}{%- elsif v >= 4 and parity == 0 -%}{%- assign ink = true -%}{%- endif -%}
+    {%- if ink -%}
+    <rect x="{{ forloop.index0 }}" y="{{ y }}" width="1.04" height="1.04"/>
+    {%- endif -%}
+    {%- endif -%}
+    {%- endfor -%}
+    {%- endfor -%}
+  </g>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} Trend panel: the curve in a 1000 x 110 strip, the element ringed and labelled. {%- endcomment -%}
+{%- capture trend_body -%}
+  {%- if panel_kind == "trend" -%}
+  {%- capture trend_path -%}{%- for p in panel.points limit: 118 -%}{{ p[0] }},{{ p[1] | times: -0.11 | plus: 110 | round: 1 }} {% endfor -%}{%- endcapture -%}
+  <line x1="0" y1="124" x2="1000" y2="124" stroke="black" stroke-width="3"/>
+  <polyline points="{{ trend_path | strip }}" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="black">
+    {%- for p in panel.points limit: 118 -%}
+    <circle cx="{{ p[0] }}" cy="{{ p[1] | times: -0.11 | plus: 110 | round: 1 }}" r="6"/>
+    {%- endfor -%}
+  </g>
+  <g class="{{ ts_plate_text }}" fill="black" text-anchor="end" dominant-baseline="central">
+    <text x="-24" y="0" font-size="40" font-weight="700">{{ panel.y_max | escape }}</text>
+    <text x="-24" y="110" font-size="40" font-weight="700">{{ panel.y_min | escape }}</text>
+  </g>
+  {%- if panel.mark -%}
+  {%- assign mark_y = panel.mark[1] | times: -0.11 | plus: 110 | round: 1 -%}
+  {%- assign label_x = panel.mark[0] | plus: 34 -%}
+  {%- assign label_anchor = "start" -%}
+  {%- if panel.mark[0] > 900 -%}
+    {%- assign label_x = panel.mark[0] | minus: 34 -%}
+    {%- assign label_anchor = "end" -%}
+  {%- endif -%}
+  <circle cx="{{ panel.mark[0] }}" cy="{{ mark_y }}" r="20" fill="white" stroke="black" stroke-width="7"/>
+  <circle cx="{{ panel.mark[0] }}" cy="{{ mark_y }}" r="7" fill="black"/>
+  <g class="{{ ts_plate_text }}" fill="black" text-anchor="{{ label_anchor }}" dominant-baseline="central" stroke="white" stroke-width="10" paint-order="stroke">
+    <text x="{{ label_x }}" y="{{ mark_y }}" font-size="56" font-weight="800">{{ symbol | escape }}</text>
+  </g>
+  {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture trend_caption -%}{% if panel.value != blank %}{{ symbol | escape }} {{ panel.value | escape }} &middot; {% endif %}{{ panel.caption | escape }}{%- endcapture -%}

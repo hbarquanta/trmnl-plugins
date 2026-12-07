@@ -1,17 +1,19 @@
 {%- comment -%}
-  Half vertical (400x480 OG, 520x780 X). Template A poster: the plot across the top (46cqh, when there is one),
-  then a centred stack of kicker, the number fitted (larger without a plot) and the name.
+  Half vertical (400x480 OG, 520x780 X, 390x1040 X portrait). Template A poster: the plot across the top (46cqh,
+  36cqh in portrait, when there is one), then a centred stack of kicker, the number fitted (larger without a plot)
+  and the name, and in portrait the hook under them.
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x typeface">
+<div class="layout layout--col layout--center-y layout--stretch-x {{ series_typeface }}">
   <div class="flex flex--col flex--center-x gap w--full{% unless has_num %} hidden{% endunless %}">
     <div class="flex flex--center-x w--full{% unless has_plot %} hidden{% endunless %}">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ plot_view }}" class="w--full h--[46cqh]">{{ plot_body }}</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ plot_view }}" class="w--full h--[46cqh] portrait:h--[36cqh]">{{ plot_body }}</svg>
     </div>
     <span class="{{ ts_kicker }} text--center{% if num_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ num_kicker }}</span>
     <div class="flex flex--center-x flex--center-y w--full {% if has_plot %}h--[16cqh]{% else %}h--[36cqh]{% endif %}">
       <span class="text--center" data-tex="{{ value_tex | escape }}" data-tex-fit="0.7">{{ num_fallback }}</span>
     </div>
     <span class="{{ ts_name }} text--center" data-clamp="2">{{ name | escape }}</span>
+    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4">{{ hook | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
     {{ series_empty }}

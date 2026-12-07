@@ -7,7 +7,12 @@ one name, one formula, one story, two or three numbers.
 1. **Curated list** `plugins/molecule-of-the-day/data/molecules.json`: array of
    `{ cid, name, wiki, category, hook }`, where `cid` is the PubChem CID, `wiki` the English Wikipedia title,
    `category` one of: medicine, life, materials, atmosphere, food & scent, colour, energy, history, curiosity,
-   and `hook` our own one-line "why it matters" (max 90 characters, written by us, not copied).
+   and `hook` our own one-line "why it matters" (max 90 characters, written by us, not copied). Optional
+   `sensitive: true` (boolean; since 2026-12-07) marks an entry that the family-friendly default leaves out (store
+   checklist: content unsuitable for a 13-year-old is off by default). Flagged (user decision 2026-12-03: keep every
+   entry, flag only weapons, drugs and sildenafil): the chemical weapons Mustard gas, Phosgene, Sarin, TCDD (dioxin);
+   the controlled or recreational drugs LSD, Cocaine, Morphine, Psilocybin, Tetrahydrocannabinol (THC), Fentanyl,
+   Diazepam; and Sildenafil. Explosives and poisons stay unflagged.
 2. **Build script** `scripts/build-molecules.mjs` (Node, run by hand or in CI, never at render time). For each entry:
    - PubChem 3D conformer: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<cid>/record/JSON?record_type=3d`
      -> atoms (element, x, y, z in Angstrom) and bonds (pairs, order). If there is no 3D record, use the 2D
@@ -21,12 +26,29 @@ one name, one formula, one story, two or three numbers.
      Cycle day N goes to the date that is day N of the leap year 2028 (`monthDayOfLeapDay`), so every date keeps the
      molecule its day-of-year file `<NNN>.json` had before 2026-12-02 (in a leap year). Each file carries its date as
      the first field `date`. Nothing is written if any check fails.
+   - **Family-safe calendar** (added 2026-12-07, store checklist; user 2026-12-03 keeps every molecule): also writes `data/days/<MM-DD>-safe.json` for the same 366 dates.
+     On a day whose molecule is not sensitive it is byte-identical to `<MM-DD>.json` (the day mapping of those days
+     is unchanged); on a sensitive day it is a replacement molecule with that day's `date`, taken only from the
+     harmless categories (`CONFIG.safeReplacementCategories`: life, food & scent, colour, atmosphere, curiosity)
+     without the toxins Tetrodotoxin and Batrachotoxin (2026-12-07: a stand-in for a drug must not be a poison or an
+     explosive; `buildSafeSchedule` takes this as its `allow` filter). Replacements (`buildSafeSchedule`) are filled in calendar order, each from a seeded shuffle of those
+     molecules (seed `CONFIG.safeSeed`): the first one that was not used as a replacement within
+     30 days and is not shown on any other day within 10 days of the safe calendar (distances on the circular year,
+     12-31 next to 01-01); if none fits, the 30-day rule is dropped first, then the 10-day rule. The plain
+     `<MM-DD>.json` files are not affected by the flag.
    - Each day file at most 12 kB. Heavy molecules (> 60 heavy atoms) are excluded at build time.
 3. **Polling and day choice** (changed 2026-12-02, same scheme as Number of the Day v2; before, one URL keyed by the
    UTC day of the year `%j`, so installers far from UTC saw the day change at the wrong local time, store panel).
-   Two URLs, today's and tomorrow's UTC date as MM-DD, served by jsDelivr from the public repo:
-   - `.../plugins/molecule-of-the-day/data/days/{{ "now" | date: "%m-%d" }}.json` (IDX_0)
-   - `.../plugins/molecule-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}.json` (IDX_1)
+   Two URLs, today's and tomorrow's UTC date as MM-DD, served by jsDelivr from the public repo, each followed by the
+   family-safe suffix `SUFFIX` = `{{ include_sensitive | default: "no" | replace: "yes", "" | replace: "no", "-safe" }}`
+   (since 2026-12-07):
+   - `.../plugins/molecule-of-the-day/data/days/{{ "now" | date: "%m-%d" }}SUFFIX.json` (IDX_0)
+   - `.../plugins/molecule-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}SUFFIX.json` (IDX_1)
+   `include_sensitive` is a select custom field ("Include weapons and drugs", options no/yes, default "no",
+   `store/custom_fields.yml`); TRMNL substitutes custom field values in polling URLs (template guide, section
+   "Custom fields": "they can also be used in polling URLs: `https://api.example.com/data?key={{ api_key }}`").
+   "no" or unset gives `-safe` (the published default), "yes" gives the full calendar. Our own device sets the field
+   to "yes", so it keeps showing every molecule. The transform needs no change: both files have the same shape.
    (base `https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main`; the `date` filter reads the integer from `plus`
    as a Unix timestamp, see `number-of-the-day.md`). The transform shows the file whose `date` equals the local date
    (`trmnl.user.time_zone_iana`, fallback Europe/Vienna); if neither does, the one closest to it (days on a leap-year
@@ -96,3 +118,9 @@ Day choice (2026-12-02): the file whose date is the local date is shown, across 
 UTC midnight); closest date otherwise, tie to IDX_0; a missing or invalid file is skipped; the single-file and
 `{ data }` inputs still work. The build writes 366 files named `MM-DD.json` whose `date` field equals the name, and
 cycle day N lands on day N of 2028.
+Family-safe option (2026-12-07): `checkEntry` rejects a non-boolean `sensitive`; the build writes 366
+`MM-DD-safe.json` whose `date` equals the name; no safe file holds a sensitive molecule; a non-sensitive day's safe
+file is identical to its plain file; a replacement is not reused within 30 days nor shown within 10 days elsewhere in
+the safe calendar (`buildSafeSchedule`, with a fallback when the list is too short); `buildSafeSchedule` is
+deterministic (same input, same output) and throws when every molecule is sensitive; `circularDayDistance` wraps
+12-31 to 01-01; the polling suffix expression gives `-safe` for "no" and unset and `` for "yes".

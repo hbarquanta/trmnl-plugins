@@ -1,15 +1,17 @@
 {%- comment -%}
-  Half vertical (400x480 OG, 520x780 X). Template B poster: the equation fitted into the upper half (50cqh; long
-  systems stack), a divider, then the name and the kicker centred.
+  Half vertical (400x480 OG, 520x780 X, 390x1040 X portrait). Template B poster: the equation fitted into the
+  upper half (50cqh, 40cqh in portrait; long systems stack), a divider, then the name and the kicker centred (in
+  portrait also the hook).
 {%- endcomment -%}
-<div class="layout layout--col layout--center-y layout--stretch-x gap typeface">
+<div class="layout layout--col layout--center-y layout--stretch-x gap {{ series_typeface }}">
   <div class="flex flex--col flex--center-x gap w--full{% unless has_eq %} hidden{% endunless %}">
-    <div class="flex flex--center-x flex--center-y w--full h--[50cqh]">
+    <div class="flex flex--center-x flex--center-y w--full h--[50cqh] portrait:h--[40cqh]">
       <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.3">{{ tex_plain }}</span>
     </div>
     <div class="divider"></div>
     <span class="{{ ts_name_small }} text--center" data-clamp="2">{{ name | escape }}</span>
     <span class="{{ ts_kicker }} text--center{% if eq_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ eq_kicker }}</span>
+    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4">{{ hook | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
     {{ series_empty }}

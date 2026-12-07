@@ -4,11 +4,13 @@
 # Two polling URLs (since 2026-12-02): IDX_0 the day file of today's UTC date, IDX_1 the one of tomorrow's UTC date;
 # the transform shows the one whose date is the local date (L-09). Liquid's date filter reads the integer from
 # `plus` as a Unix timestamp (Liquid 5 Utils.to_date: Integer -> Time.at).
+# Custom field include_sensitive (since 2026-12-07, store/custom_fields.yml): "no" (default, also when unset) polls
+# MM-DD-safe.json (weapons, drugs and sildenafil replaced), "yes" polls MM-DD.json (full list; our own device).
 name: Molecule of the Day
 strategy: polling
 polling_url: |-
-  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/molecule-of-the-day/data/days/{{ "now" | date: "%m-%d" }}.json
-  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/molecule-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}.json
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/molecule-of-the-day/data/days/{{ "now" | date: "%m-%d" }}{{ include_sensitive | default: "no" | replace: "yes", "" | replace: "no", "-safe" }}.json
+  https://cdn.jsdelivr.net/gh/hbarquanta/trmnl-plugins@main/plugins/molecule-of-the-day/data/days/{{ "now" | date: "%s" | plus: 86400 | date: "%m-%d" }}{{ include_sensitive | default: "no" | replace: "yes", "" | replace: "no", "-safe" }}.json
 polling_verb: get
 refresh_interval: 60
 framework_version: latest

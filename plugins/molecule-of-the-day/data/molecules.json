@@ -32,7 +32,8 @@
     "name": "Morphine",
     "wiki": "Morphine",
     "category": "medicine",
-    "hook": "Main alkaloid of opium, named after Morpheus, the Greek god of dreams."
+    "hook": "Main alkaloid of opium, named after Morpheus, the Greek god of dreams.",
+    "sensitive": true
   },
   {
     "cid": 3034034,
@@ -60,7 +61,8 @@
     "name": "Sildenafil",
     "wiki": "Sildenafil",
     "category": "medicine",
-    "hook": "Tested against angina, it became famous for a different effect."
+    "hook": "Tested against angina, it became famous for a different effect.",
+    "sensitive": true
   },
   {
     "cid": 35370,
@@ -102,7 +104,8 @@
     "name": "Psilocybin",
     "wiki": "Psilocybin",
     "category": "medicine",
-    "hook": "Main psychedelic compound of magic mushrooms, now in clinical trials for depression."
+    "hook": "Main psychedelic compound of magic mushrooms, now in clinical trials for depression.",
+    "sensitive": true
   },
   {
     "cid": 5793,
@@ -662,28 +665,32 @@
     "name": "Mustard gas",
     "wiki": "Mustard gas",
     "category": "history",
-    "hook": "Blistering chemical weapon first used by Germany in 1917, in World War I."
+    "hook": "Blistering chemical weapon first used by Germany in 1917, in World War I.",
+    "sensitive": true
   },
   {
     "cid": 6371,
     "name": "Phosgene",
     "wiki": "Phosgene",
     "category": "history",
-    "hook": "WWI chemical weapon behind 85,000 deaths; now a feedstock for plastics."
+    "hook": "WWI chemical weapon behind 85,000 deaths; now a feedstock for plastics.",
+    "sensitive": true
   },
   {
     "cid": 7871,
     "name": "Sarin",
     "wiki": "Sarin",
     "category": "history",
-    "hook": "Nerve agent from 1938 German pesticide research."
+    "hook": "Nerve agent from 1938 German pesticide research.",
+    "sensitive": true
   },
   {
     "cid": 5761,
     "name": "LSD",
     "wiki": "LSD",
     "category": "history",
-    "hook": "Albert Hofmann discovered its effects by accident in 1943."
+    "hook": "Albert Hofmann discovered its effects by accident in 1943.",
+    "sensitive": true
   },
   {
     "cid": 6212,
@@ -711,14 +718,16 @@
     "name": "TCDD (dioxin)",
     "wiki": "2,3,7,8-Tetrachlorodibenzodioxin",
     "category": "history",
-    "hook": "Contaminant of Agent Orange and of the 1976 Seveso accident."
+    "hook": "Contaminant of Agent Orange and of the 1976 Seveso accident.",
+    "sensitive": true
   },
   {
     "cid": 446220,
     "name": "Cocaine",
     "wiki": "Cocaine",
     "category": "history",
-    "hook": "Coca alkaloid that was long a standard topical local anaesthetic."
+    "hook": "Coca alkaloid that was long a standard topical local anaesthetic.",
+    "sensitive": true
   },
   {
     "cid": 441071,
@@ -753,7 +762,8 @@
     "name": "Tetrahydrocannabinol (THC)",
     "wiki": "Tetrahydrocannabinol",
     "category": "medicine",
-    "hook": "Principal psychoactive compound of cannabis; as a drug it is called dronabinol."
+    "hook": "Principal psychoactive compound of cannabis; as a drug it is called dronabinol.",
+    "sensitive": true
   },
   {
     "cid": 11831840,
@@ -774,7 +784,8 @@
     "name": "Fentanyl",
     "wiki": "Fentanyl",
     "category": "medicine",
-    "hook": "Synthetic opioid, 50 to 100 times more potent than morphine; used for pain."
+    "hook": "Synthetic opioid, 50 to 100 times more potent than morphine; used for pain.",
+    "sensitive": true
   },
   {
     "cid": 98863,
@@ -809,7 +820,8 @@
     "name": "Diazepam",
     "wiki": "Diazepam",
     "category": "medicine",
-    "hook": "Benzodiazepine sold as Valium; raises the effect of the neurotransmitter GABA."
+    "hook": "Benzodiazepine sold as Valium; raises the effect of the neurotransmitter GABA.",
+    "sensitive": true
   },
   {
     "cid": 9115,
