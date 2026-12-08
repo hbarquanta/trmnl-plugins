@@ -9,9 +9,9 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ mol_view }}" class="w--full h--[58cqh] portrait:h--[42cqh]">{{ molecule_body }}</svg>
     </div>
     <span class="{{ ts_kicker }} text--center{% if mol_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ mol_kicker }}</span>
-    <span class="{{ ts_name }} text--center" data-clamp="2">{{ name }}</span>
+    <span class="{{ ts_name }} text--center" data-clamp="2" data-clamp-lg="3">{{ name }}</span>
     <span class="{{ ts_symbol }} text--center" data-tex="{{ formula_tex | escape }}" data-tex-mode="mathrm">{{ mol_formula_html }}</span>
-    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4">{{ hook }}</span>
+    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4" data-clamp-lg-portrait="5">{{ hook }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_mol %} hidden{% endif %}">
     {{ series_empty }}

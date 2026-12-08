@@ -9,7 +9,7 @@
     </div>
     <div class="col--span-8 portrait:col--span-7 flex flex--col flex--left flex--center-y gap">
       <span class="{{ ts_kicker }}{% if mol_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ mol_kicker }}</span>
-      <span class="{{ ts_name_hero }}" data-clamp="2">{{ name }}</span>
+      <span class="{{ ts_name_hero }}" data-clamp="2" data-clamp-lg="3">{{ name }}</span>
       <span class="{{ ts_symbol }}" data-tex="{{ formula_tex | escape }}" data-tex-mode="mathrm">{{ mol_formula_html }}</span>
     </div>
   </div>

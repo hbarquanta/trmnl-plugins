@@ -9,9 +9,9 @@
       <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.3">{{ tex_plain }}</span>
     </div>
     <div class="divider"></div>
-    <span class="{{ ts_name_small }} text--center" data-clamp="2">{{ name | escape }}</span>
+    <span class="{{ ts_name_small }} text--center" data-clamp="2" data-clamp-lg="3">{{ name | escape }}</span>
     <span class="{{ ts_kicker }} text--center{% if eq_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ eq_kicker }}</span>
-    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4">{{ hook | escape }}</span>
+    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4" data-clamp-lg-portrait="5">{{ hook | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_eq %} hidden{% endif %}">
     {{ series_empty }}

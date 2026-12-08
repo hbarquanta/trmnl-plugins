@@ -8,7 +8,7 @@
       <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.42">{{ tex_plain }}</span>
     </div>
     <div class="flex flex--row flex--wrap flex--center-x flex--bottom gap">
-      <span class="{{ ts_name_small }}" data-clamp="1">{{ name | escape }}</span>
+      <span class="{{ ts_name_small }}" data-clamp="1" data-clamp-lg="2">{{ name | escape }}</span>
       <span class="{{ ts_kicker }}{% if eq_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ eq_kicker }}</span>
     </div>
   </div>

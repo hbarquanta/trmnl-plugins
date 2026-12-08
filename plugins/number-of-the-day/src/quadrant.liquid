@@ -7,7 +7,7 @@
     <div class="flex flex--center-x flex--center-y w--full h--[52cqh]">
       <span class="text--center" data-tex="{{ value_tex | escape }}" data-tex-fit="0.6">{{ num_fallback }}</span>
     </div>
-    <span class="{{ ts_name_small }} text--center" data-clamp="2">{{ name | escape }}</span>
+    <span class="{{ ts_name_small }} text--center" data-clamp="2" data-clamp-lg="3">{{ name | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
     {{ series_empty_small }}

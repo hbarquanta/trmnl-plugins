@@ -18,16 +18,16 @@
       <div class="flex flex--left flex--center-y w--full h--[15cqh] portrait:h--[10cqh]{% unless has_plot %} hidden{% endunless %}">
         <span data-tex="{{ value_tex | escape }}" data-tex-fit="0.8">{{ num_fallback }}</span>
       </div>
-      <span class="{{ ts_name }}" data-clamp="2">{{ name | escape }}</span>
-      <span class="{{ ts_hook }}" data-clamp="2" data-clamp-lg="3">{{ hook | escape }}</span>
-      <span class="{{ ts_story }}{% if story == blank %} hidden{% endif %}" data-clamp="{% if has_plot %}2{% else %}3{% endif %}" data-clamp-lg="4" data-clamp-portrait="6">{{ story | escape }}</span>
+      <span class="{{ ts_name }}" data-clamp="3" data-clamp-lg="3">{{ name | escape }}</span>
+      <span class="{{ ts_hook }}" data-clamp="3" data-clamp-lg="3" data-clamp-lg-portrait="4">{{ hook | escape }}</span>
+      <span class="{{ ts_story }}{% if story == blank %} hidden{% endif %}" data-clamp="{% if has_plot %}4{% else %}6{% endif %}" data-clamp-portrait="6" data-clamp-lg="8" data-clamp-lg-portrait="10">{{ story | escape }}</span>
       <div class="divider"></div>
       <div class="flex flex--col gap--xsmall w--full">
         {%- for f in facts limit: 3 -%}
         <div class="w--full{% if forloop.index > num_facts_og %} hidden lg:block{% endif %}">
           <div class="flex flex--row flex--left flex--center-y gap w--full">
             <span class="shrink-0 w--[13cqw] portrait:w--[24cqw] {{ ts_fact_label }}" data-clamp="2">{{ f[0] | escape }}</span>
-            <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ f[1] | escape }}</span>
+            <span class="grow {{ ts_fact_value }}" data-clamp="2">{{ f[1] | escape }}</span>
           </div>
         </div>
         {%- endfor -%}

@@ -11,19 +11,19 @@
     </div>
     <div class="col--span-5 portrait:col--span-12 flex flex--col flex--left flex--center-y gap">
       <span class="{{ ts_kicker }}{% if mol_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ mol_kicker }}</span>
-      <span class="{{ ts_name_hero }}" data-clamp="2">{{ name }}</span>
+      <span class="{{ ts_name_hero }}" data-clamp="2" data-clamp-lg="3">{{ name }}</span>
       <span class="{{ ts_symbol }}" data-tex="{{ formula_tex | escape }}" data-tex-mode="mathrm">{{ mol_formula_html }}</span>
-      <span class="{{ ts_hook }}" data-clamp="2" data-clamp-lg="3">{{ hook }}</span>
-      <span class="{{ ts_story }}{% if story == blank %} hidden{% endif %}" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="6">{{ story }}</span>
+      <span class="{{ ts_hook }}" data-clamp="3" data-clamp-lg="3" data-clamp-lg-portrait="4">{{ hook }}</span>
+      <span class="{{ ts_story }}{% if story == blank %} hidden{% endif %}" data-clamp="5" data-clamp-portrait="6" data-clamp-lg="8" data-clamp-lg-portrait="10">{{ story }}</span>
       <div class="divider"></div>
       <div class="flex flex--col gap--xsmall w--full">
         <div class="flex flex--row flex--left flex--center-y gap w--full">
           <span class="shrink-0 w--[13cqw] portrait:w--[19cqw] {{ ts_fact_label }}">Molar mass</span>
-          <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ mol_weight }} g/mol</span>
+          <span class="grow {{ ts_fact_value }}" data-clamp="1" data-clamp-lg="2">{{ mol_weight }} g/mol</span>
         </div>
         <div class="flex flex--row flex--left flex--center-y gap w--full">
           <span class="shrink-0 w--[13cqw] portrait:w--[19cqw] {{ ts_fact_label }}">Atoms</span>
-          <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ n_atoms }}</span>
+          <span class="grow {{ ts_fact_value }}" data-clamp="1" data-clamp-lg="2">{{ n_atoms }}</span>
         </div>
       </div>
       {{ series_credit }}

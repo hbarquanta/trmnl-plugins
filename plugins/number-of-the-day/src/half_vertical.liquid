@@ -12,8 +12,8 @@
     <div class="flex flex--center-x flex--center-y w--full {% if has_plot %}h--[16cqh]{% else %}h--[36cqh]{% endif %}">
       <span class="text--center" data-tex="{{ value_tex | escape }}" data-tex-fit="0.7">{{ num_fallback }}</span>
     </div>
-    <span class="{{ ts_name }} text--center" data-clamp="2">{{ name | escape }}</span>
-    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4">{{ hook | escape }}</span>
+    <span class="{{ ts_name }} text--center" data-clamp="3" data-clamp-lg-portrait="4">{{ name | escape }}</span>
+    <span class="{{ ts_hook }} text--center hidden portrait:block" data-clamp="4" data-clamp-lg-portrait="5">{{ hook | escape }}</span>
   </div>
   <div class="flex flex--col flex--center-x flex--center-y gap stretch{% if has_num %} hidden{% endif %}">
     {{ series_empty }}

@@ -4,13 +4,15 @@
   below); right the kicker, hook, story (X only), divider, fact rows (who and year, then the symbols: 2 on the
   OG, 3 on the X) and the credit. Without a plot: the symbol table fills the left cell at the larger size (4 on
   the OG, 5 on the X); right the kicker, hook, story, divider, the who/year row and the credit.
+  Story clamp on the X with a plot: 5 lines, 4 when the story is longer than 200 characters (the plot column
+  leaves no room for more next to 4 symbol rows).
 {%- endcomment -%}
 <div class="layout layout--col layout--center-y layout--stretch-x gap {{ series_typeface }}">
   <div class="flex flex--col flex--center-x gap w--full{% unless has_eq %} hidden{% endunless %}">
     <div class="flex flex--center-x flex--center-y w--full h--[27cqh] portrait:h--[17cqh]">
       <span class="text--center" data-tex="{{ tex | escape }}" data-tex-fit="0.42">{{ tex_plain }}</span>
     </div>
-    <span class="{{ ts_name }} text--center" data-clamp="1">{{ name | escape }}</span>
+    <span class="{{ ts_name }} text--center" data-clamp="1" data-clamp-lg="2">{{ name | escape }}</span>
     <div class="divider"></div>
     <div class="grid grid--cols-12 gap--large w--full">
       <div class="col--span-7 portrait:col--span-12 flex flex--col flex--center-y gap--xsmall text--left">
@@ -22,7 +24,7 @@
           <div class="w--full{% if forloop.index > 4 %} hidden lg:block{% endif %}">
             <div class="flex flex--row flex--left flex--center-y gap w--full">
               <span class="shrink-0 w--[13cqw] portrait:w--[18cqw] {{ ts_symbol_big }}" data-tex="{{ s[0] | escape }}">{{ s[0] | escape }}</span>
-              <span class="grow {{ ts_meaning_big }}" data-clamp="1">{{ s[1] | escape }}</span>
+              <span class="grow {{ ts_meaning_big }}" data-clamp="1" data-clamp-lg="2">{{ s[1] | escape }}</span>
             </div>
           </div>
           {%- endfor -%}
@@ -30,19 +32,19 @@
       </div>
       <div class="col--span-5 portrait:col--span-12 flex flex--col flex--left flex--center-y gap text--left">
         <span class="{{ ts_kicker }}{% if eq_kicker == blank %} hidden{% endif %}" data-clamp="1">{{ eq_kicker }}</span>
-        <span class="{{ ts_hook }}" data-clamp="2">{{ hook | escape }}</span>
-        <span class="{{ ts_story }}{% if story == blank %} hidden{% elsif has_plot %} hidden lg:visible{% endif %}" data-clamp="3">{{ story | escape }}</span>
+        <span class="{{ ts_hook }}" data-clamp="3">{{ hook | escape }}</span>
+        <span class="{{ ts_story }}{% if story == blank %} hidden{% elsif has_plot %} hidden lg:visible{% endif %}" data-clamp="4" data-clamp-lg="{% if has_plot and story.size > 200 %}4{% elsif has_plot %}5{% else %}7{% endif %}" data-clamp-lg-portrait="8">{{ story | escape }}</span>
         <div class="divider"></div>
         <div class="flex flex--col gap--xsmall w--full">
           <div class="flex flex--row flex--left flex--center-y gap w--full{% if eq_by == blank %} hidden{% endif %}">
             <span class="shrink-0 w--[10cqw] portrait:w--[14cqw] {{ ts_fact_label }}">{{ eq_by_label }}</span>
-            <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ eq_by }}</span>
+            <span class="grow {{ ts_fact_value }}" data-clamp="2">{{ eq_by }}</span>
           </div>
           {%- for s in symbols limit: 3 -%}
           <div class="w--full{% unless has_plot %} hidden{% endunless %}{% if has_plot and forloop.index > 2 %} hidden lg:block{% endif %}">
             <div class="flex flex--row flex--left flex--center-y gap w--full">
               <span class="shrink-0 w--[10cqw] portrait:w--[14cqw] {{ ts_fact_value }}" data-tex="{{ s[0] | escape }}">{{ s[0] | escape }}</span>
-              <span class="grow {{ ts_fact_value }}" data-clamp="1">{{ s[1] | escape }}</span>
+              <span class="grow {{ ts_fact_value }}" data-clamp="2">{{ s[1] | escape }}</span>
             </div>
           </div>
           {%- endfor -%}

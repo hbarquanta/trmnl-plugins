@@ -12,7 +12,7 @@
     <div class="col--span-6 portrait:col--span-7 flex flex--col flex--left flex--center-y gap">
       <span class="{{ ts_kicker }}{% if kicker == blank %} hidden{% endif %}" data-clamp="1">{{ kicker | escape }}</span>
       <span class="{{ ts_name_hero }}" data-clamp="1">{{ name | escape }}</span>
-      <span class="{{ ts_symbol }}" data-clamp="1">{{ atom_symbol_line }}</span>
+      <span class="{{ ts_symbol }}" data-clamp="1" data-clamp-lg="2">{{ atom_symbol_line }}</span>
     </div>
     <div class="col--span-3 portrait:hidden flex flex--center-x flex--center-y">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 182 97" class="w--full">{{ table_body }}</svg>
